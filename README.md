@@ -1,0 +1,88 @@
+# htmltopptx
+
+Convert HTML slides into **editable** PowerPoint files. Text stays as text boxes, boxes stay as shapes, images stay as pictures, and tables stay as tables. A slide is never turned into one big screenshot.
+
+Headless Chrome does the layout. `htmltopptx` reads the geometry and computed style of every element and rebuilds it as a native PowerPoint object. Elements PowerPoint cannot express (CSS filters, radial gradients, `<canvas>`) are rasterized one at a time, and each one is reported as a warning.
+
+- Go standard library only, no third-party modules
+- Needs a local Chrome, Chromium or Edge (version 120 or newer)
+- Same input, options and Chrome version give byte-identical output
+
+## Install
+
+```bash
+go install github.com/gomcpgo/htmltopptx/cmd/htmltopptx@latest
+```
+
+## Command line
+
+```bash
+htmltopptx -o deck.pptx slides.html
+htmltopptx -o deck.pptx --size 4:3 intro.html https://example.com/slides
+htmltopptx -o deck.pptx --offline --no-js untrusted.html
+htmltopptx -o deck.pptx --template corporate.potx --embed-fonts --font-file Inter.ttf slides.html
+```
+
+Run `htmltopptx --help` for all flags. Exit codes: `0` success, `1` conversion error, `2` usage error, `3` Chrome not found or failed to start, `4` strict-mode violation (`--strict`).
+
+## Writing slides
+
+Give each slide the class `slide` and the slide size (1280×720 CSS px by default):
+
+```html
+<section class="slide" style="width:1280px;height:720px">
+  <h1>Title</h1>
+  <p>Body text with <b>formatting</b>.</p>
+  <aside class="notes">Speaker notes go here.</aside>
+</section>
+```
+
+If nothing matches the slide selector, the whole page becomes one slide.
+
+## Library
+
+```go
+conv, err := htmltopptx.New(ctx, htmltopptx.Options{})
+if err != nil {
+    return err
+}
+defer conv.Close()
+
+res, err := conv.ConvertToFile(ctx, []htmltopptx.Source{htmltopptx.File("slides.html")}, "deck.pptx")
+if err != nil {
+    return err
+}
+for _, w := range res.Warnings {
+    log.Println(w)
+}
+```
+
+A `Converter` owns one Chrome process and is safe for concurrent use, so keep it around between conversions. `Extract` runs only the browser half and returns the scene (`scene.Deck`); `Write` turns a scene into a `.pptx` without Chrome.
+
+## What converts natively
+
+| HTML / CSS | PowerPoint |
+|---|---|
+| Text, fonts, sizes, colors, bold, italic, underline, links, letter spacing | Text runs |
+| `<ul>`, `<ol>` | Native bullets and numbering |
+| Background colors, linear gradients, borders, rounded corners, shadows | Shapes |
+| `<img>` with `object-fit`, rounded and circular images | Pictures with crop and geometry |
+| Inline `<svg>` and `.svg` images | SVG pictures with a PNG fallback |
+| `<table>` with `colspan` / `rowspan` | Native tables |
+| `transform: rotate()` and uniform `scale()` | Rotation and size |
+| `::before` / `::after` | Shapes or text |
+| Containers | Groups |
+
+Rasterized per element, with a warning: `filter`, `backdrop-filter`, `mask`, `clip-path`, blend modes, skew and 3D transforms, radial and conic gradients, multiple backgrounds, inset shadows, `<canvas>`, `<video>`, `<iframe>`, form controls, and content cut by `overflow: hidden`.
+
+## Untrusted HTML
+
+Chrome keeps its sandbox and runs with a fresh temporary profile. For HTML you did not write, use `--offline` (`BlockNetwork`) so the page cannot reach the network, set a timeout, and run the converter as a separate OS user or in a container.
+
+## Status
+
+Early. The output has been checked for package validity and against Chrome's rendering through the macOS previewer, but **not yet opened in PowerPoint, Keynote or Google Slides**.
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE`.

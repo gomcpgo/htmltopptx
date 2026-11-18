@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  body { font-family: Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; }
+  .dark { background: oklch(0.21 0.034 264.665); color: oklch(0.967 0.003 264.542); padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .blob { position: absolute; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,.55), rgba(99,102,241,0) 70%); left: -160px; bottom: -200px; }
+  .eyebrow { font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #a5b4fc; margin-bottom: 16px; }
+  .headline { font-size: 60px; font-weight: 800; line-height: 1.05; }
+  .grad { background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 20px; line-height: 1.6; color: #cbd5e1; margin-top: 24px; max-width: 480px; }
+  .stack > * + * { margin-top: 16px; }
+  .stat { display: flex; align-items: center; gap: 20px; padding: 20px 24px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .stat .num { font-size: 40px; font-weight: 700; color: #f472b6; width: 130px; text-align: right; }
+  .stat .lbl { font-size: 18px; color: #e2e8f0; }
+  .stat .lbl small { display: block; font-size: 13px; color: #94a3b8; margin-top: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #312e81; color: #c7d2fe; font-size: 13px; }
+  .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
+  .light { background: #f8fafc; color: #0f172a; padding: 56px 64px; }
+  .light h2 { font-size: 40px; font-weight: 700; margin-bottom: 32px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tile { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(15,23,42,.08); }
+  .tile .top { height: 120px; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: flex-end; padding: 16px; color: #fff; font-size: 14px; font-weight: 700; }
+  .tile .body { padding: 20px; }
+  .tile h3 { font-size: 20px; margin-bottom: 8px; }
+  .tile p { font-size: 15px; line-height: 1.5; color: #475569; }
+  .tile .meta { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+  .steps { display: flex; gap: 0; margin-top: 40px; counter-reset: step; }
+  .step { flex: 1; text-align: center; position: relative; font-size: 16px; padding-top: 56px; }
+  .step::before { content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: #6366f1; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step::after { content: ""; position: absolute; top: 19px; left: calc(50% + 28px); right: calc(-50% + 28px); height: 2px; background: #c7d2fe; }
+  .step:last-child::after { display: none; }
+  .footer { position: absolute; left: 64px; right: 64px; bottom: 24px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+  code { font-family: Menlo, monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  mark { background: #fef08a; }
+  pre { font-family: Menlo, monospace; font-size: 14px; line-height: 1.5; background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px; margin-top: 24px; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="slide dark">
+  <div class="blob"></div>
+  <div>
+    <div class="eyebrow">Quarterly review</div>
+    <h1 class="headline">Growth that <span class="grad">compounds</span></h1>
+    <p class="lead">Revenue is up across every region, and retention has never been higher.</p>
+    <div style="margin-top:24px"><span class="chip">Live data</span></div>
+  </div>
+  <div class="stack">
+    <div class="stat"><div class="num">+42%</div><div class="lbl">Revenue growth<small>year over year</small></div></div>
+    <div class="stat"><div class="num">96%</div><div class="lbl">Net retention<small>trailing twelve months</small></div></div>
+    <div class="stat"><div class="num">1.2M</div><div class="lbl">Active users<small>monthly</small></div></div>
+  </div>
+</div>
+<div class="slide light">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="tile"><div class="top">STEP ONE</div><div class="body"><h3>Load</h3><p>Chrome lays out the <mark>HTML</mark> exactly as a browser would.</p><div class="meta"><span>Layout</span><span>~200 ms</span></div></div></div>
+    <div class="tile"><div class="top">STEP TWO</div><div class="body"><h3>Extract</h3><p>Geometry and <code>computed</code> styles are read for every element.</p><div class="meta"><span>Scene IR</span><span>~50 ms</span></div></div></div>
+    <div class="tile"><div class="top">STEP THREE</div><div class="body"><h3>Write</h3><p>Each element becomes a native DrawingML object.</p><div class="meta"><span>OOXML</span><span>~10 ms</span></div></div></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-n="1">Navigate</div>
+    <div class="step" data-n="2">Normalize</div>
+    <div class="step" data-n="3">Extract</div>
+    <div class="step" data-n="4">Package</div>
+  </div>
+  <pre>conv, _ := htmltopptx.New(ctx, htmltopptx.Options{})
+defer conv.Close()</pre>
+  <div class="footer"><span>htmltopptx</span><span>2 / 2</span></div>
+</div>
+</body>
+</html>

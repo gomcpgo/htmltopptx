@@ -1,0 +1,7 @@
+htmltopptx
+Copyright 2026 The htmltopptx authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It contains no third-party code. It drives a locally installed Chrome or
+Chromium through the DevTools Protocol but does not include or distribute it.

@@ -1,0 +1,1856 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// extract.js walks each slide root and returns the scene fragment for this
+// source as JSON. The JSON field names match the Go scene package.
+//
+// Coordinates: getBoundingClientRect() values are mapped into slide space by
+// G (origin, slide scale, centering offset). Lengths read from computed style
+// are multiplied by L = G.s * ctx.ts (slide scale x cumulative CSS transform
+// scale).
+(() => {
+  'use strict';
+  const H = (window.__h2p = window.__h2p || {});
+
+  const REPLACED = new Set(['img', 'svg', 'canvas', 'video', 'iframe', 'object', 'embed', 'input', 'textarea', 'select', 'progress', 'meter', 'audio']);
+  const RASTER_TAGS = new Set(['canvas', 'video', 'iframe', 'object', 'embed', 'input', 'textarea', 'select', 'progress', 'meter']);
+  const GENERIC = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'math', 'emoji', 'fangsong', '-apple-system', 'blinkmacsystemfont']);
+
+  let O; // options
+  let G; // per-slide geometry {i, ox, oy, s, dx, dy, W, H, clip}
+  let OUT; // result under construction
+  const R = document.createRange();
+
+  const px = (v) => parseFloat(v) || 0;
+  const near = (a, b, e) => Math.abs(a - b) <= (e === undefined ? 0.5 : e);
+  const X = (x) => (x - G.ox) * G.s + G.dx;
+  const Y = (y) => (y - G.oy) * G.s + G.dy;
+  const rectBox = (r) => ({ x: X(r.left), y: Y(r.top), w: r.width * G.s, h: r.height * G.s });
+
+  // ---------------------------------------------------------------- utils
+
+  function splitTop(s, sep) {
+    const out = [];
+    let depth = 0, cur = '', q = '';
+    for (const ch of s) {
+      if (q) {
+        cur += ch;
+        if (ch === q) q = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      if (depth === 0 && (sep === ' ' ? /\s/.test(ch) : ch === sep)) {
+        if (cur.trim() !== '') out.push(cur.trim());
+        cur = '';
+      } else cur += ch;
+    }
+    if (cur.trim() !== '') out.push(cur.trim());
+    return out;
+  }
+
+  const colorCache = new Map();
+  let colorCtx = null;
+  function parseColor(str) {
+    if (!str || str === 'transparent' || str === 'none') return { r: 0, g: 0, b: 0, a: 0 };
+    let c = colorCache.get(str);
+    if (c) return c;
+    const m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(str);
+    if (m) {
+      c = { r: Math.round(+m[1]), g: Math.round(+m[2]), b: Math.round(+m[3]), a: m[4] === undefined ? 1 : +m[4] };
+    } else {
+      // Modern color spaces (oklch, lab, color(display-p3 ...)): let the
+      // canvas convert to 8-bit sRGB.
+      if (!colorCtx) {
+        const cv = document.createElement('canvas');
+        cv.width = cv.height = 1;
+        colorCtx = cv.getContext('2d', { willReadFrequently: true });
+      }
+      colorCtx.clearRect(0, 0, 1, 1);
+      colorCtx.fillStyle = '#000';
+      colorCtx.fillStyle = str;
+      colorCtx.fillRect(0, 0, 1, 1);
+      const d = colorCtx.getImageData(0, 0, 1, 1).data;
+      c = { r: d[0], g: d[1], b: d[2], a: Math.round((d[3] / 255) * 1000) / 1000 };
+    }
+    colorCache.set(str, c);
+    return c;
+  }
+  const sameColor = (a, b) => a.r === b.r && a.g === b.g && a.b === b.b && near(a.a, b.a, 0.004);
+  function over(top, bottom) {
+    // Composite `top` over an opaque-ish `bottom`.
+    const a = top.a + bottom.a * (1 - top.a);
+    if (a <= 0) return { r: 0, g: 0, b: 0, a: 0 };
+    const ch = (t, b) => Math.round((t * top.a + b * bottom.a * (1 - top.a)) / a);
+    return { r: ch(top.r, bottom.r), g: ch(top.g, bottom.g), b: ch(top.b, bottom.b), a };
+  }
+
+  function fnv(s) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }
+  function domPath(el) {
+    const parts = [];
+    for (let n = el; n && n.nodeType === 1 && n !== document.documentElement; n = n.parentElement) {
+      let i = 1;
+      for (let s = n.previousElementSibling; s; s = s.previousElementSibling) i++;
+      parts.push(n.localName + ':' + i);
+    }
+    return parts.reverse().join('/');
+  }
+  H.cssPath = function (el) {
+    const parts = [];
+    for (let n = el, d = 0; n && n.nodeType === 1 && d < 3; n = n.parentElement, d++) {
+      let s = n.localName;
+      if (n.id) s += '#' + n.id;
+      else if (n.classList && n.classList.length) s += '.' + n.classList[0];
+      parts.push(s);
+      if (n.id) break;
+    }
+    return parts.reverse().join(' > ');
+  };
+  const warned = new Set();
+  function warn(code, el, message) {
+    const element = el ? H.cssPath(el) : '';
+    const key = code + '|' + G.i + '|' + element + '|' + message;
+    if (warned.has(key)) return;
+    warned.add(key);
+    OUT.warnings.push({ code, slide: G.i + 1, element, message });
+  }
+  function nameOf(el) {
+    return el.id || (el.classList && el.classList[0]) || el.localName;
+  }
+  function baseNode(el, kind, box, ctx, suffix) {
+    return {
+      id: 's' + G.i + '-' + fnv(domPath(el)) + (suffix || ''),
+      name: nameOf(el) + (suffix && suffix[1] === 'p' ? suffix : ''),
+      kind,
+      box: { x: box.x, y: box.y, w: box.w, h: box.h },
+      rotate: box.rot || 0,
+      opacity: ctx.opacity,
+      radius: [0, 0, 0, 0],
+    };
+  }
+  function linkOf(el) {
+    const a = el.closest ? el.closest('a[href]') : null;
+    if (!a) return '';
+    const href = a.href || '';
+    return /^(https?:|mailto:|tel:)/i.test(href) ? href : '';
+  }
+
+  // ---------------------------------------------------------------- geometry
+
+  // parseTransform reads the element's own 2D transform. ok=false means the
+  // transform cannot be expressed as rotation + uniform scale.
+  function parseTransform(cs) {
+    let ang = 0, sc = 1, ok = true;
+    const t = cs.transform;
+    if (t && t !== 'none') {
+      const m = /^matrix\(([^)]+)\)$/.exec(t);
+      if (!m) return { ok: false, ang: 0, sc: 1 };
+      const [a, b, c, d] = m[1].split(',').map(Number);
+      sc = Math.hypot(a, b);
+      if (sc < 1e-6 || Math.abs(a - d) > 1e-3 * Math.max(1, sc) || Math.abs(b + c) > 1e-3 * Math.max(1, sc)) return { ok: false, ang: 0, sc: 1 };
+      ang = (Math.atan2(b, a) * 180) / Math.PI;
+    }
+    if (cs.rotate && cs.rotate !== 'none') {
+      const m = /^(-?[\d.]+)(deg|rad|turn|grad)$/.exec(cs.rotate);
+      if (!m) return { ok: false, ang: 0, sc: 1 };
+      ang += +m[1] * { deg: 1, rad: 180 / Math.PI, turn: 360, grad: 0.9 }[m[2]];
+    }
+    if (cs.scale && cs.scale !== 'none') {
+      const p = cs.scale.split(/\s+/).map(Number);
+      if (p.some((v) => !(v > 0)) || (p.length > 1 && !near(p[0], p[1], 1e-3)) || (p.length > 2 && !near(p[2], 1, 1e-3))) return { ok: false, ang: 0, sc: 1 };
+      sc *= p[0];
+    }
+    return { ok, ang, sc };
+  }
+  const normAng = (a) => {
+    a = ((a % 360) + 360) % 360;
+    return near(a, 0, 0.01) || near(a, 360, 0.01) ? 0 : a;
+  };
+
+  // boxOf returns the element's untransformed border box in slide space,
+  // centered where the transformed element is, plus the rotation.
+  function boxOf(el, ctx) {
+    const r = el.getBoundingClientRect();
+    const rot = normAng(ctx.ang);
+    if (!rot || el.offsetWidth === undefined) {
+      const b = rectBox(r);
+      b.rot = 0;
+      return b;
+    }
+    const w = el.offsetWidth * ctx.ts * G.s, h = el.offsetHeight * ctx.ts * G.s;
+    const cx = X(r.left + r.width / 2), cy = Y(r.top + r.height / 2);
+    return { x: cx - w / 2, y: cy - h / 2, w, h, rot };
+  }
+  // quadBox converts a border quad (8 numbers, viewport px) into a box.
+  function quadBox(q) {
+    const w = Math.hypot(q[2] - q[0], q[3] - q[1]) * G.s, h = Math.hypot(q[4] - q[2], q[5] - q[3]) * G.s;
+    const cx = X((q[0] + q[2] + q[4] + q[6]) / 4), cy = Y((q[1] + q[3] + q[5] + q[7]) / 4);
+    const rot = normAng((Math.atan2(q[3] - q[1], q[2] - q[0]) * 180) / Math.PI);
+    return { x: cx - w / 2, y: cy - h / 2, w, h, rot };
+  }
+  function union(boxes) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const b of boxes) {
+      x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+      x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
+    }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  // ---------------------------------------------------------------- decoration
+
+  function parseShadows(str) {
+    if (!str || str === 'none') return [];
+    const out = [];
+    for (let part of splitTop(str, ',')) {
+      const inset = /\binset\b/.test(part);
+      part = part.replace(/\binset\b/, '').trim();
+      const m = /(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+(-?[\d.]+)px)?(?:\s+(-?[\d.]+)px)?/.exec(part);
+      if (!m) continue;
+      const color = parseColor(part.replace(m[0], '').trim() || 'rgb(0,0,0)');
+      const s = { inset, color, x: +m[1], y: +m[2], blur: +(m[3] || 0), spread: +(m[4] || 0) };
+      if (color.a <= 0.003 || (!s.x && !s.y && !s.blur && !s.spread)) continue;
+      out.push(s);
+    }
+    return out;
+  }
+
+  function parseAngle(tok, w, h) {
+    let m = /^(-?[\d.]+)(deg|rad|turn|grad)$/.exec(tok);
+    if (m) return +m[1] * { deg: 1, rad: 180 / Math.PI, turn: 360, grad: 0.9 }[m[2]];
+    m = /^to\s+(.+)$/.exec(tok);
+    if (!m) return null;
+    const side = m[1].split(/\s+/).sort().join(' ');
+    const corner = (Math.atan2(h, w) * 180) / Math.PI; // magic corners
+    switch (side) {
+      case 'top': return 0;
+      case 'right': return 90;
+      case 'bottom': return 180;
+      case 'left': return 270;
+      case 'right top': return corner;
+      case 'bottom right': return 180 - corner;
+      case 'bottom left': return 180 + corner;
+      case 'left top': return 360 - corner;
+    }
+    return null;
+  }
+
+  // parseLinear parses one computed linear-gradient() layer. Returns null if
+  // it cannot be represented.
+  function parseLinear(layer, w, h) {
+    const m = /^linear-gradient\((.*)\)$/s.exec(layer);
+    if (!m) return null;
+    const args = splitTop(m[1], ',');
+    if (!args.length) return null;
+    let angle = 180;
+    let first = args[0];
+    if (/^in\s/.test(first) || /\sin\s+\w+/.test(first)) {
+      // color interpolation space ("in oklab"): strip it, keep any direction
+      first = first.replace(/\bin\s+[\w-]+(\s+(shorter|longer|increasing|decreasing)\s+hue)?/, '').trim();
+      if (first === '') args.shift();
+      else args[0] = first;
+    }
+    const a = parseAngle(args[0], w, h);
+    if (a !== null) {
+      angle = a;
+      args.shift();
+    }
+    const rad = (angle * Math.PI) / 180;
+    const len = Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad)) || 1;
+    const stops = [];
+    for (const arg of args) {
+      const toks = splitTop(arg, ' ');
+      const pos = [];
+      while (toks.length && /^-?[\d.]+(%|px)$/.test(toks[toks.length - 1])) pos.unshift(toks.pop());
+      if (!toks.length) continue; // bare color hint: ignore
+      const color = parseColor(toks.join(' '));
+      const conv = (p) => (p.endsWith('%') ? parseFloat(p) / 100 : (parseFloat(p) * G.s) / len);
+      if (!pos.length) stops.push({ pos: null, color });
+      for (const p of pos) stops.push({ pos: conv(p), color });
+    }
+    if (stops.length < 2 || stops.length > 10) return null;
+    // Resolve missing positions (CSS rules).
+    if (stops[0].pos === null) stops[0].pos = 0;
+    if (stops[stops.length - 1].pos === null) stops[stops.length - 1].pos = 1;
+    let max = 0;
+    for (const s of stops) {
+      if (s.pos !== null) {
+        s.pos = Math.max(s.pos, max);
+        max = s.pos;
+      }
+    }
+    for (let i = 1; i < stops.length - 1; i++) {
+      if (stops[i].pos !== null) continue;
+      let j = i;
+      while (stops[j].pos === null) j++;
+      const a0 = stops[i - 1].pos, a1 = stops[j].pos;
+      for (let k = i; k < j; k++) stops[k].pos = a0 + ((a1 - a0) * (k - i + 1)) / (j - i + 1);
+      i = j;
+    }
+    for (const s of stops) s.pos = Math.min(1, Math.max(0, s.pos));
+    return { kind: 'linear', color: { r: 0, g: 0, b: 0, a: 0 }, angle: ((angle % 360) + 360) % 360, stops };
+  }
+
+  const bgImages = new Map(); // url -> {w, h} | null
+  const urlOf = (layer) => {
+    const m = /^url\((["']?)(.*)\1\)$/s.exec(layer);
+    return m ? m[2].replace(/\\(["'()\\])/g, '$1') : null;
+  };
+  async function preloadBackgrounds(roots) {
+    const urls = new Set();
+    for (const root of roots) {
+      for (const el of [root, document.body, document.documentElement, ...root.querySelectorAll('*')]) {
+        for (const pe of [null, '::before', '::after']) {
+          const bi = getComputedStyle(el, pe).backgroundImage;
+          if (!bi || bi === 'none' || bi.indexOf('url(') < 0) continue;
+          for (const layer of splitTop(bi, ',')) {
+            const u = urlOf(layer);
+            if (u) urls.add(u);
+          }
+        }
+      }
+    }
+    await Promise.all(
+      Array.from(urls).map(
+        (u) =>
+          new Promise((res) => {
+            const img = new Image();
+            img.onload = () => { bgImages.set(u, { w: img.naturalWidth, h: img.naturalHeight }); res(); };
+            img.onerror = () => { bgImages.set(u, null); res(); };
+            img.src = u;
+          })
+      )
+    );
+  }
+
+  function posPct(tok) {
+    return /^-?[\d.]+%$/.test(tok) ? parseFloat(tok) / 100 : null;
+  }
+
+  // imageFill maps a single url() background layer. Returns a fill, null (no
+  // image), or 'raster'.
+  function imageFill(url, cs, box, el, which) {
+    const nat = bgImages.get(url);
+    if (!nat) return null;
+    const size = cs.backgroundSize, rep = cs.backgroundRepeat;
+    const pos = splitTop(cs.backgroundPosition, ' ');
+    const pxp = posPct(pos[0] || '0%'), pyp = posPct(pos[1] || '0%');
+    const img = { src: url, crop: [0, 0, 0, 0], inset: [0, 0, 0, 0] };
+    const fill = { kind: 'image', color: { r: 0, g: 0, b: 0, a: 0 }, image: img };
+    if (size === '100% 100%') return fill;
+    if (!nat.w || !nat.h || pxp === null || pyp === null || box.w <= 0 || box.h <= 0) return 'raster';
+    if (size === 'cover') {
+      const s = Math.max(box.w / nat.w, box.h / nat.h);
+      const rw = nat.w * s, rh = nat.h * s;
+      const ex = rw - box.w, ey = rh - box.h;
+      img.crop = [(pxp * ex) / rw, (pyp * ey) / rh, ((1 - pxp) * ex) / rw, ((1 - pyp) * ey) / rh];
+      return fill;
+    }
+    if (size === 'contain') {
+      const s = Math.min(box.w / nat.w, box.h / nat.h);
+      const fx = box.w - nat.w * s, fy = box.h - nat.h * s;
+      if (!/no-repeat/.test(rep) && (fx > 0.5 || fy > 0.5)) return 'raster';
+      img.inset = [(pxp * fx) / box.w, (pyp * fy) / box.h, ((1 - pxp) * fx) / box.w, ((1 - pyp) * fy) / box.h];
+      return fill;
+    }
+    return 'raster';
+  }
+
+  function radii(cs, w, h, L) {
+    const names = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'];
+    const rx = [], ry = [];
+    for (const n of names) {
+      const p = (cs[n] || '0px').split(/\s+/);
+      const one = (tok, ref) => (tok.endsWith('%') ? (parseFloat(tok) / 100) * ref : px(tok) * L);
+      rx.push(one(p[0], w));
+      ry.push(one(p[1] || p[0], h));
+    }
+    if (!rx.some((v) => v > 0) || w <= 0 || h <= 0) return { r: [0, 0, 0, 0], ellipse: false };
+    const f = Math.min(1, w / (rx[0] + rx[1] || 1e-9), w / (rx[3] + rx[2] || 1e-9), h / (ry[0] + ry[3] || 1e-9), h / (ry[1] + ry[2] || 1e-9));
+    let ellipse = true;
+    const r = [];
+    for (let i = 0; i < 4; i++) {
+      const x = rx[i] * f, y = ry[i] * f;
+      if (x < w / 2 - 0.5 || y < h / 2 - 0.5) ellipse = false;
+      r.push(Math.min(x, y));
+    }
+    return { r, ellipse };
+  }
+
+  const DASH = { solid: 'solid', dashed: 'dash', dotted: 'dot' };
+
+  // decoration reads fill, border, radius and shadow from a computed style.
+  // el/which are used for warnings only.
+  function decoration(el, cs, box, L, opts) {
+    const d = { fill: null, border: null, radius: [0, 0, 0, 0], shape: '', shadow: null, raster: '', visible: false };
+    const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+    const skipFill = (opts && opts.skipFill) || clipText;
+
+    // background
+    if (!skipFill) {
+      const color = parseColor(cs.backgroundColor);
+      const layers = cs.backgroundImage && cs.backgroundImage !== 'none' ? splitTop(cs.backgroundImage, ',').filter((l) => l !== 'none') : [];
+      if (layers.length > 1) d.raster = 'multiple background layers';
+      else if (layers.length === 1) {
+        const layer = layers[0];
+        const url = urlOf(layer);
+        if (url !== null) {
+          const f = imageFill(url, cs, box, el);
+          if (f === 'raster') d.raster = 'background image size or position';
+          else if (f) d.fill = f;
+        } else if (/^linear-gradient\(/.test(layer)) {
+          const g = parseLinear(layer, box.w, box.h);
+          const plain = (cs.backgroundSize === 'auto' || cs.backgroundSize === '100% 100%' || cs.backgroundSize === 'auto auto');
+          if (!g || !plain) d.raster = 'gradient';
+          else {
+            if (color.a > 0) for (const s of g.stops) s.color = over(s.color, color);
+            if (g.stops.some((s) => s.color.a > 0.003)) d.fill = g;
+          }
+        } else d.raster = layer.replace(/\(.*$/s, '');
+      }
+      if (!d.fill && !d.raster && color.a > 0.003) d.fill = { kind: 'solid', color };
+    }
+    if (cs.borderImageSource && cs.borderImageSource !== 'none') d.raster = d.raster || 'border-image';
+
+    // borders: top, right, bottom, left
+    const sides = [];
+    let any = false;
+    for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
+      const style = cs['border' + s + 'Style'];
+      const width = px(cs['border' + s + 'Width']) * L;
+      const color = parseColor(cs['border' + s + 'Color']);
+      const vis = width > 0 && style !== 'none' && style !== 'hidden' && color.a > 0.003;
+      if (vis && !DASH[style]) warn('W_BORDER_STYLE', el, `border-style ${style} is drawn as a solid line`);
+      sides.push(vis ? { width, color, dash: DASH[style] || 'solid' } : { width: 0, color: { r: 0, g: 0, b: 0, a: 0 }, dash: 'solid' });
+      any = any || vis;
+    }
+    if (any) {
+      const [t, r, b, l] = sides;
+      const same = (p, q) => near(p.width, q.width, 0.01) && sameColor(p.color, q.color) && p.dash === q.dash;
+      if (same(t, r) && same(t, b) && same(t, l)) d.border = { width: t.width, color: t.color, dash: t.dash };
+      else d.border = { color: { r: 0, g: 0, b: 0, a: 0 }, sides };
+    }
+
+    // radius
+    const rr = radii(cs, box.w, box.h, L);
+    d.radius = rr.r;
+    if (rr.ellipse) d.shape = 'ellipse';
+
+    // shadow
+    const shadows = parseShadows(cs.boxShadow);
+    if (shadows.some((s) => s.inset)) d.raster = d.raster || 'inset shadow';
+    const outer = shadows.filter((s) => !s.inset);
+    if (outer.length) {
+      let pick = outer[0];
+      if (outer.length > 1) {
+        for (const s of outer) if (s.blur > pick.blur) pick = s;
+        warn('W_SHADOW_APPROX', el, `${outer.length} box-shadows: only the one with the largest blur is kept`);
+      }
+      let blur = pick.blur;
+      if (pick.spread) {
+        blur = Math.max(0, blur + pick.spread);
+        warn('W_SHADOW_APPROX', el, 'box-shadow spread is added to the blur radius');
+      }
+      d.shadow = { offsetX: pick.x * L, offsetY: pick.y * L, blur: blur * L, color: pick.color };
+    }
+    d.visible = !!(d.fill || d.border || d.shadow || d.raster);
+    if (d.raster && !(shadows.length || any || cs.backgroundImage !== 'none')) d.raster = '';
+    return d;
+  }
+
+  function applyDeco(node, d) {
+    if (d.fill) node.fill = d.fill;
+    if (d.border) node.border = d.border;
+    node.radius = d.radius;
+    if (d.shape) node.shape = d.shape;
+    if (d.shadow) node.shadow = d.shadow;
+  }
+
+  // applyClip rounds the corners of a node that sits in the corner of a
+  // rounded overflow:hidden ancestor (card headers, avatars).
+  function applyClip(node, ctx) {
+    const c = ctx.clip;
+    if (!c || node.rotate) return;
+    const b = node.box, e = 1;
+    const cx1 = c.x + c.w, cy1 = c.y + c.h, bx1 = b.x + b.w, by1 = b.y + b.h;
+    const hit = [
+      b.x <= c.x + e && b.y <= c.y + e,
+      bx1 >= cx1 - e && b.y <= c.y + e,
+      bx1 >= cx1 - e && by1 >= cy1 - e,
+      b.x <= c.x + e && by1 >= cy1 - e,
+    ];
+    let changed = false;
+    for (let i = 0; i < 4; i++) {
+      if (hit[i] && c.r[i] > node.radius[i]) {
+        node.radius[i] = c.r[i];
+        changed = true;
+      }
+    }
+    if (changed && c.ellipse && hit.every(Boolean)) node.shape = 'ellipse';
+  }
+
+  // ---------------------------------------------------------------- rasters
+
+  function shadowPad(cs, L) {
+    let pad = 0;
+    for (const s of parseShadows(cs.boxShadow)) if (!s.inset) pad = Math.max(pad, Math.max(Math.abs(s.x), Math.abs(s.y)) + s.blur + Math.max(0, s.spread));
+    if (cs.filter && cs.filter !== 'none') {
+      let m = 0;
+      for (const n of cs.filter.match(/-?[\d.]+px/g) || []) m = Math.max(m, Math.abs(parseFloat(n)));
+      pad = Math.max(pad, m * 3);
+    }
+    return Math.min(pad, 300);
+  }
+
+  // registerRaster records a screenshot job and returns its key and the box
+  // (slide space) the picture will occupy. rect is in viewport px.
+  function registerRaster(el, mode, rect, pad) {
+    const id = H.idOf(el);
+    let x0 = rect.left - pad, y0 = rect.top - pad, x1 = rect.right + pad, y1 = rect.bottom + pad;
+    // Content outside the slide is ignored.
+    x0 = Math.max(x0, G.clip.left); y0 = Math.max(y0, G.clip.top);
+    x1 = Math.min(x1, G.clip.right); y1 = Math.min(y1, G.clip.bottom);
+    if (x1 - x0 < 0.5 || y1 - y0 < 0.5) return null;
+    const key = id + ':' + mode;
+    const box = { x: X(x0), y: Y(y0), w: (x1 - x0) * G.s, h: (y1 - y0) * G.s, rot: 0 };
+    OUT.rasters[key] = { id, mode, clip: { x: x0 + window.scrollX, y: y0 + window.scrollY, width: x1 - x0, height: y1 - y0 }, box: { x: box.x, y: box.y, w: box.w, h: box.h } };
+    return { key, box };
+  }
+
+  // imageFallback registers a screenshot that replaces an image fill whose
+  // format PowerPoint cannot read.
+  function imageFallback(node, el, mode, rect) {
+    if (!node.fill || node.fill.kind !== 'image') return;
+    const reg = registerRaster(el, mode, rect, 0);
+    if (reg) node.fill.image.fallback = '@el:' + reg.key;
+  }
+
+  function rasterNode(el, mode, reason, code, ctx, rect, pad, suffix) {
+    const reg = registerRaster(el, mode, rect || el.getBoundingClientRect(), pad || 0);
+    if (!reg) return null;
+    warn(code, el, 'rasterized: ' + reason);
+    const n = baseNode(el, 'raster', reg.box, { opacity: 1 }, suffix || '-r');
+    n.rasterId = reg.key;
+    n.rasterReason = reason;
+    n.image = { crop: [0, 0, 0, 0], inset: [0, 0, 0, 0], alt: 'Rasterized: ' + reason };
+    const link = linkOf(el);
+    if (link) n.link = link;
+    return n;
+  }
+
+  function effectReason(cs) {
+    if (cs.filter && cs.filter !== 'none') return 'filter';
+    const bf = cs.backdropFilter || cs.webkitBackdropFilter;
+    if (bf && bf !== 'none') return 'backdrop-filter';
+    if (cs.mixBlendMode && cs.mixBlendMode !== 'normal') return 'mix-blend-mode';
+    const mask = cs.maskImage || cs.webkitMaskImage;
+    if (mask && mask !== 'none') return 'mask';
+    if (cs.clipPath && cs.clipPath !== 'none') return 'clip-path';
+    return '';
+  }
+
+  // ---------------------------------------------------------------- fonts
+
+  const famCache = new Map();
+  let webFamilies = null;
+  let measureCtx = null;
+  function mctx() {
+    if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+    return measureCtx;
+  }
+  const unquote = (s) => s.replace(/^["']|["']$/g, '').trim();
+  function installed(name) {
+    const c = mctx();
+    const text = 'mmMwWLliI0O&1@#jgqy';
+    for (const base of ['monospace', 'serif', 'sans-serif']) {
+      c.font = '72px ' + base;
+      const w0 = c.measureText(text).width;
+      c.font = '72px "' + name.replace(/"/g, '') + '", ' + base;
+      if (c.measureText(text).width !== w0) return true;
+    }
+    return false;
+  }
+  function resolveFamily(cs) {
+    const key = cs.fontFamily;
+    let f = famCache.get(key);
+    if (f) return f;
+    if (!webFamilies) {
+      webFamilies = new Set();
+      for (const face of document.fonts) if (face.status === 'loaded') webFamilies.add(unquote(face.family).toLowerCase());
+    }
+    const list = splitTop(key, ',').map(unquote);
+    for (const name of list) {
+      const lower = name.toLowerCase();
+      if (GENERIC.has(lower)) break;
+      if (webFamilies.has(lower)) { f = { family: name, web: true }; break; }
+      if (installed(name)) { f = { family: name, web: false }; break; }
+    }
+    if (!f) {
+      // Resolved by a generic family or the browser default: the Go side asks
+      // Chrome which platform font it actually used for this probe.
+      const id = OUT.probes.length + 1;
+      const span = document.createElement('span');
+      span.setAttribute('data-h2p-probe', String(id));
+      span.style.fontFamily = key;
+      span.textContent = 'The quick brown fox 0123456789';
+      document.body.appendChild(span);
+      const generic = list.map((n) => n.toLowerCase()).find((n) => GENERIC.has(n)) || '';
+      OUT.probes.push({ id, generic, css: key });
+      f = { family: '@probe:' + id, web: false };
+    }
+    famCache.set(key, f);
+    return f;
+  }
+  const metricCache = new Map();
+  function fontMetrics(cs) {
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let m = metricCache.get(font);
+    if (!m) {
+      const c = mctx();
+      c.font = font;
+      const t = c.measureText('Hg');
+      m = { a: t.fontBoundingBoxAscent || 0, d: t.fontBoundingBoxDescent || 0 };
+      metricCache.set(font, m);
+    }
+    return m;
+  }
+
+  // ---------------------------------------------------------------- text
+
+  function baseStyle(cs, L) {
+    const fam = resolveFamily(cs);
+    const weight = parseInt(cs.fontWeight, 10) || 400;
+    const t = {
+      family: fam.family,
+      webFont: fam.web,
+      sizePx: px(cs.fontSize) * L,
+      weight,
+      bold: weight >= 600,
+      italic: cs.fontStyle === 'italic' || cs.fontStyle.startsWith('oblique'),
+      color: parseColor(cs.color),
+      letterSpacingPx: cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing) * L,
+      _transform: cs.textTransform,
+      _ws: cs.whiteSpace,
+    };
+    if (cs.textTransform === 'uppercase') t.caps = 'all';
+    else if (/small-caps/.test(cs.fontVariantCaps || cs.fontVariant || '')) t.caps = 'small';
+    const fillColor = cs.webkitTextFillColor;
+    if (fillColor && fillColor !== cs.color) {
+      const fc = parseColor(fillColor);
+      if (fc.a > 0.003) t.color = fc;
+    }
+    const ts = parseShadows(cs.textShadow);
+    if (ts.length) t.shadow = { offsetX: ts[0].x * L, offsetY: ts[0].y * L, blur: ts[0].blur * L, color: ts[0].color };
+    return t;
+  }
+
+  function gradientTextColor(cs, el) {
+    // background-clip:text with a gradient: use a representative stop.
+    const layers = splitTop(cs.backgroundImage || '', ',');
+    const g = layers.length ? parseLinear(layers[0], 100, 100) : null;
+    if (g) {
+      warn('W_TEXT_GRADIENT', el, 'gradient text is drawn in a single color');
+      return g.stops[Math.floor((g.stops.length - 1) / 2)].color;
+    }
+    return null;
+  }
+
+  function runStyle(pe, st) {
+    let t = st.tpl.get(pe);
+    if (t) return t;
+    const cs = getComputedStyle(pe);
+    t = baseStyle(cs, st.L);
+    let base = 0;
+    for (let p = pe; p; p = p.parentElement) {
+      const pcs = p === pe ? cs : getComputedStyle(p);
+      const dl = pcs.textDecorationLine || '';
+      if (dl.includes('underline')) t.underline = true;
+      if (dl.includes('line-through')) t.strike = true;
+      if ((pcs.backgroundClip === 'text' || pcs.webkitBackgroundClip === 'text') && !t._grad) {
+        const gc = gradientTextColor(pcs, p);
+        if (gc) { t.color = gc; t._grad = true; }
+      }
+      if (p === st.container) break;
+      if (!base) {
+        const va = pcs.verticalAlign;
+        if (va === 'super' || va === 'sub') {
+          base = va === 'super' ? 30 : -25;
+          // DrawingML shrinks baseline-shifted text itself; use the outer size.
+          if (p.parentElement) t.sizePx = px(getComputedStyle(p.parentElement).fontSize) * st.L;
+        }
+      }
+      if (!t.highlight && pcs.display === 'inline' && !st.promoted.has(p)) {
+        const bg = parseColor(pcs.backgroundColor);
+        if (bg.a > 0.003) t.highlight = bg;
+      }
+    }
+    if (base) t.baseline = base;
+    const link = linkOf(pe);
+    if (link) t.link = link;
+    st.tpl.set(pe, t);
+    return t;
+  }
+
+  function pseudoStyle(host, which, st) {
+    const cs = getComputedStyle(host, '::' + which);
+    const t = baseStyle(cs, st.L);
+    const dl = cs.textDecorationLine || '';
+    if (dl.includes('underline')) t.underline = true;
+    if (dl.includes('line-through')) t.strike = true;
+    const link = linkOf(host);
+    if (link) t.link = link;
+    return t;
+  }
+
+  function transformText(text, tr, el) {
+    if (tr === 'lowercase') { warn('W_TEXT_TRANSFORM', el, 'text-transform: lowercase is applied to the text itself'); return text.toLowerCase(); }
+    if (tr === 'capitalize') { warn('W_TEXT_TRANSFORM', el, 'text-transform: capitalize is applied to the text itself'); return text.replace(/(^|[\s\-(\["'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }
+    return text;
+  }
+
+  function pushRun(st, t, text) {
+    const last = st.runs[st.runs.length - 1];
+    if (last && !last.break && last._t === t) {
+      last.text += text;
+      return;
+    }
+    const run = { text, _t: t };
+    for (const k in t) if (k[0] !== '_') run[k] = t[k];
+    st.runs.push(run);
+  }
+  function pushBreak(st) {
+    st.runs.push({ break: true, color: { r: 0, g: 0, b: 0, a: 1 } });
+    st.atStart = true;
+    st.gap = false;
+    st.lines.push('');
+    st.band = null;
+  }
+  function trackWord(st, tn, idx, word, gap) {
+    if (tn && st.track) {
+      R.setStart(tn, idx);
+      R.setEnd(tn, idx + 1);
+      const r = R.getClientRects()[0];
+      if (r && r.height > 0) {
+        const b = st.band;
+        if (b) {
+          const ov = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
+          if (ov < 0.3 * Math.min(b.bottom - b.top, r.height)) {
+            st.lines.push('');
+            st.band = { top: r.top, bottom: r.bottom };
+          }
+        } else st.band = { top: r.top, bottom: r.bottom };
+      }
+    }
+    const i = st.lines.length - 1;
+    st.lines[i] += (gap && st.lines[i] ? ' ' : '') + word;
+  }
+
+  function addText(st, tn, raw, t, el) {
+    const ws = t._ws || 'normal';
+    raw = transformText(raw, t._transform, el);
+    if (/^(pre|pre-wrap|break-spaces)$/.test(ws)) {
+      st.exact = false;
+      const parts = raw.replace(/\r\n?/g, '\n').split('\n');
+      parts.forEach((p, i) => {
+        if (i > 0) pushBreak(st);
+        if (p !== '') { pushRun(st, t, p.replace(/\t/g, '    ')); st.atStart = false; }
+      });
+      return;
+    }
+    const segs = ws === 'pre-line' ? raw.split('\n') : [raw];
+    let offset = 0;
+    segs.forEach((seg, si) => {
+      if (si > 0) pushBreak(st);
+      let text = seg.replace(/[ \t\n\r\f]+/g, ' ');
+      if (text !== '') {
+        if (st.atStart || st.lastSpace) text = text.replace(/^ /, '');
+        if (text !== '') {
+          pushRun(st, t, text);
+          st.atStart = false;
+          st.lastSpace = text.endsWith(' ');
+        }
+        const re = /[^ \t\n\r\f]+/g;
+        let m, end = 0;
+        while ((m = re.exec(seg))) {
+          const gap = st.gap || m.index > end;
+          trackWord(st, tn, offset + m.index, m[0], gap);
+          st.gap = false;
+          end = m.index + m[0].length;
+        }
+        if (end < seg.length) st.gap = true;
+      }
+      offset += seg.length + 1;
+    });
+  }
+
+  function inlineDecoKind(n, cs) {
+    const bg = parseColor(cs.backgroundColor);
+    let border = false;
+    for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (px(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') border = true;
+    const img = cs.backgroundImage !== 'none' && cs.backgroundClip !== 'text' && cs.webkitBackgroundClip !== 'text';
+    if (bg.a <= 0.003 && !border && !img) return '';
+    const rounded = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].some((k) => px(cs[k]) > 0);
+    const padded = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.paddingTop) + px(cs.paddingBottom) > 0;
+    return !border && !img && !rounded && !padded ? 'plain' : 'box';
+  }
+
+  // collectRuns walks inline content. Elements that are not inline are pushed
+  // to st.atomics for the caller to walk as separate nodes.
+  function collectRuns(nodes, st) {
+    for (const n of nodes) {
+      if (n.vp) {
+        const info = (H.state.pseudo.get(n.host) || {})[n.vp];
+        if (info && info.text) {
+          const t = pseudoStyle(n.host, n.vp, st);
+          addText(st, null, info.text, t, n.host);
+        }
+        continue;
+      }
+      if (n.nodeType === 3) {
+        if (n.nodeValue && n.parentElement) addText(st, n, n.nodeValue, runStyle(n.parentElement, st), n.parentElement);
+        continue;
+      }
+      if (n.nodeType !== 1) continue;
+      const cs = getComputedStyle(n);
+      if (cs.display === 'none') continue;
+      if (n.localName === 'br') { pushBreak(st); continue; }
+      if (cs.display === 'contents') { collectRuns(childItems(n), st); continue; }
+      if (cs.display !== 'inline' || REPLACED.has(n.localName)) {
+        st.atomics.push(n);
+        // Keep the following text clear of an in-flow inline box (badge,
+        // icon): reserve its width with no-break spaces.
+        if (st.container && cs.position !== 'absolute' && cs.position !== 'fixed' && cs.float === 'none' && (cs.display.startsWith('inline') || REPLACED.has(n.localName))) {
+          const ccs = getComputedStyle(st.container);
+          const c = mctx();
+          c.font = `${ccs.fontStyle} ${ccs.fontWeight} ${ccs.fontSize} ${ccs.fontFamily}`;
+          const sw = c.measureText('\u00A0').width || px(ccs.fontSize) / 4;
+          const w = n.getBoundingClientRect().width / (st.ctx.ts || 1) + px(cs.marginLeft) + px(cs.marginRight);
+          if (w > 0.5) {
+            const t = st.spacer || (st.spacer = Object.assign(baseStyle(ccs, st.L), { _ws: 'normal', _transform: 'none', _spacer: true }));
+            delete t.caps;
+            addText(st, null, '\u00A0'.repeat(Math.max(1, Math.round(w / sw))), t, n);
+          }
+        }
+        continue;
+      }
+      if (cs.visibility !== 'visible' && !n.querySelector('*')) continue;
+      const kind = inlineDecoKind(n, cs);
+      if (kind === 'box') {
+        const rects = n.getClientRects();
+        if (rects.length === 1 && !st.rot) {
+          st.promoted.add(n);
+          const box = rectBox(rects[0]);
+          const d = decoration(n, cs, box, st.L);
+          if (d.visible && !d.raster) {
+            const node = baseNode(n, 'shape', box, st.ctx, '-i');
+            applyDeco(node, d);
+            st.behind.push(node);
+          }
+        } else warn('W_INLINE_DECORATION', n, 'decorated inline element spans several lines; drawn as a text highlight');
+      }
+      const pinfo = H.state.pseudo.get(n);
+      const kids = [];
+      if (pinfo && pinfo.before && pinfo.before.inlineText) kids.push({ vp: 'before', host: n });
+      for (const k of childItems(n)) kids.push(k);
+      if (pinfo && pinfo.after && pinfo.after.inlineText) kids.push({ vp: 'after', host: n });
+      const saved = st.pinfo;
+      st.pinfo = pinfo || {};
+      collectRuns(kids, st);
+      st.pinfo = saved;
+      if (pinfo) for (const which of ['before', 'after']) if (pinfo[which] && !pinfo[which].inlineText) st.pboxes.push({ host: n, which });
+    }
+  }
+
+  function countLines(rects) {
+    const rs = Array.from(rects).filter((r) => r.height > 0 && r.width > 0).sort((a, b) => a.top - b.top);
+    let n = 0, band = null;
+    for (const r of rs) {
+      if (band) {
+        const ov = Math.min(band.bottom, r.bottom) - Math.max(band.top, r.top);
+        if (ov >= 0.3 * Math.min(band.bottom - band.top, r.height)) {
+          band.bottom = Math.max(band.bottom, r.bottom);
+          continue;
+        }
+      }
+      n++;
+      band = { top: r.top, bottom: r.bottom };
+    }
+    return n;
+  }
+
+  function paraProps(cs, L) {
+    const ta = cs.textAlign, rtl = cs.direction === 'rtl';
+    let align = 'l';
+    if (ta === 'center' || ta === '-webkit-center') align = 'ctr';
+    else if (ta === 'right' || ta === '-webkit-right') align = 'r';
+    else if (ta === 'justify') align = 'just';
+    else if (ta === 'start') align = rtl ? 'r' : 'l';
+    else if (ta === 'end') align = rtl ? 'l' : 'r';
+    const p = { align, runs: [] };
+    if (cs.lineHeight !== 'normal') p.lineHeightPx = px(cs.lineHeight) * L;
+    const m = fontMetrics(cs);
+    if (m.a) { p.ascentPx = m.a * L; p.descentPx = m.d * L; }
+    const ti = px(cs.textIndent) * L;
+    if (ti) p.indentPx = ti;
+    return p;
+  }
+
+  // buildPara turns one inline sequence into a paragraph. Returns null when
+  // the sequence has no visible text. rect is in viewport px, grown to the
+  // line boxes (half-leading included).
+  function buildPara(nodes, el, cs, ctx, pinfo) {
+    const L = G.s * ctx.ts;
+    const wsv = cs.whiteSpace;
+    const st = {
+      runs: [], lines: [''], band: null, atStart: true, lastSpace: false, gap: false, exact: true,
+      atomics: [], behind: [], pboxes: [], promoted: new Set(), tpl: new Map(),
+      container: el, ctx, L, pinfo: pinfo || {}, rot: normAng(ctx.ang) !== 0,
+      track: normAng(ctx.ang) === 0,
+    };
+    collectRuns(nodes, st);
+    // Trim trailing whitespace and trailing breaks.
+    while (st.runs.length) {
+      const last = st.runs[st.runs.length - 1];
+      if (last.break) { st.runs.pop(); continue; }
+      if (!/^(pre|pre-wrap|break-spaces)$/.test(last._t._ws || '')) last.text = last.text.replace(/ +$/, '');
+      if (last.text === '') { st.runs.pop(); continue; }
+      break;
+    }
+    const res = { para: null, rect: null, atomics: st.atomics, behind: st.behind, pboxes: st.pboxes, lineCount: 0 };
+    if (!st.runs.some((r) => !r.break && r.text.trim() !== '')) return res;
+    for (const r of st.runs) delete r._t;
+
+    const para = paraProps(cs, L);
+    para.runs = st.runs;
+
+    // Geometry of the sequence.
+    const real = nodes.filter((n) => !n.vp);
+    let rects = [];
+    if (real.length) {
+      R.setStartBefore(real[0]);
+      R.setEndAfter(real[real.length - 1]);
+      rects = Array.from(R.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
+    }
+    if (rects.length) {
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity, first = rects[0], last = rects[0];
+      for (const r of rects) {
+        left = Math.min(left, r.left); right = Math.max(right, r.right);
+        if (r.top < top) { top = r.top; first = r; }
+        if (r.bottom > bottom) { bottom = r.bottom; last = r; }
+      }
+      if (para.lineHeightPx) {
+        const lh = para.lineHeightPx / G.s; // viewport px
+        top -= (lh - first.height) / 2;
+        bottom += (lh - last.height) / 2;
+      }
+      res.rect = { left, top, right, bottom, width: right - left, height: bottom - top };
+      res.lineCount = countLines(rects);
+    } else {
+      res.lineCount = 1;
+    }
+    const lines = st.lines.filter((l) => l !== '');
+    const wraps = !/^(nowrap|pre)$/.test(wsv);
+    if (st.exact && st.track && wraps && lines.length > 1) para.lines = lines;
+    res.para = para;
+    res.wrap = wraps;
+    return res;
+  }
+
+  // ---------------------------------------------------------------- lists
+
+  const AUTONUM = {
+    decimal: 'arabicPeriod', 'decimal-leading-zero': 'arabicPeriod',
+    'lower-alpha': 'alphaLcPeriod', 'lower-latin': 'alphaLcPeriod',
+    'upper-alpha': 'alphaUcPeriod', 'upper-latin': 'alphaUcPeriod',
+    'lower-roman': 'romanLcPeriod', 'upper-roman': 'romanUcPeriod',
+  };
+  const BUCHAR = { disc: '•', circle: '◦', square: '▪' };
+
+  function bulletFor(li, lcs) {
+    if (lcs.display !== 'list-item') return null;
+    const t = lcs.listStyleType;
+    if (t === 'none') return { kind: 'none' };
+    let b;
+    if (AUTONUM[t]) {
+      b = { kind: 'auto', scheme: AUTONUM[t] };
+      const list = li.parentElement;
+      if (list && list.localName === 'ol' && list.start > 1) b.startAt = list.start;
+    } else if (BUCHAR[t]) b = { kind: 'char', glyph: BUCHAR[t] };
+    else {
+      const m = /^"(.*)"$/s.exec(t);
+      b = { kind: 'char', glyph: (m ? m[1].trim() : '') || '•' };
+    }
+    try {
+      const mcs = getComputedStyle(li, '::marker');
+      const mc = parseColor(mcs.color);
+      if (!sameColor(mc, parseColor(lcs.color))) b.color = mc;
+      const ratio = px(mcs.fontSize) / (px(lcs.fontSize) || 1);
+      if (ratio > 0 && !near(ratio, 1, 0.02)) b.sizePct = Math.round(ratio * 100);
+    } catch (e) { /* ::marker unsupported */ }
+    return b;
+  }
+
+  function visiblyDecorated(cs) {
+    if (parseColor(cs.backgroundColor).a > 0.003 || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none') return true;
+    for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
+      if (px(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none' && parseColor(cs['border' + s + 'Color']).a > 0.003) return true;
+    }
+    return false;
+  }
+
+  // flowParas flattens block content into paragraphs (table cells, lists).
+  // st: {out: [{para, rect}], ok, strict, lost, frameLeft, lineCount}
+  function flowParas(el, ctx, st, level) {
+    const cs = getComputedStyle(el);
+    const L = G.s * ctx.ts;
+    const pinfo = H.state.pseudo.get(el) || {};
+    let seq = [];
+    let bulletDone = false;
+    const flush = () => {
+      const nodes = seq;
+      seq = [];
+      if (!nodes.length) return;
+      const res = buildPara(nodes, el, cs, ctx, pinfo);
+      if (!res || !res.para) return;
+      if (res.atomics.length || res.behind.length || res.pboxes.length) {
+        if (st.strict) st.ok = false;
+        else st.lost = true;
+      }
+      const para = res.para;
+      if (level) para.level = Math.min(level, 8);
+      if (el.localName === 'li') {
+        const b = bulletDone ? { kind: 'none' } : bulletFor(el, cs);
+        bulletDone = true;
+        if (b) para.bullet = b;
+        if (res.rect && st.frameLeft !== undefined) {
+          const r = el.getBoundingClientRect();
+          const contentLeft = r.left + (px(cs.paddingLeft) + px(cs.borderLeftWidth)) * ctx.ts;
+          const ml = Math.max(0, (contentLeft - st.frameLeft) * G.s);
+          if (ml) para.marginLeftPx = ml;
+          if (b && b.kind !== 'none' && ml) {
+            const fs = px(cs.fontSize) * L;
+            para.indentPx = -Math.min(ml, fs * 1.5);
+          }
+        }
+      }
+      st.lineCount += res.lineCount;
+      st.out.push({ para, rect: res.rect });
+    };
+    if (pinfo.before && pinfo.before.inlineText) seq.push({ vp: 'before', host: el });
+    else if (pinfo.before && st.strict) st.ok = false;
+    for (const ch of childItems(el)) {
+      if (ch.nodeType === 3) { seq.push(ch); continue; }
+      if (ch.nodeType !== 1) continue;
+      const ccs = getComputedStyle(ch);
+      if (ccs.display === 'none') continue;
+      if (ccs.display === 'inline' && !REPLACED.has(ch.localName)) { seq.push(ch); continue; }
+      if (REPLACED.has(ch.localName) || ccs.display.startsWith('inline-')) {
+        if (st.strict) st.ok = false;
+        else st.lost = true;
+        continue;
+      }
+      flush();
+      if (ccs.position === 'absolute' || ccs.position === 'fixed' || visiblyDecorated(ccs) || ch.localName === 'table' || effectReason(ccs) || !parseTransform(ccs).ok || parseTransform(ccs).ang) {
+        if (st.strict) st.ok = false;
+        else st.lost = true;
+        if (st.strict) return;
+      }
+      const isList = ch.localName === 'ul' || ch.localName === 'ol';
+      flowParas(ch, ctx, st, isList && el.localName === 'li' ? level + 1 : level);
+      if (st.strict && !st.ok) return;
+    }
+    if (pinfo.after && pinfo.after.inlineText) seq.push({ vp: 'after', host: el });
+    else if (pinfo.after && st.strict) st.ok = false;
+    flush();
+  }
+
+  // finishFlow sets paragraph spacing from the measured gaps and returns the
+  // union rect (viewport px) of all paragraphs.
+  function finishFlow(st) {
+    let top = Infinity, bottom = -Infinity, prevBottom = null;
+    for (const it of st.out) {
+      if (!it.rect) continue;
+      if (prevBottom !== null) {
+        const gap = (it.rect.top - prevBottom) * G.s;
+        if (gap > 0.25) it.para.spaceBefore = gap;
+      }
+      prevBottom = it.rect.bottom;
+      top = Math.min(top, it.rect.top);
+      bottom = Math.max(bottom, it.rect.bottom);
+    }
+    return top === Infinity ? null : { top, bottom };
+  }
+
+  // tryList converts a whole <ul>/<ol> into one text box. Returns null when
+  // the list is not a simple vertical list of text items.
+  function tryList(el, cs, ctx, box) {
+    if (normAng(ctx.ang) !== 0) return null;
+    if (/flex|grid/.test(cs.display)) {
+      if (cs.display.includes('grid') || !/column/.test(cs.flexDirection)) return null;
+    }
+    const items = Array.from(el.children).filter((c) => getComputedStyle(c).display !== 'none');
+    if (!items.length || items.some((c) => c.localName !== 'li')) return null;
+    let prev = null;
+    for (const li of items) {
+      const lcs = getComputedStyle(li);
+      if (visiblyDecorated(lcs) || /flex|grid/.test(lcs.display) || effectReason(lcs) || lcs.transform !== 'none') return null;
+      const r = li.getBoundingClientRect();
+      if (prev && r.top < prev.bottom - 1) return null; // not stacked vertically
+      prev = r;
+    }
+    const er = el.getBoundingClientRect();
+    const st = { out: [], ok: true, strict: true, lost: false, frameLeft: er.left, lineCount: 0 };
+    flowParas(el, ctx, st, 0);
+    if (!st.ok || !st.out.length) return null;
+    const v = finishFlow(st);
+    if (!v) return null;
+    const node = baseNode(el, 'text', { x: box.x, y: Y(v.top), w: box.w, h: (v.bottom - v.top) * G.s }, ctx, '-t');
+    node.text = { insets: [0, 0, 0, 0], anchor: 't', wrap: !/^(nowrap|pre)$/.test(cs.whiteSpace), singleLine: false, paras: st.out.map((o) => o.para) };
+    if (st.out.length === 1 && st.lineCount <= 1) node.text.singleLine = true;
+    return node;
+  }
+
+  // ---------------------------------------------------------------- tables
+
+  function sideOf(cs, s, L) {
+    const style = cs['border' + s + 'Style'];
+    const width = px(cs['border' + s + 'Width']) * L;
+    const color = parseColor(cs['border' + s + 'Color']);
+    if (!(width > 0) || style === 'none' || style === 'hidden' || color.a <= 0.003) return null;
+    return { width, color, dash: DASH[style] || 'solid' };
+  }
+
+  function tableNode(el, cs, ctx, box) {
+    const L = G.s * ctx.ts;
+    const trs = Array.from(el.rows);
+    if (!trs.length) return null;
+    const grid = [];
+    let ncols = 0;
+    trs.forEach((tr, r) => {
+      grid[r] = grid[r] || [];
+      let c = 0;
+      for (const td of tr.cells) {
+        while (grid[r][c]) c++;
+        const cspan = Math.max(1, td.colSpan || 1), rspan = Math.max(1, Math.min(td.rowSpan || 1, trs.length - r));
+        for (let i = 0; i < rspan; i++) {
+          grid[r + i] = grid[r + i] || [];
+          for (let j = 0; j < cspan; j++) grid[r + i][c + j] = { td, tr, origin: i === 0 && j === 0, i, j, cspan, rspan };
+        }
+        c += cspan;
+      }
+      ncols = Math.max(ncols, grid[r].length);
+    });
+    if (!ncols) return null;
+    const tr0 = el.getBoundingClientRect();
+    const xs = new Array(ncols + 1).fill(null), ys = new Array(trs.length + 1).fill(null);
+    for (let r = 0; r < trs.length; r++) {
+      for (let c = 0; c < ncols; c++) {
+        const g = grid[r][c];
+        if (!g || !g.origin) continue;
+        const q = g.td.getBoundingClientRect();
+        xs[c] = q.left;
+        if (xs[c + g.cspan] === null) xs[c + g.cspan] = q.right;
+        ys[r] = q.top;
+        if (ys[r + g.rspan] === null) ys[r + g.rspan] = q.bottom;
+      }
+    }
+    const fillGaps = (a, lo, hi) => {
+      if (a[0] === null) a[0] = lo;
+      a[a.length - 1] = Math.max(a[a.length - 1] === null ? hi : a[a.length - 1], hi);
+      for (let i = 1; i < a.length - 1; i++) {
+        if (a[i] !== null) continue;
+        let j = i;
+        while (a[j] === null) j++;
+        for (let k = i; k < j; k++) a[k] = a[i - 1] + ((a[j] - a[i - 1]) * (k - i + 1)) / (j - i + 1);
+      }
+      for (let i = 1; i < a.length; i++) a[i] = Math.max(a[i], a[i - 1]);
+    };
+    xs[0] = xs[0] === null ? tr0.left : Math.min(xs[0], tr0.left);
+    ys[0] = ys[0] === null ? tr0.top : ys[0];
+    fillGaps(xs, tr0.left, tr0.right);
+    fillGaps(ys, ys[0], ys[ys.length - 1] === null ? tr0.bottom : ys[ys.length - 1]);
+
+    const collapse = cs.borderCollapse === 'collapse';
+    let lost = false;
+    const rows = [];
+    for (let r = 0; r < trs.length; r++) {
+      const cells = [];
+      for (let c = 0; c < ncols; c++) {
+        const g = grid[r][c];
+        const cell = { borders: [null, null, null, null] };
+        if (!g) { cells.push(cell); continue; }
+        // Same flags PowerPoint writes: spans on the first row/column of the
+        // merged block, hMerge/vMerge on the covered cells.
+        if (g.j === 0 && g.cspan > 1) cell.colSpan = g.cspan;
+        if (g.i === 0 && g.rspan > 1) cell.rowSpan = g.rspan;
+        if (g.j > 0) cell.hMerge = true;
+        if (g.i > 0) cell.vMerge = true;
+        if (!g.origin) { cells.push(cell); continue; }
+        const tcs = getComputedStyle(g.td);
+        const rcs = getComputedStyle(g.tr);
+        for (const src of [g.td, g.tr, g.tr.parentElement, el]) {
+          if (!src) continue;
+          const bg = parseColor(getComputedStyle(src).backgroundColor);
+          if (bg.a > 0.003) { cell.fill = { kind: 'solid', color: bg }; break; }
+        }
+        ['Top', 'Right', 'Bottom', 'Left'].forEach((s, i) => {
+          cell.borders[i] = sideOf(tcs, s, L) || (collapse && (s === 'Top' || s === 'Bottom') ? sideOf(rcs, s, L) : null);
+        });
+        const st = { out: [], ok: true, strict: false, lost: false, lineCount: 0 };
+        flowParas(g.td, ctx, st, 0);
+        finishFlow(st);
+        if (st.lost) lost = true;
+        const va = tcs.verticalAlign;
+        cell.text = {
+          insets: [px(tcs.paddingLeft) * L, px(tcs.paddingTop) * L, px(tcs.paddingRight) * L, px(tcs.paddingBottom) * L],
+          anchor: va === 'middle' ? 'ctr' : va === 'bottom' ? 'b' : 't',
+          wrap: !/^(nowrap|pre)$/.test(tcs.whiteSpace),
+          singleLine: false,
+          paras: st.out.map((o) => o.para),
+        };
+        cells.push(cell);
+      }
+      rows.push({ h: (ys[r + 1] - ys[r]) * G.s, cells });
+    }
+    if (lost) warn('W_TABLE_CONTENT', el, 'non-text content inside table cells was dropped');
+    const cols = [];
+    for (let c = 0; c < ncols; c++) cols.push((xs[c + 1] - xs[c]) * G.s);
+    const tb = { x: X(xs[0]), y: Y(ys[0]), w: (xs[ncols] - xs[0]) * G.s, h: (ys[trs.length] - ys[0]) * G.s };
+    const node = baseNode(el, 'table', tb, ctx, '');
+    node.rotate = 0;
+    node.table = { cols, rows };
+    return node;
+  }
+
+  // ---------------------------------------------------------------- images, svg
+
+  function imageNode(el, cs, ctx) {
+    const L = G.s * ctx.ts;
+    const src = el.currentSrc || el.src;
+    if (!src) return null;
+    if (!el.complete || !el.naturalWidth) {
+      warn('W_IMAGE_MISSING', el, 'image did not load and was dropped: ' + (src.startsWith('data:') ? 'data: URI' : src.slice(0, 120)));
+      return null;
+    }
+    const box = boxOf(el, ctx);
+    const pl = (px(cs.paddingLeft) + px(cs.borderLeftWidth)) * L, pt = (px(cs.paddingTop) + px(cs.borderTopWidth)) * L;
+    const pr = (px(cs.paddingRight) + px(cs.borderRightWidth)) * L, pb = (px(cs.paddingBottom) + px(cs.borderBottomWidth)) * L;
+    const cw = box.w - pl - pr, ch = box.h - pt - pb;
+    if (cw <= 0.5 || ch <= 0.5) return null;
+    const nw = el.naturalWidth, nh = el.naturalHeight;
+    let rw = cw, rh = ch;
+    const fit = cs.objectFit;
+    if (nw && nh && fit !== 'fill') {
+      let s;
+      if (fit === 'contain') s = Math.min(cw / nw, ch / nh);
+      else if (fit === 'cover') s = Math.max(cw / nw, ch / nh);
+      else if (fit === 'none') s = L;
+      else s = Math.min(L, cw / nw, ch / nh); // scale-down
+      rw = nw * s;
+      rh = nh * s;
+    }
+    const pos = splitTop(cs.objectPosition || '50% 50%', ' ');
+    const off = (tok, free) => (tok && tok.endsWith('%') ? (parseFloat(tok) / 100) * free : px(tok) * L);
+    const rx = off(pos[0], cw - rw), ry = off(pos[1], ch - rh);
+    const vx0 = Math.max(0, rx), vy0 = Math.max(0, ry), vx1 = Math.min(cw, rx + rw), vy1 = Math.min(ch, ry + rh);
+    if (vx1 - vx0 <= 0.5 || vy1 - vy0 <= 0.5) return null;
+    const full = near(vx0, 0) && near(vy0, 0) && near(vx1, cw) && near(vy1, ch);
+    const nb = { x: box.x + pl + vx0, y: box.y + pt + vy0, w: vx1 - vx0, h: vy1 - vy0, rot: box.rot };
+    const node = baseNode(el, 'image', nb, ctx, '');
+    node.image = {
+      src,
+      crop: [(vx0 - rx) / rw, (vy0 - ry) / rh, (rx + rw - vx1) / rw, (ry + rh - vy1) / rh].map((v) => Math.max(0, v)),
+      inset: [0, 0, 0, 0],
+      alt: el.alt || '',
+    };
+    if (full) {
+      const d = decoration(el, cs, box, L, { skipFill: true });
+      const padded = pl + pt + pr + pb > 0.5 && !d.border;
+      if (!padded) {
+        // radius of the content box
+        const rr = radii(cs, box.w, box.h, L);
+        node.radius = rr.r.map((r) => Math.max(0, r - Math.max(pl, pt)));
+        if (rr.ellipse) node.shape = 'ellipse';
+        if (d.border && !d.border.sides) {
+          // The picture outline is centered on the content edge; grow the
+          // picture back to the border box so the outline stays inside it.
+          node.box = { x: box.x, y: box.y, w: box.w, h: box.h };
+          node.radius = rr.r;
+          node.border = d.border;
+        }
+        if (d.shadow) node.shadow = d.shadow;
+      }
+      applyClip(node, ctx);
+    }
+    const reg = registerRaster(el, 'tree', el.getBoundingClientRect(), 0);
+    if (reg) node.rasterId = reg.key;
+    const link = linkOf(el);
+    if (link) node.link = link;
+    return node;
+  }
+
+  const SVG_PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit', 'opacity', 'fill-opacity', 'stroke-opacity', 'fill-rule', 'clip-rule', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline', 'letter-spacing', 'display', 'visibility', 'stop-color', 'stop-opacity', 'transform'];
+  function serializeSVG(el, w, h) {
+    const clone = el.cloneNode(true);
+    const src = [el, ...el.querySelectorAll('*')], dst = [clone, ...clone.querySelectorAll('*')];
+    if (src.length <= 3000) {
+      for (let i = 0; i < src.length; i++) {
+        if (i === 0) continue;
+        const cs = getComputedStyle(src[i]);
+        let css = '';
+        for (const p of SVG_PROPS) {
+          let v = cs.getPropertyValue(p);
+          if (!v) continue;
+          if ((p === 'fill' || p === 'stroke' || p === 'stop-color') && !/^(none|url|rgb)/.test(v)) {
+            const c = parseColor(v);
+            v = `rgba(${c.r},${c.g},${c.b},${c.a})`;
+          }
+          if (p === 'transform' && (v === 'none' || src[i].hasAttribute('transform'))) continue;
+          css += p + ':' + v + ';';
+        }
+        dst[i].setAttribute('style', css);
+        dst[i].removeAttribute('class');
+      }
+    }
+    const rcs = getComputedStyle(el);
+    const c = parseColor(rcs.color);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', `0 0 ${el.clientWidth || w} ${el.clientHeight || h}`);
+    clone.setAttribute('width', String(Math.round(w * 1000) / 1000));
+    clone.setAttribute('height', String(Math.round(h * 1000) / 1000));
+    clone.removeAttribute('class');
+    clone.removeAttribute('data-h2p-id');
+    const rc = (v) => {
+      if (/^(none|url)/.test(v)) return v;
+      const k = parseColor(v);
+      return `rgba(${k.r},${k.g},${k.b},${k.a})`;
+    };
+    clone.setAttribute('style', `color:rgba(${c.r},${c.g},${c.b},${c.a});fill:${rc(rcs.fill)};stroke:${rc(rcs.stroke)};stroke-width:${rcs.strokeWidth};overflow:${rcs.overflow === 'visible' ? 'visible' : 'hidden'}`);
+    for (const s of clone.querySelectorAll('script')) s.remove();
+    return new XMLSerializer().serializeToString(clone);
+  }
+
+  function svgNode(el, cs, ctx) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 0.5 || r.height < 0.5) return null;
+    // <use> pointing outside this <svg> (icon sprites) cannot be made standalone.
+    for (const u of el.querySelectorAll('use')) {
+      const href = u.getAttribute('href') || u.getAttribute('xlink:href') || '';
+      if (!href.startsWith('#') || !el.querySelector('[id="' + href.slice(1).replace(/"/g, '') + '"]')) {
+        return rasterNode(el, 'tree', 'svg with external <use> reference', 'W_RASTER_ELEMENT', ctx);
+      }
+    }
+    if (el.querySelector('foreignObject')) return rasterNode(el, 'tree', 'svg with foreignObject', 'W_RASTER_ELEMENT', ctx);
+    const reg = registerRaster(el, 'tree', r, 0);
+    if (!reg) return null;
+    const whole = near(reg.box.w, r.width * G.s, 1) && near(reg.box.h, r.height * G.s, 1);
+    if (!whole || normAng(ctx.ang) !== 0) {
+      // Partly outside the slide or rotated: the PNG is the faithful form.
+      delete OUT.rasters[reg.key];
+      return rasterNode(el, 'tree', 'svg clipped by the slide or rotated', 'W_RASTER_ELEMENT', ctx);
+    }
+    const node = baseNode(el, 'svg', reg.box, ctx, '');
+    const id = H.idOf(el);
+    OUT.svgs[id] = serializeSVG(el, r.width, r.height);
+    node.image = { media: '@svg:' + id, crop: [0, 0, 0, 0], inset: [0, 0, 0, 0], alt: el.getAttribute('aria-label') || (el.querySelector('title') || {}).textContent || '' };
+    node.rasterId = reg.key;
+    const link = linkOf(el);
+    if (link) node.link = link;
+    return node;
+  }
+
+  // ---------------------------------------------------------------- walk
+
+  function childItems(el) {
+    const out = [];
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3) out.push(n);
+      else if (n.nodeType === 1) {
+        if (getComputedStyle(n).display === 'contents') out.push(...childItems(n));
+        else out.push(n);
+      }
+    }
+    return out;
+  }
+
+  function zKey(cs) {
+    const positioned = cs.position !== 'static';
+    const zi = cs.zIndex === 'auto' ? null : parseInt(cs.zIndex, 10);
+    if (zi !== null && !Number.isNaN(zi) && zi !== 0) return zi < 0 ? [0, zi] : [3, zi];
+    if (positioned || zi === 0 || +cs.opacity < 1 || cs.transform !== 'none') return [2, 0];
+    return [1, 0];
+  }
+  const unit = (node, z) => ({ node, z });
+  function sortUnits(units) {
+    return units
+      .map((u, i) => ({ u, i }))
+      .sort((a, b) => a.u.z[0] - b.u.z[0] || a.u.z[1] - b.u.z[1] || a.i - b.i)
+      .map((x) => x.u);
+  }
+
+  function hasInlineContent(n) {
+    return /\S/.test(n.textContent) || n.localName === 'br' || n.hasAttribute('data-h2p-ps') || !!n.querySelector('[data-h2p-ps],br,img,svg');
+  }
+
+  // classify splits the children of a block container into inline sequences
+  // and separately walked elements, in DOM order.
+  function classify(el, cs, pinfo) {
+    const flexy = /flex|grid/.test(cs.display);
+    const order = [];
+    let seq = null;
+    const endSeq = () => {
+      if (seq) {
+        if (seq.has) order.push({ t: 'seq', nodes: seq.nodes, anon: false });
+        else for (const n of seq.nodes) if (n.nodeType === 1) order.push({ t: 'el', el: n, soft: true });
+        seq = null;
+      }
+    };
+    const add = (n, has) => {
+      seq = seq || { nodes: [], has: false };
+      seq.nodes.push(n);
+      if (has) seq.has = true;
+    };
+    const pseudoItem = (which) => {
+      const p = pinfo[which];
+      if (!p) return;
+      if (p.inlineText) {
+        if (flexy) { endSeq(); order.push({ t: 'seq', nodes: [{ vp: which, host: el }], anon: true }); }
+        else add({ vp: which, host: el }, true);
+      } else {
+        const pcs = getComputedStyle(el, '::' + which);
+        const oof = pcs.position === 'absolute' || pcs.position === 'fixed';
+        const inl = pcs.display.startsWith('inline');
+        if (!oof && !inl && !flexy) endSeq();
+        order.push({ t: 'pbox', which, soft: oof || inl, inline: inl && !oof && !flexy });
+      }
+    };
+    pseudoItem('before');
+    for (const n of childItems(el)) {
+      if (n.nodeType === 3) {
+        const has = /[^ \t\n\r\f]/.test(n.nodeValue);
+        if (flexy) {
+          if (has) { endSeq(); order.push({ t: 'seq', nodes: [n], anon: true }); }
+        } else if (has || seq) add(n, has);
+        continue;
+      }
+      if (n.nodeType !== 1) continue;
+      const ncs = getComputedStyle(n);
+      if (ncs.display === 'none') continue;
+      if (!flexy && ncs.display === 'inline' && !REPLACED.has(n.localName)) {
+        add(n, hasInlineContent(n));
+        continue;
+      }
+      const oof = ncs.position === 'absolute' || ncs.position === 'fixed';
+      const atomic = !flexy && (ncs.display.startsWith('inline') || (REPLACED.has(n.localName) && ncs.display === 'inline'));
+      if (atomic) {
+        // stays in the inline sequence: collectRuns reserves its width and
+        // hands it back to be walked as its own node
+        add(n, false);
+        continue;
+      }
+      if (oof) {
+        order.push({ t: 'el', el: n, soft: true });
+        continue;
+      }
+      endSeq();
+      order.push({ t: 'el', el: n, soft: false });
+    }
+    pseudoItem('after');
+    endSeq();
+    return { order, flexy };
+  }
+
+  function pseudoUnits(el, which, ctx) {
+    const info = (H.state.pseudo.get(el) || {})[which];
+    const q = (O.pseudo[el.getAttribute('data-h2p-id')] || {})[which];
+    if (!info || !q) return [];
+    const pcs = getComputedStyle(el, '::' + which);
+    if (pcs.visibility !== 'visible') return [];
+    const op = ctx.opacity * +pcs.opacity;
+    if (op <= 0.003) return [];
+    const tr = parseTransform(pcs);
+    const pctx = { ...ctx, opacity: op, ts: ctx.ts * (tr.ok ? tr.sc : 1) };
+    const L = G.s * pctx.ts;
+    const z = zKey(pcs);
+    const xs = [q[0], q[2], q[4], q[6]], ys = [q[1], q[3], q[5], q[7]];
+    const aabb = { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
+    const effect = effectReason(pcs) || (!tr.ok ? 'transform' : '');
+    if (effect) {
+      const n = rasterNode(el, which, effect, 'W_RASTER_EFFECT', pctx, aabb, shadowPad(pcs, L), '-p' + which[0]);
+      return n ? [unit(n, z)] : [];
+    }
+    const box = quadBox(q);
+    if (box.w < 0.25 && box.h < 0.25) return [];
+    const d = decoration(el, pcs, box, L);
+    const out = [];
+    let node = null;
+    if (d.raster) {
+      const n = rasterNode(el, which, d.raster, 'W_RASTER_DECORATION', pctx, aabb, shadowPad(pcs, L), '-p' + which[0]);
+      if (n) out.push(unit(n, z));
+    } else if (d.visible) {
+      node = baseNode(el, 'shape', box, pctx, '-p' + which[0]);
+      applyDeco(node, d);
+      applyClip(node, ctx);
+      if (!box.rot) imageFallback(node, el, which, aabb);
+    }
+    if (info.text && !d.raster) {
+      const st = { runs: [], lines: [''], band: null, atStart: true, lastSpace: false, gap: false, exact: false, track: false, L, tpl: new Map(), promoted: new Set() };
+      addText(st, null, info.text, pseudoStyle(el, which, st), el);
+      for (const r of st.runs) delete r._t;
+      if (st.runs.length) {
+        const para = paraProps(pcs, L);
+        para.runs = st.runs;
+        if (!node) node = baseNode(el, 'text', box, pctx, '-p' + which[0]);
+        const flexy = /flex|grid/.test(pcs.display);
+        node.text = {
+          insets: [(px(pcs.paddingLeft) + px(pcs.borderLeftWidth)) * L, (px(pcs.paddingTop) + px(pcs.borderTopWidth)) * L, (px(pcs.paddingRight) + px(pcs.borderRightWidth)) * L, (px(pcs.paddingBottom) + px(pcs.borderBottomWidth)) * L],
+          anchor: flexy && /center/.test(pcs.alignItems) ? 'ctr' : 't',
+          wrap: false, singleLine: true, paras: [para],
+        };
+        if (flexy && /center/.test(pcs.justifyContent)) para.align = 'ctr';
+      }
+    }
+    if (node) out.push(unit(node, z));
+    return out;
+  }
+
+  // adjustFlexText positions merged text inside a flex/grid container from
+  // where Chrome actually put it.
+  function adjustFlexText(node, body, rect, single) {
+    const b = node.box, ins = body.insets;
+    const inner = { l: b.x + ins[0], t: b.y + ins[1], r: b.x + b.w - ins[2], b: b.y + b.h - ins[3] };
+    const tr = { l: X(rect.left), t: Y(rect.top), r: X(rect.right), b: Y(rect.bottom) };
+    const tGap = tr.t - inner.t, bGap = inner.b - tr.b;
+    if (tGap > 1 || bGap > 1) {
+      if (Math.abs(tGap - bGap) <= 1.5) body.anchor = 'ctr';
+      else if (bGap < 1) body.anchor = 'b';
+      else ins[1] += Math.max(0, tGap);
+    }
+    if (single) {
+      const lGap = tr.l - inner.l, rGap = inner.r - tr.r;
+      if (lGap > 1 || rGap > 1) {
+        const para = body.paras[0];
+        if (Math.abs(lGap - rGap) <= 1.5) para.align = 'ctr';
+        else if (rGap < 1) para.align = 'r';
+        else if (lGap > 1) { ins[0] += lGap; para.align = 'l'; }
+      }
+    }
+  }
+
+  function overflowsClip(el, cs) {
+    if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) return true;
+    const r = el.getBoundingClientRect();
+    const kids = el.querySelectorAll('*');
+    if (kids.length > 400) return false;
+    for (const k of kids) {
+      const q = k.getBoundingClientRect();
+      if (q.width < 0.5 || q.height < 0.5) continue;
+      if (q.left < r.left - 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 1) {
+        const kcs = getComputedStyle(k);
+        if (kcs.display !== 'none' && kcs.visibility === 'visible') return true;
+      }
+    }
+    return false;
+  }
+
+  // walk returns the units (node + z key) produced by el and its subtree.
+  function walk(el, ctx, isRoot) {
+    if (el.hasAttribute('data-h2p-skip') || el.hasAttribute('data-h2p-probe')) return [];
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none') return [];
+    const tag = el.localName;
+    if (cs.display === 'contents') {
+      let out = [];
+      for (const ch of el.children) out = out.concat(walk(ch, ctx));
+      return out;
+    }
+    const op = isRoot ? 1 : ctx.opacity * +cs.opacity;
+    if (op <= 0.003) return [];
+    const hidden = cs.visibility !== 'visible';
+    const tr = isRoot ? { ok: true, ang: 0, sc: 1 } : parseTransform(cs);
+    const z = isRoot ? [1, 0] : zKey(cs);
+    const L0 = G.s * ctx.ts;
+
+    if (!isRoot) {
+      const effect = effectReason(cs) || (!tr.ok ? 'transform' : '');
+      if (effect) {
+        if (hidden) return [];
+        const n = rasterNode(el, 'tree', effect, 'W_RASTER_EFFECT', ctx, null, shadowPad(cs, L0));
+        return n ? [unit(n, z)] : [];
+      }
+      if (RASTER_TAGS.has(tag)) {
+        if (hidden || (tag === 'input' && el.type === 'hidden')) return [];
+        const n = rasterNode(el, 'tree', '<' + tag + '>', 'W_RASTER_ELEMENT', ctx);
+        return n ? [unit(n, z)] : [];
+      }
+    }
+    const nctx = { ...ctx, opacity: op, ang: ctx.ang + tr.ang, ts: ctx.ts * tr.sc };
+    const L = G.s * nctx.ts;
+    if (tag === 'img') {
+      if (hidden) return [];
+      const n = imageNode(el, cs, nctx);
+      return n ? [unit(n, z)] : [];
+    }
+    if (tag === 'svg') {
+      if (hidden) return [];
+      const n = svgNode(el, cs, nctx);
+      return n ? [unit(n, z)] : [];
+    }
+    if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml') return [];
+    const box = isRoot ? { x: 0, y: 0, w: G.W, h: G.H, rot: 0 } : boxOf(el, nctx);
+
+    if (tag === 'table' && !hidden) {
+      const out = [];
+      const d = decoration(el, cs, box, L);
+      if (d.shadow || d.radius.some((r) => r > 0)) {
+        // keep the table's own frame only when it is more than cell borders
+        if (!d.raster && (d.fill || d.shadow)) {
+          const s = baseNode(el, 'shape', box, nctx, '-b');
+          applyDeco(s, { ...d, border: null });
+          out.push(unit(s, z));
+        }
+      }
+      const n = tableNode(el, cs, nctx, box);
+      if (n) out.push(unit(n, z));
+      if (el.caption) out.push(...walk(el.caption, nctx));
+      return out;
+    }
+
+    // overflow clipping
+    const clipping = !isRoot && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible');
+    if (clipping) {
+      if (!hidden && overflowsClip(el, cs)) {
+        const n = rasterNode(el, 'tree', 'overflow clipping', 'W_RASTER_CLIP', ctx, null, shadowPad(cs, L0));
+        return n ? [unit(n, z)] : [];
+      }
+      const rr = radii(cs, box.w, box.h, L);
+      if (rr.r.some((r) => r > 0) && !box.rot) {
+        const bw = [px(cs.borderLeftWidth) * L, px(cs.borderTopWidth) * L, px(cs.borderRightWidth) * L, px(cs.borderBottomWidth) * L];
+        const m = Math.max(...bw);
+        nctx.clip = { x: box.x + bw[0], y: box.y + bw[1], w: box.w - bw[0] - bw[2], h: box.h - bw[1] - bw[3], r: rr.r.map((r) => Math.max(0, r - m)), ellipse: rr.ellipse };
+      } else nctx.clip = null;
+    }
+
+    // own decoration
+    const own = [];
+    let shape = null;
+    if (!hidden) {
+      const d = decoration(el, cs, box, L, { skipFill: isRoot || G.skipFill === el });
+      if (isRoot) { d.visible = false; d.raster = ''; } // the root's fill is the slide background
+      if (d.raster) {
+        const n = rasterNode(el, 'deco', d.raster, 'W_RASTER_DECORATION', nctx, null, shadowPad(cs, L), '-d');
+        if (n) { n.opacity = 1; own.push(n); }
+      } else if (d.visible) {
+        shape = baseNode(el, 'shape', box, nctx, '');
+        applyDeco(shape, d);
+        applyClip(shape, ctx);
+        if (!box.rot) imageFallback(shape, el, 'deco', el.getBoundingClientRect());
+        own.push(shape);
+      }
+    }
+
+    // whole simple lists become one text box
+    if ((tag === 'ul' || tag === 'ol') && !hidden && !isRoot) {
+      const list = tryList(el, cs, nctx, box);
+      if (list) {
+        own.push(list);
+        return [unit(own.length > 1 ? group(el, own, nctx) : own[0], z)];
+      }
+    }
+
+    const pinfo = H.state.pseudo.get(el) || {};
+    const { order, flexy } = classify(el, cs, pinfo);
+    const seqs = order.filter((o) => o.t === 'seq');
+    const blocking = order.some((o) => o.t !== 'seq' && !o.soft);
+    const merged = seqs.length === 1 && !blocking && !hidden;
+    const insets = [(px(cs.paddingLeft) + px(cs.borderLeftWidth)) * L, (px(cs.paddingTop) + px(cs.borderTopWidth)) * L, (px(cs.paddingRight) + px(cs.borderRightWidth)) * L, (px(cs.paddingBottom) + px(cs.borderBottomWidth)) * L];
+    const wraps = !/^(nowrap|pre)$/.test(cs.whiteSpace);
+    let kids = [];
+
+    const afterText = (res) => {
+      for (const n of res.behind) kids.push(unit(n, [1, 0]));
+      const later = [];
+      for (const a of res.atomics) later.push(...walk(a, nctx));
+      for (const p of res.pboxes) later.push(...pseudoUnits(p.host, p.which, nctx));
+      return later;
+    };
+
+    for (const item of order) {
+      if (item.t === 'el') {
+        kids = kids.concat(walk(item.el, nctx));
+        continue;
+      }
+      if (item.t === 'pbox') {
+        kids = kids.concat(pseudoUnits(el, item.which, nctx));
+        continue;
+      }
+      // inline sequence
+      const res = buildPara(item.nodes, el, cs, nctx, pinfo);
+      if (!res) continue;
+      const later = afterText(res);
+      if (res.para && !hidden) {
+        const para = res.para;
+        // an inline-level ::before box (dot, icon) shifts the first line
+        const lead = order.find((o) => o.t === 'pbox' && o.which === 'before' && o.inline);
+        if (lead && item === seqs[0]) {
+          const q = (O.pseudo[el.getAttribute('data-h2p-id')] || {}).before;
+          if (q) {
+            const pcs = getComputedStyle(el, '::before');
+            para.indentPx = (para.indentPx || 0) + Math.hypot(q[2] - q[0], q[3] - q[1]) * G.s + (px(pcs.marginLeft) + px(pcs.marginRight)) * L;
+          }
+        }
+        const single = res.lineCount <= 1 && !para.runs.some((r) => r.break);
+        const body = { insets: [0, 0, 0, 0], anchor: 't', wrap: wraps, singleLine: single, paras: [para] };
+        let node;
+        if (merged) {
+          body.insets = insets.slice();
+          if (tag === 'li') {
+            const b = bulletFor(el, cs);
+            if (b && b.kind !== 'none' && !shape && !box.rot && el.parentElement) {
+              // marker sits outside the li box: widen the frame to hold it
+              const gutter = Math.max(0, Math.min(box.x - X(el.parentElement.getBoundingClientRect().left), 4 * px(cs.fontSize) * L));
+              if (gutter > 2) {
+                box.x -= gutter;
+                box.w += gutter;
+                para.bullet = b;
+                para.marginLeftPx = gutter;
+                para.indentPx = -Math.min(gutter, px(cs.fontSize) * L * 1.5);
+              }
+            } else if (b) para.bullet = { kind: 'none' };
+          }
+          if (shape) {
+            node = shape;
+            node.text = body;
+          } else {
+            node = baseNode(el, 'text', box, nctx, '-t');
+            node.text = body;
+            own.push(node);
+          }
+          if (flexy && res.rect && !box.rot) adjustFlexText(node, body, res.rect, single);
+          else if (flexy) {
+            // rotated: line boxes are not axis-aligned, go by the CSS intent
+            const col = /column/.test(cs.flexDirection) && cs.display.includes('flex');
+            const main = /center/.test(cs.justifyContent), cross = /center/.test(cs.alignItems);
+            if (col ? main : cross) body.anchor = 'ctr';
+            if (col ? cross : main) para.align = 'ctr';
+          }
+        } else if (res.rect && !box.rot) {
+          // anonymous block: frame from the line boxes
+          const nb = flexy || item.anon
+            ? rectBox(res.rect)
+            : { x: box.x + insets[0], y: Y(res.rect.top), w: Math.max(1, box.w - insets[0] - insets[2]), h: res.rect.height * G.s };
+          node = baseNode(el, 'text', nb, nctx, '-t' + seqs.indexOf(item));
+          node.text = body;
+          kids.push(unit(node, [1, 0]));
+        } else {
+          node = baseNode(el, 'text', box, nctx, '-t' + seqs.indexOf(item));
+          body.insets = insets.slice();
+          node.text = body;
+          kids.push(unit(node, [1, 0]));
+        }
+      }
+      kids = kids.concat(later);
+    }
+
+    kids = sortUnits(kids);
+    if (!isRoot && +cs.opacity < 1 && kids.length + own.length > 1) {
+      const boxes = kids.map((k) => k.node.box).concat(own.map((n) => n.box));
+      let overlap = false;
+      for (let i = 0; i < boxes.length && !overlap; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i], b = boxes[j];
+          if (a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5) { overlap = true; break; }
+        }
+      }
+      if (overlap) warn('W_GROUP_OPACITY', el, 'opacity is applied to each overlapping descendant separately');
+    }
+    if (isRoot) return own.map((n) => unit(n, [1, 0])).concat(kids);
+    if (!own.length) {
+      if (z[0] !== 1) for (const k of kids) k.z = z;
+      return kids;
+    }
+    if (!kids.length) return own.length === 1 ? [unit(own[0], z)] : [unit(group(el, own, nctx), z)];
+    return [unit(group(el, own.concat(kids.map((k) => k.node)), nctx), z)];
+  }
+
+  function group(el, children, ctx) {
+    const g = baseNode(el, 'group', union(children.map((c) => c.box)), ctx, '-g');
+    g.rotate = 0;
+    g.opacity = 1;
+    g.children = children;
+    return g;
+  }
+
+  // ---------------------------------------------------------------- slides
+
+  function extractSlide(root, i) {
+    const page = H.state.mode === 'page';
+    const W = O.width, Hh = O.height;
+    G = { i, ox: 0, oy: 0, s: 1, dx: 0, dy: 0, W, H: Hh, skipFill: null, clip: { left: 0, top: 0, right: W, bottom: Hh } };
+    const slide = { nodes: [], notes: H.state.notes[i] || '' };
+    if (!page) {
+      const rr = root.getBoundingClientRect();
+      G.ox = rr.left;
+      G.oy = rr.top;
+      G.clip = { left: rr.left, top: rr.top, right: rr.right, bottom: rr.bottom };
+      if (Math.abs(rr.width - W) > 1 || Math.abs(rr.height - Hh) > 1) {
+        const scale = O.sizeMismatch !== 'crop' && rr.width > 0 && rr.height > 0;
+        warn('W_SLIDE_SIZE_MISMATCH', root, `slide element is ${Math.round(rr.width)}x${Math.round(rr.height)} px, expected ${W}x${Hh}; content was ${scale ? 'scaled to fit' : 'cropped'}`);
+        if (scale) {
+          G.s = Math.min(W / rr.width, Hh / rr.height);
+          G.dx = (W - rr.width * G.s) / 2;
+          G.dy = (Hh - rr.height * G.s) / 2;
+        } else {
+          G.clip.right = Math.min(rr.right, rr.left + W);
+          G.clip.bottom = Math.min(rr.top + Hh, rr.bottom);
+        }
+      }
+    }
+    // Slide background: the root's own fill (page mode: html, else body).
+    let bgEl = root;
+    const full = { x: 0, y: 0, w: W, h: Hh };
+    let d = decoration(root, getComputedStyle(root), full, G.s);
+    if (page && !d.fill && !d.raster && document.body) {
+      const bd = decoration(document.body, getComputedStyle(document.body), full, G.s);
+      if (bd.fill || bd.raster) {
+        d = bd;
+        bgEl = document.body;
+        G.skipFill = document.body;
+      }
+    }
+    const ctx = { opacity: 1, ang: 0, ts: 1, clip: null };
+    if (d.raster) {
+      const rect = page ? { left: 0, top: 0, right: W, bottom: Hh } : root.getBoundingClientRect();
+      const n = rasterNode(bgEl, 'deco', d.raster, 'W_RASTER_DECORATION', ctx, rect, 0, '-bg');
+      if (n) { n.name = 'background'; slide.nodes.push(n); }
+    } else if (d.fill) {
+      slide.background = d.fill;
+      if (d.fill.kind === 'image') {
+        const reg = registerRaster(bgEl, 'deco', page ? { left: 0, top: 0, right: W, bottom: Hh } : root.getBoundingClientRect(), 0);
+        if (reg) d.fill.image.fallback = '@el:' + reg.key;
+      }
+    }
+    for (const u of walk(root, ctx, true)) slide.nodes.push(u.node);
+    return slide;
+  }
+
+  H.extract = async function (o) {
+    O = o;
+    O.pseudo = O.pseudo || {};
+    OUT = { mode: H.state.mode, slides: [], warnings: H.state.warnings.slice(), rasters: {}, svgs: {}, probes: [] };
+    warned.clear();
+    await preloadBackgrounds(H.state.roots);
+    H.state.roots.forEach((root, i) => {
+      OUT.slides.push(extractSlide(root, i));
+    });
+    return JSON.stringify(OUT, (k, v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v));
+  };
+})();

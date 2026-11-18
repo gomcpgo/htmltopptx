@@ -1,0 +1,5 @@
+/htmltopptx
+/dist/
+*.pptx
+!testdata/**/*.pptx
+.DS_Store

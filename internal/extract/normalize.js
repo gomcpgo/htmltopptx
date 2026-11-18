@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// normalize.js prepares the live page for extraction. It never changes the
+// DOM tree (so structural selectors such as :first-child keep matching); it
+// only adds attributes and one stylesheet.
+//
+//  - freezes motion and jumps animations to their end state
+//  - finds the slide roots and resolves the input mode
+//  - records speaker notes and hides them
+//  - discovers ::before / ::after pseudo-elements that produce output
+(() => {
+  'use strict';
+  const H = (window.__h2p = window.__h2p || {});
+  const HTML_NS = 'http://www.w3.org/1999/xhtml';
+
+  const SHOT = 'html[data-h2p-shot]';
+  const CSS_TEXT = [
+    '*,*::before,*::after{animation-play-state:paused!important;animation-delay:-1ms!important;transition:none!important;caret-color:transparent!important}',
+    '[data-h2p-skip]{display:none!important}',
+    '[data-h2p-probe]{position:absolute!important;left:-99999px!important;top:0!important;visibility:hidden!important;white-space:nowrap!important}',
+    // Screenshot isolation: hide everything, then show only the target.
+    `${SHOT}:not([data-h2p-show]),${SHOT} body:not([data-h2p-show]){background:transparent!important}`,
+    `${SHOT} *,${SHOT} *::before,${SHOT} *::after{visibility:hidden!important}`,
+    `${SHOT} [data-h2p-show="tree"],${SHOT} [data-h2p-show="tree"] *,${SHOT} [data-h2p-show="tree"]::before,${SHOT} [data-h2p-show="tree"]::after,${SHOT} [data-h2p-show="tree"] *::before,${SHOT} [data-h2p-show="tree"] *::after{visibility:visible!important}`,
+    `${SHOT} [data-h2p-show="deco"]{visibility:visible!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}`,
+    `${SHOT} [data-h2p-show="before"]::before,${SHOT} [data-h2p-show="after"]::after{visibility:visible!important}`,
+  ].join('\n');
+
+  let idSeq = 0;
+  H.idOf = (el) => {
+    let id = el.getAttribute('data-h2p-id');
+    if (!id) {
+      id = 'e' + ++idSeq;
+      el.setAttribute('data-h2p-id', id);
+    }
+    return id;
+  };
+
+  // parseContent turns a computed `content` value into text. It returns null
+  // when the value has parts that cannot be expressed as text (counter(), url()).
+  function parseContent(c) {
+    let out = '';
+    let rest = c;
+    const re = /^\s*"((?:[^"\\]|\\[\s\S])*)"/;
+    for (;;) {
+      const m = re.exec(rest);
+      if (!m) break;
+      out += m[1].replace(/\\([0-9a-fA-F]{1,6})\s?|\\([\s\S])/g, (_, hex, ch) =>
+        hex ? String.fromCodePoint(parseInt(hex, 16)) : ch
+      );
+      rest = rest.slice(m[0].length);
+    }
+    rest = rest.trim();
+    if (rest.startsWith('/')) rest = ''; // alt text
+    return rest === '' ? out : null;
+  }
+
+  function hasDeco(cs) {
+    if (cs.backgroundImage !== 'none') return true;
+    if (!/rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\)|^transparent$/.test(cs.backgroundColor)) return true;
+    if (cs.boxShadow !== 'none') return true;
+    for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
+      if (parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none' && cs['border' + s + 'Style'] !== 'hidden') return true;
+    }
+    return false;
+  }
+
+  H.normalize = function (o) {
+    if (!document.getElementById('h2p-style')) {
+      const st = document.createElement('style');
+      st.id = 'h2p-style';
+      st.textContent = CSS_TEXT;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    // Show the end state of entrance animations rather than their first frame.
+    try {
+      for (const a of document.getAnimations()) {
+        try {
+          a.finish();
+        } catch (e) {
+          try { a.pause(); } catch (e2) { /* ignore */ }
+        }
+      }
+    } catch (e) { /* ignore */ }
+
+    const warnings = [];
+    let roots = [];
+    let mode = o.mode;
+    if (mode !== 'page') {
+      let all = [];
+      try {
+        all = Array.from(document.querySelectorAll(o.selector));
+      } catch (e) {
+        return JSON.stringify({ error: 'invalid slide selector: ' + o.selector });
+      }
+      all = all.filter((r) => !all.some((p) => p !== r && p.contains(r)));
+      for (const r of all) {
+        if (getComputedStyle(r).display === 'none') {
+          warnings.push({ code: 'W_SLIDE_HIDDEN', slide: 0, element: H.cssPath ? H.cssPath(r) : '', message: 'slide element has display:none and was skipped' });
+        } else {
+          roots.push(r);
+        }
+      }
+    }
+    if (mode === 'selector' && roots.length === 0) {
+      return JSON.stringify({ error: 'slide selector ' + JSON.stringify(o.selector) + ' matched no visible elements' });
+    }
+    if (roots.length === 0) {
+      mode = 'page';
+      roots = [document.documentElement];
+    } else {
+      mode = 'selector';
+    }
+
+    // Speaker notes.
+    const notes = [];
+    for (const root of roots) {
+      let text = '';
+      if (o.notes) {
+        let els = [];
+        try {
+          els = Array.from((mode === 'page' ? document : root).querySelectorAll(o.notes));
+        } catch (e) { /* invalid selector: no notes */ }
+        text = els.map((e) => (e.innerText || '').trim()).filter(Boolean).join('\n');
+        els.forEach((e) => e.setAttribute('data-h2p-skip', ''));
+      }
+      notes.push(text);
+    }
+
+    // Pseudo-elements.
+    const pseudo = new Map(); // element -> {before, after}
+    const geomHosts = [];
+    for (const root of roots) {
+      const els = [root, ...root.querySelectorAll('*')];
+      for (const el of els) {
+        if (el.namespaceURI !== HTML_NS) continue;
+        let info = null;
+        let needGeom = false;
+        for (const which of ['before', 'after']) {
+          const pcs = getComputedStyle(el, '::' + which);
+          const c = pcs.content;
+          if (!c || c === 'none' || c === 'normal' || pcs.display === 'none') continue;
+          const text = parseContent(c);
+          if (text === null) {
+            warnings.push({ code: 'W_PSEUDO_CONTENT', slide: 0, element: H.cssPath ? H.cssPath(el) : el.localName, message: `::${which} content ${c} cannot be converted and was dropped` });
+            continue;
+          }
+          const deco = hasDeco(pcs);
+          if (text === '' && !deco) continue;
+          const positioned = pcs.position === 'absolute' || pcs.position === 'fixed';
+          const inlineText = pcs.display === 'inline' && !deco && !positioned && pcs.float === 'none';
+          info = info || {};
+          info[which] = { text, inlineText };
+          if (!inlineText) needGeom = true;
+        }
+        if (info) {
+          pseudo.set(el, info);
+          el.setAttribute('data-h2p-ps', '');
+          if (needGeom) geomHosts.push(H.idOf(el));
+        }
+      }
+    }
+
+    // Lazy images below the fold would never load.
+    for (const img of document.images) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+    }
+
+    H.state = { mode, roots, notes, pseudo, warnings };
+    return JSON.stringify({ mode, slides: roots.length, geomHosts });
+  };
+
+  // H.ready resolves when fonts and images have finished loading.
+  H.ready = async function () {
+    for (const img of document.images) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+    }
+    try {
+      await document.fonts.ready;
+    } catch (e) { /* ignore */ }
+    await Promise.all(
+      Array.from(document.images).map((img) => {
+        if (img.complete) return img.naturalWidth ? img.decode().catch(() => {}) : null;
+        return new Promise((res) => {
+          img.addEventListener('load', () => img.decode().catch(() => {}).then(res), { once: true });
+          img.addEventListener('error', res, { once: true });
+        });
+      })
+    );
+    try {
+      await document.fonts.ready;
+    } catch (e) { /* ignore */ }
+    return true;
+  };
+
+  // Screenshot isolation (see CSS_TEXT). mode: tree | deco | before | after.
+  H.show = function (id, mode) {
+    const el = document.querySelector('[data-h2p-id="' + id + '"]');
+    if (!el) return false;
+    document.documentElement.setAttribute('data-h2p-shot', '');
+    el.setAttribute('data-h2p-show', mode);
+    return true;
+  };
+  H.unshow = function () {
+    document.documentElement.removeAttribute('data-h2p-shot');
+    for (const el of document.querySelectorAll('[data-h2p-show]')) el.removeAttribute('data-h2p-show');
+    return true;
+  };
+})();

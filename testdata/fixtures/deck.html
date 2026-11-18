@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fixture deck</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #333; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #ffffff; padding: 60px 80px; color: #1f2937; }
+  h1 { font-size: 56px; margin: 0 0 16px; line-height: 1.1; }
+  h2 { font-size: 36px; margin: 0 0 24px; }
+  p { font-size: 22px; line-height: 1.5; margin: 0 0 16px; }
+  .title { background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .title p { color: rgba(255,255,255,.8); }
+  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; background: #fde68a; color: #92400e; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; align-self: flex-start; margin-bottom: 24px; }
+  .cards { display: flex; gap: 24px; }
+  .card { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+  .card h3 { margin: 0 0 8px; font-size: 24px; color: #1e3a8a; }
+  .card p { font-size: 17px; margin: 0; }
+  .accent { border: none; border-left: 6px solid #7c3aed; border-radius: 0; box-shadow: none; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 220px; height: 56px; border-radius: 8px; background: #7c3aed; color: #fff; font-size: 20px; font-weight: 600; margin-top: 32px; }
+  .circle { position: absolute; right: -80px; top: -80px; width: 300px; height: 300px; border-radius: 50%; background: rgba(124,58,237,.15); }
+  .rot { position: absolute; right: 120px; bottom: 80px; width: 160px; height: 60px; background: #10b981; color: #fff; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); font-size: 20px; }
+  ul, ol { font-size: 22px; line-height: 1.5; }
+  table { border-collapse: collapse; font-size: 18px; width: 100%; }
+  th { background: #1e3a8a; color: #fff; text-align: left; }
+  th, td { padding: 10px 14px; border: 1px solid #cbd5e1; }
+  tr:nth-child(even) td { background: #f1f5f9; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+  .hero { width: 400px; height: 200px; object-fit: cover; border-radius: 12px; }
+  .dot::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #e11d48; margin-right: 10px; }
+  .quote::before { content: "\201C"; color: #7c3aed; font-size: 48px; }
+  .glow { width: 200px; height: 120px; background: radial-gradient(circle, #f59e0b, #b45309); border-radius: 12px; }
+  .blur { filter: blur(2px); font-size: 24px; }
+  .underbar { position: relative; display: inline-block; }
+  .underbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; background: #f59e0b; }
+  aside.notes { display: none; }
+</style>
+</head>
+<body>
+<section class="slide title">
+  <span class="badge">New</span>
+  <h1>Editable slides from HTML</h1>
+  <p>Text stays text, boxes stay shapes. <a href="https://example.com/docs" style="color:#fde68a">Read the docs</a></p>
+  <div class="circle"></div>
+  <aside class="notes">Welcome everyone.
+Second line of notes.</aside>
+</section>
+
+<section class="slide">
+  <h2><span class="underbar">Cards</span> &amp; shapes</h2>
+  <div class="cards">
+    <div class="card"><h3>Fast</h3><p>Uses headless Chrome as the layout engine, so what you see is what you get.</p></div>
+    <div class="card"><h3>Native</h3><p>Every element is rebuilt as a <b>DrawingML</b> object with <i>runs</i>, <u>underline</u> and H<sub>2</sub>O.</p></div>
+    <div class="card accent"><h3>Accent</h3><p>Per-side border becomes thin rectangles.</p></div>
+  </div>
+  <div class="btn">Get started</div>
+  <div class="rot">Rotated</div>
+</section>
+
+<section class="slide">
+  <h2>Lists</h2>
+  <div style="display:flex; gap:60px">
+    <ul>
+      <li>First bullet</li>
+      <li>Second bullet with <strong>bold</strong>
+        <ul><li>Nested item</li><li>Another nested item</li></ul>
+      </li>
+      <li>Third bullet</li>
+    </ul>
+    <ol start="3">
+      <li>Numbered three</li>
+      <li>Numbered four</li>
+    </ol>
+    <div>
+      <p class="dot">Pseudo dot item</p>
+      <p class="quote">Quoted text</p>
+      <p style="width:300px">This paragraph is long enough that it has to wrap onto several lines inside its narrow box.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Table</h2>
+  <table>
+    <tr><th>Region</th><th>Q1</th><th>Q2</th><th>Total</th></tr>
+    <tr><td>North</td><td>120</td><td>140</td><td><b>260</b></td></tr>
+    <tr><td>South</td><td colspan="2" style="text-align:center">merged 210</td><td>210</td></tr>
+    <tr><td rowspan="2">East &amp; West</td><td>90</td><td>95</td><td>185</td></tr>
+    <tr><td>70</td><td>75</td><td>145</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Images &amp; rasters</h2>
+  <div style="display:flex; gap:32px; align-items:center">
+    <img class="hero" src="photo.png" alt="A blue photo">
+    <img class="avatar" src="photo.png" alt="Avatar">
+    <img src="icon.svg" width="96" height="96" alt="Check icon">
+    <svg width="96" height="96" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/></svg>
+    <div class="glow"></div>
+  </div>
+  <p class="blur" style="margin-top:32px">Blurred text is rasterized</p>
+  <div style="margin-top:16px; width:300px; height:120px; background:url(photo.png) center/cover; border-radius:12px; color:#fff; padding:16px; font-size:20px">Image fill</div>
+</section>
+</body>
+</html>

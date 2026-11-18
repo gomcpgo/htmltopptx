@@ -1,0 +1,912 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Package mapper turns scene nodes into PresentationML slide XML. It is the
+// only place where CSS px become EMU and points.
+package mapper
+
+import (
+	"math"
+	"sort"
+	"strconv"
+	"strings"
+
+	"github.com/gomcpgo/htmltopptx/internal/ooxml"
+	"github.com/gomcpgo/htmltopptx/scene"
+)
+
+// Options configures a Mapper.
+type Options struct {
+	// K is the scale in EMU per CSS px (9525 at the default slide size).
+	K float64
+	// OffX and OffY shift everything, in EMU (used when a template has a
+	// different aspect ratio and the content is centred).
+	OffX, OffY int64
+	// PreserveLines reproduces Chrome's line breaks instead of letting
+	// PowerPoint re-wrap.
+	PreserveLines bool
+	// WrapSlack is the fraction of extra width given to multi-line text
+	// boxes. 0 disables it.
+	WrapSlack float64
+	// NoBaselineShift turns off the baseline calibration (BaselineShift).
+	NoBaselineShift bool
+	// NoGroup flattens all groups.
+	NoGroup bool
+	// FontMap maps "family" or "family:weight" to a PPTX typeface.
+	FontMap map[string]string
+}
+
+// Context lets the mapper register the media and hyperlinks a slide uses.
+type Context interface {
+	// AddMedia returns the relationship ID for a Deck.Media key.
+	AddMedia(key string) (rID string, ok bool)
+	// AddLink returns the relationship ID for an external URL.
+	AddLink(url string) string
+}
+
+// Warning is an approximation made while mapping.
+type Warning struct {
+	Code    string
+	Slide   int
+	Element string
+	Message string
+}
+
+// Typeface reports which styles of a typeface the deck uses.
+type Typeface struct {
+	Name                              string
+	Regular, Bold, Italic, BoldItalic bool
+}
+
+// Mapper maps the slides of one deck.
+type Mapper struct {
+	opts     Options
+	fontMap  map[string]string // lower-cased keys
+	warnings []Warning
+	warned   map[string]bool
+	used     map[string]*Typeface
+}
+
+// New returns a Mapper.
+func New(opts Options) *Mapper {
+	if opts.K <= 0 {
+		opts.K = 9525
+	}
+	return &Mapper{
+		opts:    opts,
+		fontMap: lowerKeys(opts.FontMap),
+		warned:  map[string]bool{},
+		used:    map[string]*Typeface{},
+	}
+}
+
+// Warnings returns the warnings raised so far.
+func (m *Mapper) Warnings() []Warning { return m.warnings }
+
+// Typefaces returns the typefaces used so far, sorted by name.
+func (m *Mapper) Typefaces() []Typeface {
+	out := make([]Typeface, 0, len(m.used))
+	for _, t := range m.used {
+		out = append(out, *t)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	return out
+}
+
+func lowerKeys(in map[string]string) map[string]string {
+	out := make(map[string]string, len(in))
+	for k, v := range in {
+		out[strings.ToLower(strings.TrimSpace(k))] = v
+	}
+	return out
+}
+
+// LookupFont applies a FontMap. It looks up "family:weight" first, then
+// "family" (case-insensitive). weightMapped reports a weight-specific hit, in
+// which case the typeface already carries the weight and bold must be off.
+func LookupFont(fontMap map[string]string, family string, weight int) (typeface string, weightMapped bool) {
+	return lookupFont(lowerKeys(fontMap), family, weight)
+}
+
+func lookupFont(lower map[string]string, family string, weight int) (string, bool) {
+	key := strings.ToLower(strings.TrimSpace(family))
+	if weight > 0 {
+		if v, ok := lower[key+":"+strconv.Itoa(weight)]; ok && v != "" {
+			return v, true
+		}
+	}
+	if v, ok := lower[key]; ok && v != "" {
+		return v, false
+	}
+	return family, false
+}
+
+// slideState is the per-slide mapping state.
+type slideState struct {
+	m      *Mapper
+	ctx    Context
+	idx    int
+	nextID int
+}
+
+func (st *slideState) id() string {
+	st.nextID++
+	return strconv.Itoa(st.nextID)
+}
+
+func (st *slideState) warn(code, element, msg string) {
+	st.m.warnings = append(st.m.warnings, Warning{Code: code, Slide: st.idx, Element: element, Message: msg})
+}
+
+// Slide maps one slide (idx is 1-based) to a complete slide part.
+func (m *Mapper) Slide(idx int, s *scene.Slide, ctx Context) []byte {
+	st := &slideState{m: m, ctx: ctx, idx: idx, nextID: 1}
+	var b ooxml.Builder
+	b.Raw(ooxml.XMLHeader)
+	b.Open("p:sld", "xmlns:a", ooxml.NsA, "xmlns:r", ooxml.NsR, "xmlns:p", ooxml.NsP)
+	b.Open("p:cSld")
+	if s.Background != nil && fillVisible(s.Background) {
+		b.Open("p:bg").Open("p:bgPr")
+		st.fill(&b, s.Background, 1)
+		b.Raw("<a:effectLst/>").Close("p:bgPr").Close("p:bg")
+	}
+	b.Open("p:spTree").Raw(ooxml.EmptySpTree)
+	for i := range s.Nodes {
+		st.node(&b, &s.Nodes[i])
+	}
+	b.Close("p:spTree").Close("p:cSld")
+	b.Raw("<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>").Close("p:sld")
+	return b.Bytes()
+}
+
+// ---- units ----
+
+func (m *Mapper) emu(px float64) int64 { return int64(math.Round(px * m.opts.K)) }
+
+// centi returns hundredths of a point for a length in px.
+func (m *Mapper) centi(px float64) int64 { return int64(math.Round(px * m.opts.K / 127)) }
+
+func itoa(n int64) string { return strconv.FormatInt(n, 10) }
+
+func clamp(v, lo, hi float64) float64 { return math.Max(lo, math.Min(hi, v)) }
+
+func opacityOf(n *scene.Node) float64 {
+	// 0 only arises from an unset field (invisible elements are never
+	// extracted), so it means "opaque".
+	if n.Opacity <= 0 || n.Opacity > 1 {
+		return 1
+	}
+	return n.Opacity
+}
+
+// GradientAngle converts a CSS gradient angle (0 = to top, clockwise) into a
+// DrawingML a:lin angle in 60000ths of a degree (0 = left to right).
+func GradientAngle(cssDeg float64) int64 {
+	d := math.Mod(cssDeg-90, 360)
+	if d < 0 {
+		d += 360
+	}
+	v := int64(math.Round(d * 60000))
+	if v >= 21600000 {
+		v -= 21600000
+	}
+	return v
+}
+
+// RoundRectAdj converts a uniform corner radius to the roundRect adjust value.
+func RoundRectAdj(r, w, h float64) int64 {
+	side := math.Min(w, h)
+	if side <= 0 {
+		return 0
+	}
+	return int64(math.Round(clamp(r/side*100000, 0, 50000)))
+}
+
+// Rotation converts clockwise degrees to 60000ths of a degree in [0, 360).
+func Rotation(deg float64) int64 {
+	d := math.Mod(deg, 360)
+	if d < 0 {
+		d += 360
+	}
+	v := int64(math.Round(d * 60000))
+	if v >= 21600000 {
+		v -= 21600000
+	}
+	return v
+}
+
+// ---- nodes ----
+
+// node writes n and returns the number of top-level elements written.
+func (st *slideState) node(b *ooxml.Builder, n *scene.Node) int {
+	switch n.Kind {
+	case scene.KindGroup:
+		return st.group(b, n.Name, func(cb *ooxml.Builder) (int, scene.Rect) {
+			count := 0
+			for i := range n.Children {
+				count += st.node(cb, &n.Children[i])
+			}
+			return count, bounds(n)
+		})
+	case scene.KindShape, scene.KindText:
+		return st.shape(b, n)
+	case scene.KindImage, scene.KindSVG, scene.KindRaster:
+		return st.picture(b, n)
+	case scene.KindTable:
+		return st.table(b, n)
+	}
+	return 0
+}
+
+// group wraps whatever body writes in a p:grpSp, unless grouping is off or
+// fewer than two elements were written.
+func (st *slideState) group(b *ooxml.Builder, name string, body func(*ooxml.Builder) (int, scene.Rect)) int {
+	var cb ooxml.Builder
+	count, box := body(&cb)
+	if count == 0 {
+		return 0
+	}
+	if count == 1 || st.m.opts.NoGroup {
+		b.Raw(cb.String())
+		return count
+	}
+	if name == "" {
+		name = "group"
+	}
+	b.Open("p:grpSp").Open("p:nvGrpSpPr")
+	b.Empty("p:cNvPr", "id", st.id(), "name", name)
+	b.Raw("<p:cNvGrpSpPr/><p:nvPr/>").Close("p:nvGrpSpPr")
+	x, y, cx, cy := st.rect(box)
+	if cx < 1 {
+		cx = 1
+	}
+	if cy < 1 {
+		cy = 1
+	}
+	b.Open("p:grpSpPr").Open("a:xfrm")
+	b.Empty("a:off", "x", itoa(x), "y", itoa(y)).Empty("a:ext", "cx", itoa(cx), "cy", itoa(cy))
+	b.Empty("a:chOff", "x", itoa(x), "y", itoa(y)).Empty("a:chExt", "cx", itoa(cx), "cy", itoa(cy))
+	b.Close("a:xfrm").Close("p:grpSpPr")
+	b.Raw(cb.String())
+	b.Close("p:grpSp")
+	return 1
+}
+
+func bounds(n *scene.Node) scene.Rect {
+	if n.Kind != scene.KindGroup || len(n.Children) == 0 {
+		return n.Box
+	}
+	var u scene.Rect
+	first := true
+	for i := range n.Children {
+		c := bounds(&n.Children[i])
+		if first {
+			u, first = c, false
+			continue
+		}
+		x0, y0 := math.Min(u.X, c.X), math.Min(u.Y, c.Y)
+		x1, y1 := math.Max(u.X+u.W, c.X+c.W), math.Max(u.Y+u.H, c.Y+c.H)
+		u = scene.Rect{X: x0, Y: y0, W: x1 - x0, H: y1 - y0}
+	}
+	return u
+}
+
+// rect converts a px box to EMU. The extent is derived from the rounded
+// edges so that adjacent boxes stay adjacent.
+func (st *slideState) rect(r scene.Rect) (x, y, cx, cy int64) {
+	m := st.m
+	x0, y0 := m.emu(r.X), m.emu(r.Y)
+	cx, cy = m.emu(r.X+r.W)-x0, m.emu(r.Y+r.H)-y0
+	if cx < 0 {
+		cx = 0
+	}
+	if cy < 0 {
+		cy = 0
+	}
+	return m.opts.OffX + x0, m.opts.OffY + y0, cx, cy
+}
+
+func (st *slideState) xfrm(b *ooxml.Builder, tag string, box scene.Rect, rotate float64) {
+	x, y, cx, cy := st.rect(box)
+	if rot := Rotation(rotate); rot != 0 {
+		b.Open(tag, "rot", itoa(rot))
+	} else {
+		b.Open(tag)
+	}
+	b.Empty("a:off", "x", itoa(x), "y", itoa(y)).Empty("a:ext", "cx", itoa(cx), "cy", itoa(cy))
+	b.Close(tag)
+}
+
+func (st *slideState) cNvPr(b *ooxml.Builder, name, descr, link string) {
+	attrs := []string{"id", st.id(), "name", name}
+	if descr != "" {
+		attrs = append(attrs, "descr", descr)
+	}
+	if link == "" {
+		b.Empty("p:cNvPr", attrs...)
+		return
+	}
+	b.Open("p:cNvPr", attrs...)
+	b.Empty("a:hlinkClick", "r:id", st.ctx.AddLink(link))
+	b.Close("p:cNvPr")
+}
+
+func nodeName(n *scene.Node) string {
+	if n.Name != "" {
+		return n.Name
+	}
+	return string(n.Kind)
+}
+
+// ---- colours, fills, lines, effects ----
+
+func hex(c scene.RGBA) string {
+	const digits = "0123456789ABCDEF"
+	return string([]byte{digits[c.R>>4], digits[c.R&15], digits[c.G>>4], digits[c.G&15], digits[c.B>>4], digits[c.B&15]})
+}
+
+// Alpha converts an alpha in 0..1 to DrawingML 1000ths of a percent.
+func Alpha(a float64) int64 { return int64(math.Round(clamp(a, 0, 1) * 100000)) }
+
+func colour(b *ooxml.Builder, c scene.RGBA, opacity float64) {
+	a := Alpha(c.A * opacity)
+	if a >= 100000 {
+		b.Empty("a:srgbClr", "val", hex(c))
+		return
+	}
+	b.Open("a:srgbClr", "val", hex(c)).Empty("a:alpha", "val", itoa(a)).Close("a:srgbClr")
+}
+
+func solid(b *ooxml.Builder, c scene.RGBA, opacity float64) {
+	b.Open("a:solidFill")
+	colour(b, c, opacity)
+	b.Close("a:solidFill")
+}
+
+func fillVisible(f *scene.Fill) bool {
+	if f == nil {
+		return false
+	}
+	switch f.Kind {
+	case scene.FillSolid:
+		return f.Color.A > 0
+	case scene.FillLinear:
+		return len(f.Stops) >= 2
+	case scene.FillImage:
+		return f.Image != nil && f.Image.Media != ""
+	}
+	return false
+}
+
+func frac(v float64) string { return itoa(int64(math.Round(clamp(v, 0, 1) * 100000))) }
+
+func rectAttrs(v [4]float64) []string {
+	return []string{"l", frac(v[0]), "t", frac(v[1]), "r", frac(v[2]), "b", frac(v[3])}
+}
+
+func anyNonZero(v [4]float64) bool {
+	return v[0] > 1e-6 || v[1] > 1e-6 || v[2] > 1e-6 || v[3] > 1e-6
+}
+
+// fill writes one of the EG_FillProperties elements.
+func (st *slideState) fill(b *ooxml.Builder, f *scene.Fill, opacity float64) {
+	if !fillVisible(f) {
+		b.Raw("<a:noFill/>")
+		return
+	}
+	switch f.Kind {
+	case scene.FillSolid:
+		solid(b, f.Color, opacity)
+	case scene.FillLinear:
+		stops := append([]scene.Stop(nil), f.Stops...)
+		sort.SliceStable(stops, func(i, j int) bool { return stops[i].Pos < stops[j].Pos })
+		b.Open("a:gradFill", "rotWithShape", "1").Open("a:gsLst")
+		for _, s := range stops {
+			b.Open("a:gs", "pos", frac(s.Pos))
+			colour(b, s.Color, opacity)
+			b.Close("a:gs")
+		}
+		b.Close("a:gsLst")
+		b.Empty("a:lin", "ang", itoa(GradientAngle(f.Angle)), "scaled", "0")
+		b.Close("a:gradFill")
+	case scene.FillImage:
+		rid, ok := st.ctx.AddMedia(f.Image.Media)
+		if !ok {
+			b.Raw("<a:noFill/>")
+			return
+		}
+		b.Open("a:blipFill", "dpi", "0", "rotWithShape", "1")
+		st.blip(b, rid, "", opacity)
+		if anyNonZero(f.Image.Crop) {
+			b.Empty("a:srcRect", rectAttrs(f.Image.Crop)...)
+		}
+		b.Open("a:stretch")
+		if anyNonZero(f.Image.Inset) {
+			b.Empty("a:fillRect", rectAttrs(f.Image.Inset)...)
+		} else {
+			b.Raw("<a:fillRect/>")
+		}
+		b.Close("a:stretch").Close("a:blipFill")
+	}
+}
+
+const svgExtURI = "{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
+const svgNS = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"
+
+func (st *slideState) blip(b *ooxml.Builder, rid, svgRid string, opacity float64) {
+	a := Alpha(opacity)
+	if a >= 100000 && svgRid == "" {
+		b.Empty("a:blip", "r:embed", rid)
+		return
+	}
+	b.Open("a:blip", "r:embed", rid)
+	if a < 100000 {
+		b.Empty("a:alphaModFix", "amt", itoa(a))
+	}
+	if svgRid != "" {
+		b.Open("a:extLst").Open("a:ext", "uri", svgExtURI)
+		b.Empty("asvg:svgBlip", "xmlns:asvg", svgNS, "r:embed", svgRid)
+		b.Close("a:ext").Close("a:extLst")
+	}
+	b.Close("a:blip")
+}
+
+func (st *slideState) line(b *ooxml.Builder, width float64, c scene.RGBA, dash string, opacity float64) {
+	if width <= 0 || c.A <= 0 {
+		b.Raw("<a:ln><a:noFill/></a:ln>")
+		return
+	}
+	b.Open("a:ln", "w", itoa(st.m.emu(width)))
+	solid(b, c, opacity)
+	switch dash {
+	case scene.DashDash:
+		b.Empty("a:prstDash", "val", "dash")
+	case scene.DashDot:
+		b.Empty("a:prstDash", "val", "sysDot")
+	}
+	b.Close("a:ln")
+}
+
+func (st *slideState) outerShadow(b *ooxml.Builder, s *scene.Shadow, opacity float64) {
+	dist := math.Hypot(s.OffsetX, s.OffsetY)
+	dir := math.Atan2(s.OffsetY, s.OffsetX) * 180 / math.Pi
+	b.Open("a:outerShdw",
+		"blurRad", itoa(st.m.emu(math.Max(0, s.Blur))),
+		"dist", itoa(st.m.emu(dist)),
+		"dir", itoa(Rotation(dir)),
+		"algn", "ctr", "rotWithShape", "0")
+	colour(b, s.Color, opacity)
+	b.Close("a:outerShdw")
+}
+
+func (st *slideState) effects(b *ooxml.Builder, s *scene.Shadow, opacity float64) {
+	if s == nil || s.Color.A <= 0 {
+		return
+	}
+	b.Open("a:effectLst")
+	st.outerShadow(b, s, opacity)
+	b.Close("a:effectLst")
+}
+
+// geometry writes the shape geometry for a w x h px box.
+func (st *slideState) geometry(b *ooxml.Builder, w, h float64, radius [4]float64, shape string) {
+	if shape == "ellipse" {
+		b.Raw(`<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>`)
+		return
+	}
+	limit := math.Min(w, h) / 2
+	var r [4]float64
+	uniform, zero := true, true
+	for i, v := range radius {
+		r[i] = clamp(v, 0, math.Max(0, limit))
+		if math.Abs(r[i]-clamp(radius[0], 0, math.Max(0, limit))) > 0.01 {
+			uniform = false
+		}
+		if r[i] > 0.01 {
+			zero = false
+		}
+	}
+	switch {
+	case zero:
+		b.Raw(`<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`)
+	case uniform:
+		b.Raw(`<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ` +
+			itoa(RoundRectAdj(r[0], w, h)) + `"/></a:avLst></a:prstGeom>`)
+	case near(r[0], r[1]) && near(r[2], r[3]):
+		// Top pair and bottom pair (card headers and footers): a preset keeps
+		// PowerPoint's adjust handles and renders everywhere.
+		prst2(b, "round2SameRect", r[0], r[2], w, h)
+	case near(r[0], r[2]) && near(r[1], r[3]):
+		prst2(b, "round2DiagRect", r[0], r[1], w, h)
+	default:
+		st.custGeom(b, w, h, r)
+	}
+}
+
+func near(a, b float64) bool { return math.Abs(a-b) <= 0.01 }
+
+// prst2 writes a two-adjust rounded-rectangle preset.
+func prst2(b *ooxml.Builder, prst string, r1, r2, w, h float64) {
+	b.Raw(`<a:prstGeom prst="` + prst + `"><a:avLst><a:gd name="adj1" fmla="val ` + itoa(RoundRectAdj(r1, w, h)) +
+		`"/><a:gd name="adj2" fmla="val ` + itoa(RoundRectAdj(r2, w, h)) + `"/></a:avLst></a:prstGeom>`)
+}
+
+// custGeom writes a rectangle whose four corners have different radii
+// (top-left, top-right, bottom-right, bottom-left).
+func (st *slideState) custGeom(b *ooxml.Builder, w, h float64, r [4]float64) {
+	e := st.m.emu
+	W, H := e(w), e(h)
+	tl, tr, br, bl := e(r[0]), e(r[1]), e(r[2]), e(r[3])
+	pt := func(tag string, x, y int64) {
+		b.Open(tag).Empty("a:pt", "x", itoa(x), "y", itoa(y)).Close(tag)
+	}
+	// corner draws a quarter circle from the current point to (x, y) with
+	// control points (c1x, c1y) and (c2x, c2y). Cubic Béziers are used rather
+	// than a:arcTo because several renderers (Quick Look, Google Slides
+	// import) do not draw arcs in custom geometry.
+	corner := func(rad, c1x, c1y, c2x, c2y, x, y int64) {
+		if rad <= 0 {
+			return
+		}
+		b.Open("a:cubicBezTo").
+			Empty("a:pt", "x", itoa(c1x), "y", itoa(c1y)).
+			Empty("a:pt", "x", itoa(c2x), "y", itoa(c2y)).
+			Empty("a:pt", "x", itoa(x), "y", itoa(y)).
+			Close("a:cubicBezTo")
+	}
+	// k is the distance from a corner to the control points: r * (1 - kappa).
+	k := func(rad int64) int64 { return int64(math.Round(float64(rad) * (1 - 0.5522847498))) }
+	b.Raw(`<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>`)
+	b.Open("a:path", "w", itoa(W), "h", itoa(H))
+	pt("a:moveTo", tl, 0)
+	pt("a:lnTo", W-tr, 0)
+	corner(tr, W-k(tr), 0, W, k(tr), W, tr)
+	pt("a:lnTo", W, H-br)
+	corner(br, W, H-k(br), W-k(br), H, W-br, H)
+	pt("a:lnTo", bl, H)
+	corner(bl, k(bl), H, 0, H-k(bl), 0, H-bl)
+	pt("a:lnTo", 0, tl)
+	corner(tl, 0, k(tl), k(tl), 0, tl, 0)
+	b.Raw("<a:close/>").Close("a:path")
+	b.Raw("</a:pathLst></a:custGeom>")
+}
+
+func inset(r scene.Rect, d float64) scene.Rect {
+	if d*2 > r.W {
+		d = r.W / 2
+	}
+	if d*2 > r.H {
+		d = r.H / 2
+	}
+	return scene.Rect{X: r.X + d, Y: r.Y + d, W: r.W - 2*d, H: r.H - 2*d}
+}
+
+func shrinkRadius(r [4]float64, d float64) [4]float64 {
+	for i := range r {
+		r[i] = math.Max(0, r[i]-d)
+	}
+	return r
+}
+
+// ---- shapes ----
+
+func hasText(t *scene.TextBody) bool {
+	if t == nil {
+		return false
+	}
+	for _, p := range t.Paras {
+		for _, r := range p.Runs {
+			if r.Break || r.Text != "" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
+	op := opacityOf(n)
+	text := hasText(n.Text)
+	filled := fillVisible(n.Fill)
+	var uniform *scene.Border
+	var sides *[4]scene.BorderSide
+	if n.Border != nil {
+		if n.Border.Sides != nil {
+			for _, s := range n.Border.Sides {
+				if s.Width > 0 && s.Color.A > 0 {
+					sides = n.Border.Sides
+				}
+			}
+		} else if n.Border.Width > 0 && n.Border.Color.A > 0 {
+			uniform = n.Border
+		}
+	}
+	shadow := n.Shadow
+	if shadow != nil && (shadow.Color.A <= 0 || (!filled && uniform == nil)) {
+		shadow = nil
+	}
+	if !text && !filled && uniform == nil && sides == nil {
+		return 0
+	}
+
+	main := func(cb *ooxml.Builder) {
+		// An image fill without text is a native picture.
+		if filled && n.Fill.Kind == scene.FillImage && !text {
+			if st.fillPicture(cb, n, uniform, shadow, op) {
+				return
+			}
+		}
+		box, radius := n.Box, n.Radius
+		half := 0.0
+		if uniform != nil {
+			// DrawingML lines are centred on the outline; CSS borders are
+			// inside the border box.
+			half = uniform.Width / 2
+			box = inset(box, half)
+			radius = shrinkRadius(radius, half)
+		}
+		decorated := filled || uniform != nil
+		var lay *bodyLayout
+		if text {
+			lay = st.layoutText(n.Text, box, decorated, half)
+			if !decorated {
+				box = lay.box
+			}
+		}
+		cb.Open("p:sp").Open("p:nvSpPr")
+		st.cNvPr(cb, nodeName(n), "", n.Link)
+		if decorated {
+			cb.Raw("<p:cNvSpPr/>")
+		} else {
+			cb.Raw(`<p:cNvSpPr txBox="1"/>`)
+		}
+		cb.Raw("<p:nvPr/>").Close("p:nvSpPr")
+		cb.Open("p:spPr")
+		st.xfrm(cb, "a:xfrm", box, n.Rotate)
+		st.geometry(cb, box.W, box.H, radius, n.Shape)
+		st.fill(cb, n.Fill, op)
+		if uniform != nil {
+			st.line(cb, uniform.Width, uniform.Color, uniform.Dash, op)
+		} else {
+			cb.Raw("<a:ln><a:noFill/></a:ln>")
+		}
+		st.effects(cb, shadow, op)
+		cb.Close("p:spPr")
+		if lay != nil {
+			st.textBody(cb, "p:txBody", lay, op)
+		}
+		cb.Close("p:sp")
+	}
+
+	if sides == nil {
+		main(b)
+		return 1
+	}
+	// Per-side borders: the box itself plus one thin rectangle per side.
+	return st.group(b, nodeName(n), func(cb *ooxml.Builder) (int, scene.Rect) {
+		count := 0
+		if text || filled {
+			main(cb)
+			count++
+		}
+		bx := n.Box
+		top, right, bottom, left := sides[0], sides[1], sides[2], sides[3]
+		midH := math.Max(0, bx.H-top.Width-bottom.Width)
+		rects := []struct {
+			side scene.BorderSide
+			r    scene.Rect
+			name string
+		}{
+			{top, scene.Rect{X: bx.X, Y: bx.Y, W: bx.W, H: top.Width}, "border-top"},
+			{right, scene.Rect{X: bx.X + bx.W - right.Width, Y: bx.Y + top.Width, W: right.Width, H: midH}, "border-right"},
+			{bottom, scene.Rect{X: bx.X, Y: bx.Y + bx.H - bottom.Width, W: bx.W, H: bottom.Width}, "border-bottom"},
+			{left, scene.Rect{X: bx.X, Y: bx.Y + top.Width, W: left.Width, H: midH}, "border-left"},
+		}
+		for _, e := range rects {
+			if e.side.Width <= 0 || e.side.Color.A <= 0 {
+				continue
+			}
+			cb.Open("p:sp").Open("p:nvSpPr")
+			st.cNvPr(cb, nodeName(n)+" "+e.name, "", "")
+			cb.Raw("<p:cNvSpPr/><p:nvPr/>").Close("p:nvSpPr")
+			cb.Open("p:spPr")
+			st.xfrm(cb, "a:xfrm", e.r, 0)
+			cb.Raw(`<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`)
+			solid(cb, e.side.Color, op)
+			cb.Raw("<a:ln><a:noFill/></a:ln>").Close("p:spPr").Close("p:sp")
+			count++
+		}
+		return count, n.Box
+	})
+}
+
+// ---- pictures ----
+
+type picSpec struct {
+	name, descr, link string
+	rid, svgRid       string
+	crop              [4]float64
+	box               scene.Rect
+	rotate            float64
+	radius            [4]float64
+	shape             string
+	border            *scene.Border
+	shadow            *scene.Shadow
+	opacity           float64
+}
+
+func (st *slideState) pic(b *ooxml.Builder, p picSpec) {
+	b.Open("p:pic").Open("p:nvPicPr")
+	st.cNvPr(b, p.name, p.descr, p.link)
+	b.Raw(`<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/>`).Close("p:nvPicPr")
+	b.Open("p:blipFill")
+	st.blip(b, p.rid, p.svgRid, p.opacity)
+	if anyNonZero(p.crop) {
+		b.Empty("a:srcRect", rectAttrs(p.crop)...)
+	}
+	b.Raw("<a:stretch><a:fillRect/></a:stretch>").Close("p:blipFill")
+	b.Open("p:spPr")
+	st.xfrm(b, "a:xfrm", p.box, p.rotate)
+	st.geometry(b, p.box.W, p.box.H, p.radius, p.shape)
+	if p.border != nil && p.border.Sides == nil && p.border.Width > 0 && p.border.Color.A > 0 {
+		st.line(b, p.border.Width, p.border.Color, p.border.Dash, p.opacity)
+	}
+	st.effects(b, p.shadow, p.opacity)
+	b.Close("p:spPr").Close("p:pic")
+}
+
+func (st *slideState) picture(b *ooxml.Builder, n *scene.Node) int {
+	if n.Image == nil {
+		return 0
+	}
+	p := picSpec{
+		name: nodeName(n), descr: n.Image.Alt, link: n.Link,
+		crop: n.Image.Crop, box: n.Box, rotate: n.Rotate,
+		radius: n.Radius, shape: n.Shape, border: n.Border, shadow: n.Shadow,
+		opacity: opacityOf(n),
+	}
+	var ok bool
+	switch n.Kind {
+	case scene.KindSVG:
+		// PNG fallback in the blip, the vector in the svgBlip extension.
+		if p.rid, ok = st.ctx.AddMedia(n.Image.Fallback); !ok {
+			return 0
+		}
+		if p.svgRid, ok = st.ctx.AddMedia(n.Image.Media); !ok {
+			p.svgRid = ""
+		}
+	case scene.KindRaster:
+		if p.rid, ok = st.ctx.AddMedia(n.Image.Media); !ok {
+			return 0
+		}
+		reason := n.RasterReason
+		if reason == "" {
+			reason = "unsupported content"
+		}
+		p.descr = "Rasterized: " + reason
+	default:
+		if p.rid, ok = st.ctx.AddMedia(n.Image.Media); !ok {
+			return 0
+		}
+	}
+	st.pic(b, p)
+	return 1
+}
+
+// fillPicture writes a shape whose fill is an image as a p:pic.
+func (st *slideState) fillPicture(b *ooxml.Builder, n *scene.Node, border *scene.Border, shadow *scene.Shadow, op float64) bool {
+	img := n.Fill.Image
+	rid, ok := st.ctx.AddMedia(img.Media)
+	if !ok {
+		return false
+	}
+	box, radius, shape := n.Box, n.Radius, n.Shape
+	if anyNonZero(img.Inset) {
+		// e.g. background-size: contain - the picture is smaller than the box.
+		in := img.Inset
+		box = scene.Rect{
+			X: box.X + box.W*in[0], Y: box.Y + box.H*in[1],
+			W: box.W * math.Max(0, 1-in[0]-in[2]), H: box.H * math.Max(0, 1-in[1]-in[3]),
+		}
+		radius, shape, border, shadow = [4]float64{}, "", nil, nil
+	}
+	st.pic(b, picSpec{
+		name: nodeName(n), descr: img.Alt, link: n.Link, rid: rid, crop: img.Crop,
+		box: box, rotate: n.Rotate, radius: radius, shape: shape,
+		border: border, shadow: shadow, opacity: op,
+	})
+	return true
+}
+
+// ---- tables ----
+
+func (st *slideState) table(b *ooxml.Builder, n *scene.Node) int {
+	t := n.Table
+	if t == nil || len(t.Cols) == 0 || len(t.Rows) == 0 {
+		return 0
+	}
+	op := opacityOf(n)
+	m := st.m
+	b.Open("p:graphicFrame").Open("p:nvGraphicFramePr")
+	st.cNvPr(b, nodeName(n), "", "")
+	b.Raw(`<p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/>`)
+	b.Close("p:nvGraphicFramePr")
+	st.xfrm(b, "p:xfrm", n.Box, 0)
+	b.Raw(`<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">`)
+	b.Raw(`<a:tbl><a:tblPr/><a:tblGrid>`)
+	for _, w := range t.Cols {
+		b.Empty("a:gridCol", "w", itoa(m.emu(math.Max(0, w))))
+	}
+	b.Raw("</a:tblGrid>")
+	for _, row := range t.Rows {
+		b.Open("a:tr", "h", itoa(m.emu(math.Max(0, row.H))))
+		for i := range row.Cells {
+			st.cell(b, &row.Cells[i], op)
+		}
+		b.Close("a:tr")
+	}
+	b.Raw("</a:tbl></a:graphicData></a:graphic>").Close("p:graphicFrame")
+	return 1
+}
+
+func (st *slideState) cell(b *ooxml.Builder, c *scene.Cell, op float64) {
+	var attrs []string
+	if c.ColSpan > 1 {
+		attrs = append(attrs, "gridSpan", strconv.Itoa(c.ColSpan))
+	}
+	if c.RowSpan > 1 {
+		attrs = append(attrs, "rowSpan", strconv.Itoa(c.RowSpan))
+	}
+	if c.HMerge {
+		attrs = append(attrs, "hMerge", "1")
+	}
+	if c.VMerge {
+		attrs = append(attrs, "vMerge", "1")
+	}
+	b.Open("a:tc", attrs...)
+	b.Raw("<a:txBody><a:bodyPr/><a:lstStyle/>")
+	wrote := false
+	if c.Text != nil && !c.HMerge && !c.VMerge {
+		for i := range c.Text.Paras {
+			st.para(b, &c.Text.Paras[i], op)
+			wrote = true
+		}
+	}
+	if !wrote {
+		b.Raw("<a:p/>")
+	}
+	b.Raw("</a:txBody>")
+
+	var ins [4]float64
+	anchor := "t"
+	if c.Text != nil {
+		ins = c.Text.Insets
+		if c.Text.Anchor != "" {
+			anchor = c.Text.Anchor
+		}
+	}
+	e := func(v float64) string { return itoa(st.m.emu(math.Max(0, v))) }
+	b.Open("a:tcPr", "marL", e(ins[0]), "marR", e(ins[2]), "marT", e(ins[1]), "marB", e(ins[3]), "anchor", anchor)
+	// scene order is top, right, bottom, left; DrawingML wants L, R, T, B.
+	for _, s := range []struct {
+		tag  string
+		side *scene.BorderSide
+	}{{"a:lnL", c.Borders[3]}, {"a:lnR", c.Borders[1]}, {"a:lnT", c.Borders[0]}, {"a:lnB", c.Borders[2]}} {
+		if s.side == nil || s.side.Width <= 0 || s.side.Color.A <= 0 {
+			b.Open(s.tag, "w", "0").Raw("<a:noFill/>").Close(s.tag)
+			continue
+		}
+		b.Open(s.tag, "w", itoa(st.m.emu(s.side.Width)), "cap", "flat", "cmpd", "sng", "algn", "ctr")
+		solid(b, s.side.Color, op)
+		switch s.side.Dash {
+		case scene.DashDash:
+			b.Empty("a:prstDash", "val", "dash")
+		case scene.DashDot:
+			b.Empty("a:prstDash", "val", "sysDot")
+		default:
+			b.Empty("a:prstDash", "val", "solid")
+		}
+		b.Close(s.tag)
+	}
+	st.fill(b, c.Fill, op)
+	b.Close("a:tcPr").Close("a:tc")
+}

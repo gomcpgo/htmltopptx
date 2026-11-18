@@ -1,0 +1,484 @@
+// SPDX-License-Identifier: Apache-2.0
+
+package mapper
+
+import (
+	"math"
+	"strconv"
+	"strings"
+	"unicode"
+
+	"github.com/gomcpgo/htmltopptx/internal/ooxml"
+	"github.com/gomcpgo/htmltopptx/scene"
+)
+
+// bodyLayout is a text body after wrapping and calibration decisions.
+type bodyLayout struct {
+	box    scene.Rect // frame; may differ from the input for plain text boxes
+	insets [4]float64 // left, top, right, bottom in px
+	wrap   string     // "none" | "square"
+	anchor string
+	paras  []scene.Para
+}
+
+// BaselineShift returns how far (in px, positive = up) the text must move so
+// that PowerPoint's first baseline lands where Chrome's does.
+//
+// CSS splits the extra leading of a line half above and half below the
+// glyphs. PowerPoint's exact line spacing puts all of it above the line, so
+// the text sits lower by the half-leading (lineHeight - ascent - descent)/2.
+// This is the one place that encodes that assumption.
+func BaselineShift(p *scene.Para) float64 {
+	if p == nil || p.LineHeightPx <= 0 || p.AscentPx <= 0 || p.AscentPx+p.DescentPx <= 0 {
+		return 0
+	}
+	return (p.LineHeightPx - p.AscentPx - p.DescentPx) / 2
+}
+
+// layoutText decides the frame, insets and wrapping of a text body. box is
+// the shape box (already inset for a centred outline), decorated says whether
+// the shape has a visible fill or outline (its box must then stay put), and
+// borderHalf is the amount the box was inset.
+func (st *slideState) layoutText(tb *scene.TextBody, box scene.Rect, decorated bool, borderHalf float64) *bodyLayout {
+	lay := &bodyLayout{box: box, insets: tb.Insets, anchor: tb.Anchor, paras: tb.Paras}
+	for i := range lay.insets {
+		lay.insets[i] = math.Max(0, lay.insets[i]-borderHalf)
+	}
+	if lay.anchor != "ctr" && lay.anchor != "b" {
+		lay.anchor = "t"
+	}
+	align := "l"
+	if len(tb.Paras) > 0 && tb.Paras[0].Align != "" {
+		align = tb.Paras[0].Align
+	}
+
+	switch {
+	case tb.SingleLine || !tb.Wrap:
+		lay.wrap = "none"
+		// Some viewers (Quick Look, Google Slides) ignore wrap="none" and
+		// wrap at the box edge, and their font metrics differ slightly from
+		// Chrome's. Give a plain single-line text box some spare width so
+		// the line still fits; PowerPoint is unaffected.
+		if slack := st.m.opts.WrapSlack*box.W + 2; tb.SingleLine && st.m.opts.WrapSlack > 0 && !decorated {
+			switch align {
+			case "r":
+				lay.box.X -= slack
+			case "ctr", "just":
+				lay.box.X -= slack / 2
+			}
+			lay.box.W += slack
+		}
+	case st.m.opts.PreserveLines && st.preserveBody(lay):
+		lay.wrap = "none"
+	default:
+		lay.wrap = "square"
+		if slack := st.m.opts.WrapSlack * box.W; slack > 0 {
+			if decorated {
+				// The box must not move: give the text room inside it.
+				switch align {
+				case "r":
+					lay.insets[0] = math.Max(0, lay.insets[0]-slack)
+				case "ctr", "just":
+					lay.insets[0] = math.Max(0, lay.insets[0]-slack/2)
+					lay.insets[2] = math.Max(0, lay.insets[2]-slack/2)
+				default:
+					lay.insets[2] = math.Max(0, lay.insets[2]-slack)
+				}
+			} else {
+				switch align {
+				case "r":
+					lay.box.X -= slack
+				case "ctr", "just":
+					lay.box.X -= slack / 2
+				}
+				lay.box.W += slack
+			}
+		}
+	}
+
+	// Baseline calibration: move the text block up by the half-leading.
+	if len(lay.paras) > 0 && !st.m.opts.NoBaselineShift {
+		if dy := BaselineShift(&lay.paras[0]); dy != 0 {
+			lay.insets[1] -= dy
+			lay.insets[3] += dy
+			if lay.insets[1] < 0 {
+				if !decorated {
+					lay.box.Y += lay.insets[1]
+					lay.box.H -= lay.insets[1]
+				}
+				lay.insets[1] = 0
+			}
+			if lay.insets[3] < 0 {
+				if !decorated {
+					lay.box.H -= lay.insets[3]
+				}
+				lay.insets[3] = 0
+			}
+		}
+	}
+	return lay
+}
+
+// preserveBody rewrites every wrapped paragraph with Chrome's line breaks.
+// It reports false (leaving lay untouched) if any paragraph cannot be matched.
+func (st *slideState) preserveBody(lay *bodyLayout) bool {
+	out := make([]scene.Para, len(lay.paras))
+	for i, p := range lay.paras {
+		out[i] = p
+		if len(p.Lines) <= 1 {
+			continue
+		}
+		runs, ok := PreserveLines(p.Runs, p.Lines)
+		if !ok {
+			return false
+		}
+		out[i].Runs = runs
+	}
+	lay.paras = out
+	return true
+}
+
+// PreserveLines inserts a soft break run at the end of every visual line.
+// lines is the text of each line as Chrome laid it out. It reports false if
+// the lines do not account for the run text.
+func PreserveLines(runs []scene.Run, lines []string) ([]scene.Run, bool) {
+	count := func(s string) int {
+		n := 0
+		for _, r := range s {
+			if !unicode.IsSpace(r) {
+				n++
+			}
+		}
+		return n
+	}
+	// The lines must spell the same words as the runs.
+	var all strings.Builder
+	for _, r := range runs {
+		if r.Break {
+			all.WriteByte(' ')
+		} else {
+			all.WriteString(r.Text)
+		}
+	}
+	if strings.Join(strings.Fields(all.String()), " ") != strings.Join(strings.Fields(strings.Join(lines, " ")), " ") {
+		return nil, false
+	}
+	targets := make([]int, 0, len(lines))
+	for _, l := range lines {
+		if n := count(l); n > 0 {
+			targets = append(targets, n)
+		}
+	}
+	if len(targets) == 0 {
+		return runs, true
+	}
+
+	var out []scene.Run
+	line, seen := 0, 0
+	pending := false // the current line is complete; break before the next glyph
+	for _, r := range runs {
+		if r.Break {
+			if !pending && seen != 0 {
+				return nil, false // a hard break in the middle of a visual line
+			}
+			pending = false
+			out = append(out, r)
+			continue
+		}
+		var cur strings.Builder
+		flush := func() {
+			if cur.Len() > 0 {
+				seg := r
+				seg.Text = cur.String()
+				out = append(out, seg)
+				cur.Reset()
+			}
+		}
+		for _, ch := range r.Text {
+			if unicode.IsSpace(ch) {
+				if !pending {
+					cur.WriteRune(ch)
+				}
+				continue
+			}
+			if pending {
+				flush()
+				br := scene.Run{Break: true, SizePx: r.SizePx, Family: r.Family}
+				out = append(out, br)
+				pending = false
+			}
+			cur.WriteRune(ch)
+			seen++
+			if line < len(targets) && seen == targets[line] {
+				line++
+				seen = 0
+				pending = line < len(targets)
+			}
+		}
+		flush()
+	}
+	return out, true
+}
+
+func (st *slideState) textBody(b *ooxml.Builder, tag string, lay *bodyLayout, op float64) {
+	e := func(v float64) string { return itoa(st.m.emu(math.Max(0, v))) }
+	b.Open(tag)
+	b.Open("a:bodyPr", "wrap", lay.wrap,
+		"lIns", e(lay.insets[0]), "tIns", e(lay.insets[1]), "rIns", e(lay.insets[2]), "bIns", e(lay.insets[3]),
+		"anchor", lay.anchor, "rtlCol", "0", "vertOverflow", "overflow", "horzOverflow", "overflow")
+	b.Raw("<a:noAutofit/>").Close("a:bodyPr").Raw("<a:lstStyle/>")
+	if len(lay.paras) == 0 {
+		b.Raw("<a:p/>")
+	}
+	for i := range lay.paras {
+		st.para(b, &lay.paras[i], op)
+	}
+	b.Close(tag)
+}
+
+func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
+	m := st.m
+	b.Open("a:p")
+
+	var attrs []string
+	marL := math.Max(0, p.MarginLeftPx)
+	if marL > 0 || p.IndentPx != 0 {
+		attrs = append(attrs, "marL", itoa(m.emu(marL)))
+		indent := math.Max(p.IndentPx, -marL)
+		attrs = append(attrs, "indent", itoa(m.emu(indent)))
+	}
+	if p.Level > 0 {
+		attrs = append(attrs, "lvl", strconv.Itoa(min(p.Level, 8)))
+	}
+	switch p.Align {
+	case "ctr", "r", "just":
+		attrs = append(attrs, "algn", p.Align)
+	default:
+		attrs = append(attrs, "algn", "l")
+	}
+	b.Open("a:pPr", attrs...)
+	spc := func(tag string, px float64) {
+		if px > 0 {
+			v := min(m.centi(px), 158400)
+			b.Open(tag).Empty("a:spcPts", "val", itoa(v)).Close(tag)
+		}
+	}
+	spc("a:lnSpc", p.LineHeightPx)
+	spc("a:spcBef", p.SpaceBefore)
+	spc("a:spcAft", p.SpaceAfter)
+	st.bullet(b, p.Bullet, op)
+	b.Close("a:pPr")
+
+	lastSize := 0.0
+	for _, r := range p.Runs {
+		if !r.Break && r.SizePx > 0 {
+			lastSize = r.SizePx
+			break
+		}
+	}
+	lineBreak := func(size float64) {
+		if size > 0 {
+			b.Open("a:br").Empty("a:rPr", "sz", itoa(m.fontSize(size))).Close("a:br")
+		} else {
+			b.Raw("<a:br/>")
+		}
+	}
+	for i := range p.Runs {
+		r := &p.Runs[i]
+		if r.Break {
+			lineBreak(lastSize)
+			continue
+		}
+		if r.Text == "" {
+			continue
+		}
+		if r.SizePx > 0 {
+			lastSize = r.SizePx
+		}
+		// A newline inside run text (pre-formatted text) is a line break.
+		for j, part := range strings.Split(strings.ReplaceAll(r.Text, "\r\n", "\n"), "\n") {
+			if j > 0 {
+				lineBreak(lastSize)
+			}
+			if part == "" {
+				continue
+			}
+			b.Open("a:r")
+			st.runProps(b, r, part, op)
+			b.Open("a:t").Text(part).Close("a:t")
+			b.Close("a:r")
+		}
+	}
+	b.Close("a:p")
+}
+
+func (st *slideState) bullet(b *ooxml.Builder, bu *scene.Bullet, op float64) {
+	if bu == nil {
+		return
+	}
+	if bu.Kind == scene.BulletNone {
+		b.Raw("<a:buNone/>")
+		return
+	}
+	if bu.Color != nil {
+		b.Open("a:buClr")
+		colour(b, *bu.Color, op)
+		b.Close("a:buClr")
+	}
+	if bu.SizePct > 0 {
+		b.Empty("a:buSzPct", "val", itoa(int64(math.Round(clamp(bu.SizePct, 25, 400)*1000))))
+	}
+	switch bu.Kind {
+	case scene.BulletChar:
+		if bu.Font != "" {
+			b.Empty("a:buFont", "typeface", bu.Font)
+		}
+		glyph := bu.Glyph
+		if glyph == "" {
+			glyph = "•"
+		}
+		b.Empty("a:buChar", "char", glyph)
+	case scene.BulletAuto:
+		scheme := bu.Scheme
+		if scheme == "" {
+			scheme = "arabicPeriod"
+		}
+		if bu.StartAt > 1 {
+			b.Empty("a:buAutoNum", "type", scheme, "startAt", strconv.Itoa(min(bu.StartAt, 32767)))
+		} else {
+			b.Empty("a:buAutoNum", "type", scheme)
+		}
+	}
+}
+
+// fontSize returns the DrawingML sz (hundredths of a point) for a px size.
+func (m *Mapper) fontSize(px float64) int64 {
+	return max(100, min(m.centi(px), 400000))
+}
+
+// typeface resolves a CSS family and weight to a PPTX typeface and bold flag,
+// and records the usage.
+func (st *slideState) typeface(r *scene.Run) (string, bool) {
+	m := st.m
+	weight := r.Weight
+	bold := r.Bold
+	if weight > 0 {
+		bold = weight >= 600
+	}
+	name, weightMapped := lookupFont(m.fontMap, r.Family, weight)
+	if weightMapped {
+		bold = false
+	} else if weight > 0 && weight != 400 && weight != 700 {
+		key := strings.ToLower(r.Family)
+		if !m.warned[key] {
+			m.warned[key] = true
+			st.warn("W_FONT_WEIGHT", "", "font \""+r.Family+"\" is used at weight "+strconv.Itoa(weight)+
+				"; PowerPoint only has regular and bold, so it was mapped to "+map[bool]string{true: "bold", false: "regular"}[bold]+
+				". Map the weight with FontMap (\""+r.Family+":"+strconv.Itoa(weight)+"\") to pick a specific face.")
+		}
+	}
+	if name != "" {
+		t := m.used[name]
+		if t == nil {
+			t = &Typeface{Name: name}
+			m.used[name] = t
+		}
+		switch {
+		case bold && r.Italic:
+			t.BoldItalic = true
+		case bold:
+			t.Bold = true
+		case r.Italic:
+			t.Italic = true
+		default:
+			t.Regular = true
+		}
+	}
+	return name, bold
+}
+
+const hlinkClrExt = `<a:extLst><a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}">` +
+	`<ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/>` +
+	`</a:ext></a:extLst>`
+
+func (st *slideState) runProps(b *ooxml.Builder, r *scene.Run, text string, op float64) {
+	m := st.m
+	name, bold := st.typeface(r)
+	var attrs []string
+	if r.SizePx > 0 {
+		attrs = append(attrs, "sz", itoa(m.fontSize(r.SizePx)))
+	}
+	if bold {
+		attrs = append(attrs, "b", "1")
+	} else {
+		attrs = append(attrs, "b", "0")
+	}
+	if r.Italic {
+		attrs = append(attrs, "i", "1")
+	}
+	if r.Underline {
+		attrs = append(attrs, "u", "sng")
+	}
+	if r.Strike {
+		attrs = append(attrs, "strike", "sngStrike")
+	}
+	switch r.Caps {
+	case "all", "small":
+		attrs = append(attrs, "cap", r.Caps)
+	}
+	if r.LetterSpacingPx != 0 {
+		attrs = append(attrs, "spc", itoa(max(-400000, min(m.centi(r.LetterSpacingPx), 400000))))
+	}
+	if r.Baseline != 0 {
+		attrs = append(attrs, "baseline", strconv.Itoa(r.Baseline*1000))
+	}
+	attrs = append(attrs, "dirty", "0")
+	b.Open("a:rPr", attrs...)
+	solid(b, r.Color, op)
+	if r.Shadow != nil && r.Shadow.Color.A > 0 {
+		b.Open("a:effectLst")
+		st.outerShadow(b, r.Shadow, op)
+		b.Close("a:effectLst")
+	}
+	if r.Highlight != nil && r.Highlight.A > 0 {
+		b.Open("a:highlight").Empty("a:srgbClr", "val", hex(*r.Highlight)).Close("a:highlight")
+	}
+	if name != "" {
+		b.Empty("a:latin", "typeface", name)
+		ea, cs := scripts(text)
+		if ea {
+			b.Empty("a:ea", "typeface", name)
+		}
+		if cs {
+			b.Empty("a:cs", "typeface", name)
+		}
+	}
+	if r.Link != "" {
+		// The extension keeps the run's own colour instead of the theme's
+		// hyperlink colour.
+		b.Open("a:hlinkClick", "r:id", st.ctx.AddLink(r.Link)).Raw(hlinkClrExt).Close("a:hlinkClick")
+	}
+	b.Close("a:rPr")
+}
+
+// scripts reports whether s contains East Asian or complex-script characters.
+func scripts(s string) (eastAsian, complex bool) {
+	for _, r := range s {
+		switch {
+		case r < 0x0590:
+		case r <= 0x08FF, // Hebrew, Arabic, Syriac, Thaana, ...
+			r >= 0x0900 && r <= 0x0E7F, // Indic scripts, Thai
+			r >= 0xFB1D && r <= 0xFDFF, // Hebrew and Arabic presentation forms
+			r >= 0xFE70 && r <= 0xFEFF:
+			complex = true
+		case r >= 0x1100 && r <= 0x11FF, // Hangul Jamo
+			r >= 0x2E80 && r <= 0x9FFF, // CJK radicals, kana, ideographs
+			r >= 0xAC00 && r <= 0xD7AF, // Hangul syllables
+			r >= 0xF900 && r <= 0xFAFF, // CJK compatibility ideographs
+			r >= 0xFF00 && r <= 0xFFEF, // full-width forms
+			r >= 0x20000 && r <= 0x3FFFF:
+			eastAsian = true
+		}
+	}
+	return
+}
