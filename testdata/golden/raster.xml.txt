@@ -1,0 +1,3154 @@
+=== [Content_Types].xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="png" ContentType="image/png"/>
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="svg" ContentType="image/svg+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>
+<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>
+<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+<Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>
+</Types>
+=== _rels/.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
+</Relationships>
+=== docProps/app.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">
+<Application>htmltopptx</Application>
+</Properties>
+=== docProps/core.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dc:title>
+</dc:title>
+<dc:creator>
+</dc:creator>
+</cp:coreProperties>
+=== ppt/_rels/presentation.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps" Target="viewProps.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+</Relationships>
+=== ppt/media/image1.png (binary)
+=== ppt/media/image10.png (binary)
+=== ppt/media/image11.png (binary)
+=== ppt/media/image12.png (binary)
+=== ppt/media/image13.png (binary)
+=== ppt/media/image14.png (binary)
+=== ppt/media/image15.png (binary)
+=== ppt/media/image16.png (binary)
+=== ppt/media/image17.png (binary)
+=== ppt/media/image18.png (binary)
+=== ppt/media/image19.png (binary)
+=== ppt/media/image2.png (binary)
+=== ppt/media/image20.png (binary)
+=== ppt/media/image21.png (binary)
+=== ppt/media/image22.png (binary)
+=== ppt/media/image23.png (binary)
+=== ppt/media/image24.png (binary)
+=== ppt/media/image25.png (binary)
+=== ppt/media/image26.png (binary)
+=== ppt/media/image27.png (binary)
+=== ppt/media/image28.png (binary)
+=== ppt/media/image29.png (binary)
+=== ppt/media/image3.png (binary)
+=== ppt/media/image30.png (binary)
+=== ppt/media/image31.svg (binary)
+=== ppt/media/image4.png (binary)
+=== ppt/media/image5.png (binary)
+=== ppt/media/image6.png (binary)
+=== ppt/media/image7.png (binary)
+=== ppt/media/image8.png (binary)
+=== ppt/media/image9.png (binary)
+=== ppt/presProps.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>
+=== ppt/presentation.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" saveSubsetFonts="1">
+<p:sldMasterIdLst>
+<p:sldMasterId id="2147483648" r:id="rId1"/>
+</p:sldMasterIdLst>
+<p:sldIdLst>
+<p:sldId id="256" r:id="rId6"/>
+<p:sldId id="257" r:id="rId7"/>
+<p:sldId id="258" r:id="rId8"/>
+</p:sldIdLst>
+<p:sldSz cx="12192000" cy="6858000"/>
+<p:notesSz cx="6858000" cy="9144000"/>
+<p:defaultTextStyle>
+<a:defPPr>
+<a:defRPr lang="en-US"/>
+</a:defPPr>
+<a:lvl1pPr marL="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl1pPr>
+<a:lvl2pPr marL="457200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl2pPr>
+<a:lvl3pPr marL="914400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl3pPr>
+<a:lvl4pPr marL="1371600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl4pPr>
+<a:lvl5pPr marL="1828800" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl5pPr>
+<a:lvl6pPr marL="2286000" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl6pPr>
+<a:lvl7pPr marL="2743200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl7pPr>
+<a:lvl8pPr marL="3200400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl8pPr>
+<a:lvl9pPr marL="3657600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl9pPr>
+</p:defaultTextStyle>
+</p:presentation>
+=== ppt/slideLayouts/_rels/slideLayout1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>
+=== ppt/slideLayouts/slideLayout1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+<p:cSld name="Blank">
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sldLayout>
+=== ppt/slideMasters/_rels/slideMaster1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>
+=== ppt/slideMasters/slideMaster1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg>
+<p:bgRef idx="1001">
+<a:schemeClr val="bg1"/>
+</p:bgRef>
+</p:bg>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+</p:spTree>
+</p:cSld>
+<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+<p:sldLayoutIdLst>
+<p:sldLayoutId id="2147483649" r:id="rId1"/>
+</p:sldLayoutIdLst>
+<p:txStyles>
+<p:titleStyle>
+<a:lvl1pPr marL="0" indent="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:buNone/>
+<a:defRPr sz="4400" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mj-lt"/>
+<a:ea typeface="+mj-ea"/>
+<a:cs typeface="+mj-cs"/>
+</a:defRPr>
+</a:lvl1pPr>
+</p:titleStyle>
+<p:bodyStyle>
+<a:lvl1pPr marL="0" indent="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:buNone/>
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl1pPr>
+</p:bodyStyle>
+<p:otherStyle>
+<a:lvl1pPr marL="0" indent="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:buNone/>
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl1pPr>
+</p:otherStyle>
+</p:txStyles>
+</p:sldMaster>
+=== ppt/slides/_rels/slide1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image2.png"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image3.png"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image4.png"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image5.png"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image6.png"/>
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image7.png"/>
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image8.png"/>
+<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image9.png"/>
+<Relationship Id="rId11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image10.png"/>
+<Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image11.png"/>
+<Relationship Id="rId13" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image12.png"/>
+<Relationship Id="rId14" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image13.png"/>
+<Relationship Id="rId15" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image14.png"/>
+<Relationship Id="rId16" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image15.png"/>
+<Relationship Id="rId17" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image16.png"/>
+<Relationship Id="rId18" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image17.png"/>
+</Relationships>
+=== ppt/slides/_rels/slide2.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image18.png"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image19.png"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image20.png"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image21.png"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image22.png"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image23.png"/>
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image24.png"/>
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image25.png"/>
+<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image26.png"/>
+<Relationship Id="rId11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image27.png"/>
+<Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image28.png"/>
+</Relationships>
+=== ppt/slides/_rels/slide3.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image29.png"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image30.png"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image31.svg"/>
+</Relationships>
+=== ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg>
+<p:bgPr>
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:effectLst/>
+</p:bgPr>
+</p:bg>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="4" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="3" name="fx-filter" descr="Rasterized: filter"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId2"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="409575" y="409575"/>
+<a:ext cx="1638300" cy="1066800"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="7" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="5" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:gradFill rotWithShape="1">
+<a:gsLst>
+<a:gs pos="0">
+<a:srgbClr val="EF4444"/>
+</a:gs>
+<a:gs pos="100000">
+<a:srgbClr val="22C55E"/>
+</a:gs>
+</a:gsLst>
+<a:lin ang="0" scaled="0"/>
+</a:gradFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="6" name="fx-backdrop" descr="Rasterized: backdrop-filter"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId3"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="2409825" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="10" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="8" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4271963" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="F59E0B"/>
+</a:solidFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="9" name="fx-blend" descr="Rasterized: mix-blend-mode"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId4"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="4352925" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="13" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="6210300" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="11" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="12" name="fx-mask" descr="Rasterized: mask"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId5"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6296025" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="16" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="8153400" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="14" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8158163" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="15" name="fx-clip" descr="Rasterized: clip-path"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId6"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8239125" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="19" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="10054619" y="381000"/>
+<a:ext cx="1779222" cy="1524000"/>
+<a:chOff x="10054619" y="381000"/>
+<a:chExt cx="1779222" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="17" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10101263" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="18" name="fx-skew" descr="Rasterized: transform"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId7"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="10054619" y="466725"/>
+<a:ext cx="1779222" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="22" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="20" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="21" name="fx-3d" descr="Rasterized: transform"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId8"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="467287" y="2146059"/>
+<a:ext cx="1343711" cy="1099042"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="25" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2181225" y="2133600"/>
+<a:ext cx="1981200" cy="1524000"/>
+<a:chOff x="2181225" y="2133600"/>
+<a:chExt cx="1981200" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="23" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="24" name="fx-scale" descr="Rasterized: transform"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId9"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="2181225" y="2362200"/>
+<a:ext cx="1981200" cy="666750"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="28" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="26" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4271963" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="27" name="el-canvas" descr="Rasterized: &lt;canvas&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId10"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="4352925" y="2219325"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="31" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="6210300" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="29" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="30" name="el-iframe" descr="Rasterized: &lt;iframe&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId11"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6296025" y="2219325"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="34" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="8153400" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="32" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8158163" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="33" name="el-input" descr="Rasterized: &lt;input&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId12"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8239125" y="2219325"/>
+<a:ext cx="1524000" cy="200025"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="37" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="10096500" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="10096500" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="35" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10101263" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="36" name="el-textarea" descr="Rasterized: &lt;textarea&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId13"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="10182225" y="2219325"/>
+<a:ext cx="1524000" cy="571500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="40" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="3886200"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="3886200"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="38" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="39" name="el-select" descr="Rasterized: &lt;select&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId14"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="466725" y="3971925"/>
+<a:ext cx="542925" cy="180975"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="43" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="3886200"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="3886200"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="41" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="42" name="el-progress" descr="Rasterized: &lt;progress&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId15"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="2409825" y="3983241"/>
+<a:ext cx="1524000" cy="152400"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="46" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="3886200"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="3886200"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="44" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4271963" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="45" name="el-meter" descr="Rasterized: &lt;meter&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId16"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="4352925" y="3983241"/>
+<a:ext cx="1524000" cy="152400"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="49" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="3863492"/>
+<a:ext cx="1714500" cy="1546708"/>
+<a:chOff x="6210300" y="3863492"/>
+<a:chExt cx="1714500" cy="1546708"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="47" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="48" name="twin" descr="Rasterized: transform"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId17"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6296025" y="3863492"/>
+<a:ext cx="1543050" cy="788366"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="52" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="3863492"/>
+<a:ext cx="1714500" cy="1546708"/>
+<a:chOff x="8153400" y="3863492"/>
+<a:chExt cx="1714500" cy="1546708"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="50" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8158163" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="51" name="twin" descr="Rasterized: transform"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId18"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8239125" y="3863492"/>
+<a:ext cx="1543050" cy="788366"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+=== ppt/slides/slide2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="2" name="background" descr="Rasterized: radial-gradient"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId2"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="12192000" cy="6858000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="5" name="dc-radial"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="3" name="dc-radial" descr="Rasterized: radial-gradient"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId3"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="4" name="dc-radial"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>radial text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="8" name="dc-conic"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="6" name="dc-conic" descr="Rasterized: conic-gradient"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId4"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="2324100" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="7" name="dc-conic"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2324100" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>conic text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="11" name="dc-repeating"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="9" name="dc-repeating" descr="Rasterized: repeating-linear-gradient"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId5"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="4267200" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="10" name="dc-repeating"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4267200" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>repeating text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="14" name="dc-layers"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="6210300" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="12" name="dc-layers" descr="Rasterized: multiple background layers"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId6"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6210300" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="13" name="dc-layers"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6210300" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>layers text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="17" name="dc-border-image"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="8153400" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="15" name="dc-border-image" descr="Rasterized: border-image"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId7"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8153400" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="16" name="dc-border-image"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8153400" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="171450" tIns="166688" rIns="171450" bIns="176213" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>border-image text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="20" name="dc-inset"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="10096500" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="10096500" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="18" name="dc-inset" descr="Rasterized: inset shadow"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId8"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="10096500" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="19" name="dc-inset"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10096500" y="381000"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>inset text</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="21" name="cl-overflow" descr="Rasterized: overflow clipping"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId9"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="24" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="22" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="23" name="im-webp"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId10"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="2409825" y="2219325"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="25" name="im-webp-bg"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4267200" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:blipFill dpi="0" rotWithShape="1">
+<a:blip r:embed="rId11"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</a:blipFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>webp background</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="30" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="6210300" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="26" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="29" name="ps-filter"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6296025" y="2219325"/>
+<a:ext cx="1543050" cy="952500"/>
+<a:chOff x="6296025" y="2219325"/>
+<a:chExt cx="1543050" cy="952500"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="27" name="ps-filter"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6296025" y="2214563"/>
+<a:ext cx="1592961" cy="957262"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>pseudo</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="28" name="ps-filter-pb" descr="Rasterized: filter"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId12"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6400800" y="2419350"/>
+<a:ext cx="933450" cy="552450"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+</p:grpSp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+=== ppt/slides/slide3.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg>
+<p:bgPr>
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:effectLst/>
+</p:bgPr>
+</p:bg>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="nt-linear"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:gradFill rotWithShape="1">
+<a:gsLst>
+<a:gs pos="0">
+<a:srgbClr val="6366F1"/>
+</a:gs>
+<a:gs pos="100000">
+<a:srgbClr val="EC4899"/>
+</a:gs>
+</a:gsLst>
+<a:lin ang="2700000" scaled="0"/>
+</a:gradFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="80963" tIns="76200" rIns="80963" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>linear-gradient</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="5" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="4" name="nt-rotate"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm rot="720000">
+<a:off x="2409825" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="F97316"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>rotate</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="8" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="6" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4271963" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="7" name="nt-scale"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm rot="21120000">
+<a:off x="4505325" y="561975"/>
+<a:ext cx="1219200" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="22C55E"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="3810" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1080"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="960" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>rotate + scale</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="9" name="nt-shadow"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+<a:avLst>
+<a:gd name="adj" fmla="val 7233"/>
+</a:avLst>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+<a:effectLst>
+<a:outerShdw blurRad="228600" dist="76200" dir="5400000" algn="ctr" rotWithShape="0">
+<a:srgbClr val="000000">
+<a:alpha val="35000"/>
+</a:srgbClr>
+</a:outerShdw>
+</a:effectLst>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="48879" tIns="44116" rIns="48879" bIns="53641" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>outer shadow</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="10" name="nt-dashed"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8167688" y="395288"/>
+<a:ext cx="1685925" cy="1495425"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+<a:avLst>
+<a:gd name="adj" fmla="val 9236"/>
+</a:avLst>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="28575">
+<a:solidFill>
+<a:srgbClr val="333333"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="50034" tIns="45272" rIns="50034" bIns="54797" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>dashed round</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="14" name="nt-radius-clip"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="10096500" y="381000"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="10096500" y="381000"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="11" name="nt-radius-clip"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10101263" y="385763"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+<a:avLst>
+<a:gd name="adj" fmla="val 14780"/>
+</a:avLst>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="12" name="div"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10106025" y="390525"/>
+<a:ext cx="1695450" cy="476250"/>
+</a:xfrm>
+<a:prstGeom prst="round2SameRect">
+<a:avLst>
+<a:gd name="adj1" fmla="val 46000"/>
+<a:gd name="adj2" fmla="val 0"/>
+</a:avLst>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="0EA5E9"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="13" name="div"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10106025" y="866775"/>
+<a:ext cx="1729359" cy="495300"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="76200" tIns="71438" rIns="76200" bIns="80963" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>rounded clip, content fits</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="17" name="nt-cover"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="15" name="nt-cover"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="16" name="img"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId2"/>
+<a:srcRect l="18300" t="0" r="18300" b="0"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="390525" y="2143125"/>
+<a:ext cx="1695450" cy="1504950"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="20" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2324100" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="2324100" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="18" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2328863" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="19" name="nt-button"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2419350" y="2228850"/>
+<a:ext cx="747560" cy="342900"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="F0F0F0"/>
+</a:solidFill>
+<a:ln w="19050">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="161925" tIns="80963" rIns="161925" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="ctr">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>button</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="21" name="nt-opacity"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4271963" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="111111">
+<a:alpha val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999">
+<a:alpha val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="80963" tIns="76200" rIns="80963" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:alpha val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>opacity</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="24" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="6210300" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="6210300" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="22" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6215063" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="23" name="nt-png"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId2"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="6296025" y="2219325"/>
+<a:ext cx="1524000" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="27" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="8153400" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="25" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8158163" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="26" name="nt-svg"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId3">
+<a:extLst>
+<a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">
+<asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="rId4"/>
+</a:ext>
+</a:extLst>
+</a:blip>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8239125" y="2219325"/>
+<a:ext cx="952500" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="28" name="nt-hidden-overflow"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10101263" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="80963" tIns="76200" rIns="46863" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>overflow hidden, nothing cut</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+=== ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BB5E4F8D38}"/>
+=== ppt/theme/theme1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="htmltopptx">
+<a:themeElements>
+<a:clrScheme name="Office">
+<a:dk1>
+<a:sysClr val="windowText" lastClr="000000"/>
+</a:dk1>
+<a:lt1>
+<a:sysClr val="window" lastClr="FFFFFF"/>
+</a:lt1>
+<a:dk2>
+<a:srgbClr val="44546A"/>
+</a:dk2>
+<a:lt2>
+<a:srgbClr val="E7E6E6"/>
+</a:lt2>
+<a:accent1>
+<a:srgbClr val="4472C4"/>
+</a:accent1>
+<a:accent2>
+<a:srgbClr val="ED7D31"/>
+</a:accent2>
+<a:accent3>
+<a:srgbClr val="A5A5A5"/>
+</a:accent3>
+<a:accent4>
+<a:srgbClr val="FFC000"/>
+</a:accent4>
+<a:accent5>
+<a:srgbClr val="5B9BD5"/>
+</a:accent5>
+<a:accent6>
+<a:srgbClr val="70AD47"/>
+</a:accent6>
+<a:hlink>
+<a:srgbClr val="0563C1"/>
+</a:hlink>
+<a:folHlink>
+<a:srgbClr val="954F72"/>
+</a:folHlink>
+</a:clrScheme>
+<a:fontScheme name="htmltopptx">
+<a:majorFont>
+<a:latin typeface="Arial"/>
+<a:ea typeface=""/>
+<a:cs typeface=""/>
+</a:majorFont>
+<a:minorFont>
+<a:latin typeface="Arial"/>
+<a:ea typeface=""/>
+<a:cs typeface=""/>
+</a:minorFont>
+</a:fontScheme>
+<a:fmtScheme name="Office">
+<a:fillStyleLst>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+</a:fillStyleLst>
+<a:lnStyleLst>
+<a:ln w="6350" cap="flat" cmpd="sng" algn="ctr">
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:prstDash val="solid"/>
+</a:ln>
+<a:ln w="12700" cap="flat" cmpd="sng" algn="ctr">
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:prstDash val="solid"/>
+</a:ln>
+<a:ln w="19050" cap="flat" cmpd="sng" algn="ctr">
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:prstDash val="solid"/>
+</a:ln>
+</a:lnStyleLst>
+<a:effectStyleLst>
+<a:effectStyle>
+<a:effectLst/>
+</a:effectStyle>
+<a:effectStyle>
+<a:effectLst/>
+</a:effectStyle>
+<a:effectStyle>
+<a:effectLst/>
+</a:effectStyle>
+</a:effectStyleLst>
+<a:bgFillStyleLst>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+</a:bgFillStyleLst>
+</a:fmtScheme>
+</a:themeElements>
+<a:objectDefaults/>
+<a:extraClrSchemeLst/>
+</a:theme>
+=== ppt/viewProps.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>

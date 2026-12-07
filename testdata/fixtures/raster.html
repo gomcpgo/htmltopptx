@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Every rasterization trigger, one per cell, plus look-alikes that must stay
+  native. Elements the test looks up carry an id; the two .twin cells have
+  none on purpose (two elements with the same short selector must still get
+  one warning each). The test's table in raster_test.go lists what each id
+  should produce.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  .g { display: grid; grid-template-columns: repeat(6, 180px); gap: 24px; }
+  .c { height: 160px; border: 1px solid #999; font-size: 16px; padding: 8px; position: relative; }
+  .fill { width: 160px; height: 100px; }
+  #bg-radial { background: radial-gradient(circle at 30% 30%, #fde68a, #f97316 70%); }
+  .pse { position: relative; height: 100px; }
+  .pse::before { content: ""; position: absolute; left: 20px; top: 30px; width: 80px; height: 40px; background: #7c3aed; filter: blur(3px); }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: effects (W_RASTER_EFFECT, element and subtree) and replaced elements (W_RASTER_ELEMENT). -->
+<section class="slide">
+  <div class="g">
+    <div class="c"><div id="fx-filter" style="filter: blur(2px); background: #3b82f6; color: #fff" class="fill">filter</div></div>
+    <div class="c" style="background: linear-gradient(90deg, #ef4444, #22c55e)"><div id="fx-backdrop" style="backdrop-filter: blur(4px)" class="fill">backdrop</div></div>
+    <div class="c" style="background: #f59e0b"><div id="fx-blend" style="mix-blend-mode: multiply; background: #3b82f6" class="fill">blend</div></div>
+    <div class="c"><div id="fx-mask" style="-webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); background: #10b981" class="fill">mask</div></div>
+    <div class="c"><div id="fx-clip" style="clip-path: circle(40%); background: #a855f7" class="fill">clip-path</div></div>
+    <div class="c"><div id="fx-skew" style="transform: skewX(-15deg); background: #ec4899; color: #fff" class="fill">skew</div></div>
+    <div class="c"><div id="fx-3d" style="transform: perspective(300px) rotateY(30deg); background: #ef4444; color: #fff" class="fill">3d</div></div>
+    <div class="c"><div id="fx-scale" style="transform: scale(1.3, 0.7); background: #0ea5e9; color: #fff" class="fill">stretch</div></div>
+    <div class="c"><canvas id="el-canvas" width="160" height="100"></canvas></div>
+    <div class="c"><iframe id="el-iframe" srcdoc="<p style='margin:8px;color:#b91c1c'>iframe</p>" style="width: 160px; height: 100px; border: 0"></iframe></div>
+    <div class="c"><input id="el-input" value="input text" style="width: 160px"></div>
+    <div class="c"><textarea id="el-textarea" style="width: 160px; height: 60px">textarea</textarea></div>
+    <div class="c"><select id="el-select"><option>select</option></select></div>
+    <div class="c"><progress id="el-progress" value="40" max="100" style="width: 160px"></progress></div>
+    <div class="c"><meter id="el-meter" value="0.7" style="width: 160px"></meter></div>
+    <div class="c"><div class="twin" style="transform: skewY(8deg); background: #84cc16; height: 60px">twin A</div></div>
+    <div class="c"><div class="twin" style="transform: skewY(-8deg); background: #14b8a6; height: 60px">twin B</div></div>
+  </div>
+</section>
+
+<!-- Slide 2: decorations (W_RASTER_DECORATION, children stay native), clipping
+     (W_RASTER_CLIP), images in formats PowerPoint can't read
+     (W_IMAGE_REENCODED), and a slide background that has to be rasterized. -->
+<section class="slide" id="bg-radial">
+  <div class="g">
+    <div class="c" id="dc-radial" style="background: radial-gradient(circle, #fde047, #2563eb)">radial text</div>
+    <div class="c" id="dc-conic" style="background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red)">conic text</div>
+    <div class="c" id="dc-repeating" style="background: repeating-linear-gradient(45deg, #ddd 0 10px, #fff 10px 20px)">repeating text</div>
+    <div class="c" id="dc-layers" style="background: linear-gradient(rgba(255,0,0,.4), rgba(0,0,255,.4)), linear-gradient(90deg, #fff, #000)">layers text</div>
+    <div class="c" id="dc-border-image" style="border: 10px solid; border-image: linear-gradient(red, blue) 1">border-image text</div>
+    <div class="c" id="dc-inset" style="box-shadow: inset 0 0 20px #000; background: #fff">inset text</div>
+    <div class="c" id="cl-overflow" style="overflow: hidden"><div style="width: 400px; font-size: 28px; white-space: nowrap">Clipped text that is far too long</div></div>
+    <div class="c"><img id="im-webp" style="width: 160px; height: 100px"></div>
+    <div class="c" id="im-webp-bg" style="background-size: cover; color: #fff">webp background</div>
+    <div class="c" style="position: relative"><div id="ps-filter" class="pse">pseudo</div></div>
+  </div>
+</section>
+
+<!-- Slide 3: things that look similar but PowerPoint can draw. None of these
+     may be rasterized. -->
+<section class="slide">
+  <div class="g">
+    <div class="c" id="nt-linear" style="background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff">linear-gradient</div>
+    <div class="c"><div id="nt-rotate" style="transform: rotate(12deg); background: #f97316" class="fill">rotate</div></div>
+    <div class="c"><div id="nt-scale" style="transform: rotate(-8deg) scale(0.8); background: #22c55e" class="fill">rotate + scale</div></div>
+    <div class="c" id="nt-shadow" style="box-shadow: 0 8px 24px rgba(0,0,0,.35); border-radius: 12px">outer shadow</div>
+    <div class="c" id="nt-dashed" style="border: 3px dashed #333; border-radius: 16px">dashed round</div>
+    <div class="c" id="nt-radius-clip" style="overflow: hidden; border-radius: 24px; padding: 0"><div style="height: 50px; background: #0ea5e9"></div><div style="padding: 8px">rounded clip, content fits</div></div>
+    <div class="c" id="nt-cover" style="overflow: hidden; padding: 0"><img src="photo.png" style="width: 100%; height: 100%; object-fit: cover"></div>
+    <div class="c"><button id="nt-button" style="font-size: 16px; padding: 8px 16px">button</button></div>
+    <div class="c" id="nt-opacity" style="opacity: 0.5; background: #111; color: #fff">opacity</div>
+    <div class="c"><img id="nt-png" src="photo.png" style="width: 160px; height: 100px"></div>
+    <div class="c"><img id="nt-svg" src="icon.svg" style="width: 100px; height: 100px"></div>
+    <div class="c" id="nt-hidden-overflow" style="overflow: hidden">overflow hidden, nothing cut</div>
+  </div>
+</section>
+
+<script>
+  const cv = document.getElementById('el-canvas').getContext('2d');
+  cv.fillStyle = '#e11d48'; cv.fillRect(10, 10, 140, 80);
+  cv.fillStyle = '#fff'; cv.font = '20px Arial'; cv.fillText('canvas', 45, 57);
+  const t = document.createElement('canvas'); t.width = 160; t.height = 100;
+  const x = t.getContext('2d');
+  x.fillStyle = '#0ea5e9'; x.fillRect(0, 0, 160, 100);
+  x.fillStyle = '#fff'; x.font = '20px Arial'; x.fillText('webp', 55, 57);
+  const webp = t.toDataURL('image/webp');
+  document.getElementById('im-webp').src = webp;
+  document.getElementById('im-webp-bg').style.backgroundImage = 'url(' + webp + ')';
+</script>
+</body>
+</html>
