@@ -80,11 +80,12 @@ type Options struct {
 	FontMap      map[string]string // CSS family[:weight] -> PPTX typeface
 	RasterScale  float64           // device pixel ratio for rasterized elements; default 2
 	FailOnRaster bool              // return an error instead of rasterizing
-	// NoBaselineShift turns off the baseline calibration. By default text
-	// with an explicit CSS line-height is moved up by its half-leading,
-	// because PowerPoint puts the extra line spacing above each line while
-	// CSS splits it above and below. Renderers that split it like CSS
-	// (Apple's Keynote/Quick Look) look better with the calibration off.
+	// NoBaselineShift turns off the baseline calibration. By default each
+	// text box is moved so that PowerPoint's first baseline lands where
+	// Chrome's does: CSS splits a line's extra leading above and below the
+	// glyphs, while PowerPoint's exact line spacing puts the baseline at a
+	// fixed share of the line height. Renderers that place lines like CSS
+	// (Apple's Keynote/Quick Look) may look better with the calibration off.
 	NoBaselineShift bool
 
 	// Output

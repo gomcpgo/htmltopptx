@@ -487,39 +487,134 @@ func (st *slideState) effects(b *ooxml.Builder, s *scene.Shadow, opacity float64
 	b.Close("a:effectLst")
 }
 
-// geometry writes the shape geometry for a w x h px box.
-func (st *slideState) geometry(b *ooxml.Builder, w, h float64, radius [4]float64, shape string) {
+// geom is the geometry chosen for a w x h px box.
+type geom struct {
+	prst string     // rect, roundRect, round2SameRect, round2DiagRect, ellipse; "" = custom
+	r    [4]float64 // corner radii (top-left, top-right, bottom-right, bottom-left), clamped
+	w, h float64
+}
+
+// resolveGeom picks the geometry for a box with the given corner radii.
+func resolveGeom(w, h float64, radius [4]float64, shape string) geom {
+	g := geom{w: w, h: h}
 	if shape == "ellipse" {
-		b.Raw(`<a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom>`)
-		return
+		g.prst = "ellipse"
+		return g
 	}
-	limit := math.Min(w, h) / 2
-	var r [4]float64
+	limit := math.Max(0, math.Min(w, h)/2)
 	uniform, zero := true, true
 	for i, v := range radius {
-		r[i] = clamp(v, 0, math.Max(0, limit))
-		if math.Abs(r[i]-clamp(radius[0], 0, math.Max(0, limit))) > 0.01 {
+		g.r[i] = clamp(v, 0, limit)
+		if math.Abs(g.r[i]-clamp(radius[0], 0, limit)) > 0.01 {
 			uniform = false
 		}
-		if r[i] > 0.01 {
+		if g.r[i] > 0.01 {
 			zero = false
 		}
 	}
 	switch {
 	case zero:
-		b.Raw(`<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`)
+		g.prst = "rect"
 	case uniform:
-		b.Raw(`<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ` +
-			itoa(RoundRectAdj(r[0], w, h)) + `"/></a:avLst></a:prstGeom>`)
-	case near(r[0], r[1]) && near(r[2], r[3]):
+		g.prst = "roundRect"
+	case near(g.r[0], g.r[1]) && near(g.r[2], g.r[3]):
 		// Top pair and bottom pair (card headers and footers): a preset keeps
 		// PowerPoint's adjust handles and renders everywhere.
-		prst2(b, "round2SameRect", r[0], r[2], w, h)
-	case near(r[0], r[2]) && near(r[1], r[3]):
-		prst2(b, "round2DiagRect", r[0], r[1], w, h)
-	default:
-		st.custGeom(b, w, h, r)
+		g.prst = "round2SameRect"
+	case near(g.r[0], g.r[2]) && near(g.r[1], g.r[3]):
+		g.prst = "round2DiagRect"
 	}
+	return g
+}
+
+// adjPx is the corner size, in px, that PowerPoint derives from the adjust
+// value written for radius r (the adjust value is rounded and capped).
+func (g geom) adjPx(r float64) float64 {
+	return math.Min(g.w, g.h) * float64(RoundRectAdj(r, g.w, g.h)) / 100000
+}
+
+// TextInset returns how far, in px, PowerPoint keeps text inside each edge
+// of the preset (left, top, right, bottom). bodyPr insets are measured from
+// this text rectangle, not from the shape box. The values follow ECMA-376's
+// presetShapeDefinitions and were checked in PowerPoint 365.
+func (g geom) TextInset() [4]float64 {
+	const k = 0.29289 // 1 - cos 45°: where a quarter circle crosses its diagonal
+	switch g.prst {
+	case "roundRect":
+		d := g.adjPx(g.r[0]) * k
+		return [4]float64{d, d, d, d}
+	case "ellipse":
+		return [4]float64{g.w / 2 * k, g.h / 2 * k, g.w / 2 * k, g.h / 2 * k}
+	case "round2SameRect":
+		top, bottom := g.adjPx(g.r[0]), g.adjPx(g.r[2])
+		side := math.Max(top, bottom) * k
+		return [4]float64{side, top * k, side, bottom * k}
+	case "round2DiagRect":
+		d := math.Max(g.adjPx(g.r[0]), g.adjPx(g.r[1])) / 2
+		return [4]float64{d, d, d, d}
+	}
+	return [4]float64{}
+}
+
+// geometry writes the shape geometry. full forces a custom geometry whose
+// text rectangle is the whole box (used when the preset's text rectangle
+// would leave no room for the text's own insets).
+func (st *slideState) geometry(b *ooxml.Builder, g geom, full bool) {
+	if full && g.prst != "rect" {
+		if g.prst == "ellipse" {
+			st.ellipseGeom(b, g.w, g.h)
+		} else {
+			st.custGeom(b, g.w, g.h, g.r)
+		}
+		return
+	}
+	switch g.prst {
+	case "rect", "ellipse":
+		b.Raw(`<a:prstGeom prst="` + g.prst + `"><a:avLst/></a:prstGeom>`)
+	case "roundRect":
+		b.Raw(`<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val ` +
+			itoa(RoundRectAdj(g.r[0], g.w, g.h)) + `"/></a:avLst></a:prstGeom>`)
+	case "round2SameRect":
+		prst2(b, "round2SameRect", g.r[0], g.r[2], g.w, g.h)
+	case "round2DiagRect":
+		prst2(b, "round2DiagRect", g.r[0], g.r[1], g.w, g.h)
+	default:
+		st.custGeom(b, g.w, g.h, g.r)
+	}
+}
+
+// fitTextInsets moves the text insets from the shape box to the preset's
+// text rectangle. It reports false when that would need a negative inset
+// that changes where the text sits; the caller then uses a custom geometry
+// whose text rectangle is the whole box. A negative inset is harmless (and
+// is clamped) when it is the same on both sides of centred text that cannot
+// wrap.
+func fitTextInsets(lay *bodyLayout, g geom) bool {
+	ti := g.TextInset()
+	ins := lay.insets
+	for i := range ins {
+		ins[i] -= ti[i]
+	}
+	const tol = 0.5
+	align := "l"
+	if len(lay.paras) > 0 && lay.paras[0].Align != "" {
+		align = lay.paras[0].Align
+	}
+	if ins[0] < -tol || ins[2] < -tol {
+		if align != "ctr" || lay.wrap != "none" || math.Abs(ins[0]-ins[2]) > tol {
+			return false
+		}
+	}
+	if ins[1] < -tol || ins[3] < -tol {
+		if lay.anchor != "ctr" || math.Abs(ins[1]-ins[3]) > tol {
+			return false
+		}
+	}
+	for i := range ins {
+		ins[i] = math.Max(0, ins[i])
+	}
+	lay.insets = ins
+	return true
 }
 
 func near(a, b float64) bool { return math.Abs(a-b) <= 0.01 }
@@ -566,6 +661,32 @@ func (st *slideState) custGeom(b *ooxml.Builder, w, h float64, r [4]float64) {
 	corner(bl, k(bl), H, 0, H-k(bl), 0, H-bl)
 	pt("a:lnTo", 0, tl)
 	corner(tl, 0, k(tl), k(tl), 0, tl, 0)
+	b.Raw("<a:close/>").Close("a:path")
+	b.Raw("</a:pathLst></a:custGeom>")
+}
+
+// ellipseGeom writes an ellipse as a custom geometry whose text rectangle is
+// the whole box (four cubic Béziers, like custGeom's corners).
+func (st *slideState) ellipseGeom(b *ooxml.Builder, w, h float64) {
+	e := st.m.emu
+	W, H := e(w), e(h)
+	rx, ry := W/2, H/2
+	kx := int64(math.Round(float64(rx) * 0.5522847498))
+	ky := int64(math.Round(float64(ry) * 0.5522847498))
+	cubic := func(c1x, c1y, c2x, c2y, x, y int64) {
+		b.Open("a:cubicBezTo").
+			Empty("a:pt", "x", itoa(c1x), "y", itoa(c1y)).
+			Empty("a:pt", "x", itoa(c2x), "y", itoa(c2y)).
+			Empty("a:pt", "x", itoa(x), "y", itoa(y)).
+			Close("a:cubicBezTo")
+	}
+	b.Raw(`<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>`)
+	b.Open("a:path", "w", itoa(W), "h", itoa(H))
+	b.Open("a:moveTo").Empty("a:pt", "x", itoa(rx), "y", "0").Close("a:moveTo")
+	cubic(rx+kx, 0, W, ry-ky, W, ry)
+	cubic(W, ry+ky, rx+kx, H, rx, H)
+	cubic(rx-kx, H, 0, ry+ky, 0, ry)
+	cubic(0, ry-ky, rx-kx, 0, rx, 0)
 	b.Raw("<a:close/>").Close("a:path")
 	b.Raw("</a:pathLst></a:custGeom>")
 }
@@ -652,6 +773,11 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 				box = lay.box
 			}
 		}
+		g := resolveGeom(box.W, box.H, radius, n.Shape)
+		full := false
+		if lay != nil {
+			full = !fitTextInsets(lay, g)
+		}
 		cb.Open("p:sp").Open("p:nvSpPr")
 		st.cNvPr(cb, nodeName(n), "", n.Link)
 		if decorated {
@@ -662,7 +788,7 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 		cb.Raw("<p:nvPr/>").Close("p:nvSpPr")
 		cb.Open("p:spPr")
 		st.xfrm(cb, "a:xfrm", box, n.Rotate)
-		st.geometry(cb, box.W, box.H, radius, n.Shape)
+		st.geometry(cb, g, full)
 		st.fill(cb, n.Fill, op)
 		if uniform != nil {
 			st.line(cb, uniform.Width, uniform.Color, uniform.Dash, op)
@@ -746,7 +872,7 @@ func (st *slideState) pic(b *ooxml.Builder, p picSpec) {
 	b.Raw("<a:stretch><a:fillRect/></a:stretch>").Close("p:blipFill")
 	b.Open("p:spPr")
 	st.xfrm(b, "a:xfrm", p.box, p.rotate)
-	st.geometry(b, p.box.W, p.box.H, p.radius, p.shape)
+	st.geometry(b, resolveGeom(p.box.W, p.box.H, p.radius, p.shape), false)
 	if p.border != nil && p.border.Sides == nil && p.border.Width > 0 && p.border.Color.A > 0 {
 		st.line(b, p.border.Width, p.border.Color, p.border.Dash, p.opacity)
 	}

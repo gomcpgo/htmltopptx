@@ -608,6 +608,29 @@
     famCache.set(key, f);
     return f;
   }
+  // normalLineHeight measures Chrome's line-height: normal for the font of
+  // cs, in viewport px. The probe is attached and removed in the same
+  // synchronous step, so nothing else ever sees it (selectors such as
+  // :last-child and later measurements are unaffected).
+  const normalCache = new Map();
+  function normalLineHeight(cs) {
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let v = normalCache.get(font);
+    if (v === undefined) {
+      const d = document.createElement('div');
+      d.setAttribute('data-h2p-probe', '0');
+      d.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;white-space:nowrap;margin:0;padding:0;border:0';
+      d.style.font = font;
+      d.style.lineHeight = 'normal';
+      d.textContent = 'Hg';
+      document.documentElement.appendChild(d);
+      v = d.getBoundingClientRect().height;
+      d.remove();
+      normalCache.set(font, v);
+    }
+    return v;
+  }
+
   const metricCache = new Map();
   function fontMetrics(cs) {
     const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -638,6 +661,7 @@
       letterSpacingPx: cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing) * L,
       _transform: cs.textTransform,
       _ws: cs.whiteSpace,
+      _cs: cs,
     };
     if (cs.textTransform === 'uppercase') t.caps = 'all';
     else if (/small-caps/.test(cs.fontVariantCaps || cs.fontVariant || '')) t.caps = 'small';
@@ -894,12 +918,46 @@
     else if (ta === 'start') align = rtl ? 'r' : 'l';
     else if (ta === 'end') align = rtl ? 'l' : 'r';
     const p = { align, runs: [] };
+    // line-height: normal is resolved to Chrome's value too, so PowerPoint
+    // gets exact spacing (its own single spacing is wider) and the baseline
+    // calibration applies.
     if (cs.lineHeight !== 'normal') p.lineHeightPx = px(cs.lineHeight) * L;
+    else {
+      const n = normalLineHeight(cs) * L;
+      if (n > 0) { p.lineHeightPx = n; p._normal = true; }
+    }
     const m = fontMetrics(cs);
     if (m.a) { p.ascentPx = m.a * L; p.descentPx = m.d * L; }
     const ti = px(cs.textIndent) * L;
     if (ti) p.indentPx = ti;
     return p;
+  }
+
+  // tallLine works out the CSS line box of a line holding all the runs:
+  // each inline box adds half its leading above its ascent and below its
+  // descent, and the paragraph's own strut takes part too. It returns
+  // {lh, a, d} (slide px; a and d of the largest run) when that box is taller
+  // than the paragraph's line height, else null.
+  function tallLine(runs, para, L) {
+    if (!para.lineHeightPx || !para.ascentPx) return null;
+    const half = (lh, a, d) => (lh - a - d) / 2;
+    let up = para.ascentPx + half(para.lineHeightPx, para.ascentPx, para.descentPx || 0);
+    let down = (para.descentPx || 0) + half(para.lineHeightPx, para.ascentPx, para.descentPx || 0);
+    let big = null;
+    for (const r of runs) {
+      const cs = r._t && r._t._cs;
+      if (r.break || !cs || r.baseline || r.text === '') continue;
+      const m = fontMetrics(cs);
+      const a = m.a * L, d = m.d * L;
+      if (!a) continue;
+      const lh = (cs.lineHeight === 'normal' ? normalLineHeight(cs) : px(cs.lineHeight)) * L;
+      up = Math.max(up, a + half(lh, a, d));
+      down = Math.max(down, d + half(lh, a, d));
+      if (!big || r.sizePx > big.size) big = { size: r.sizePx, a, d };
+    }
+    const lh = up + down;
+    if (!big || lh <= para.lineHeightPx + 0.5) return null;
+    return { lh, a: big.a, d: big.d };
   }
 
   // buildPara turns one inline sequence into a paragraph. Returns null when
@@ -925,9 +983,10 @@
     }
     const res = { para: null, rect: null, atomics: st.atomics, behind: st.behind, pboxes: st.pboxes, lineCount: 0 };
     if (!st.runs.some((r) => !r.break && r.text.trim() !== '')) return res;
-    for (const r of st.runs) delete r._t;
 
     const para = paraProps(cs, L);
+    const tall = tallLine(st.runs, para, L);
+    for (const r of st.runs) delete r._t;
     para.runs = st.runs;
 
     // Geometry of the sequence.
@@ -945,19 +1004,33 @@
         if (r.top < top) { top = r.top; first = r; }
         if (r.bottom > bottom) { bottom = r.bottom; last = r; }
       }
+      res.lineCount = countLines(rects);
+      if (tall && res.lineCount <= 1 && !st.runs.some((r) => r.break)) {
+        // One line whose box Chrome grew to fit a larger run (a big quote
+        // mark, an icon glyph): PowerPoint's exact spacing does not grow, so
+        // carry the real line height and the large run's metrics.
+        para.lineHeightPx = tall.lh;
+        para.ascentPx = tall.a;
+        para.descentPx = tall.d;
+      } else if (tall && para._normal) {
+        // line-height: normal over several lines with runs of different
+        // sizes: Chrome sizes each line to its content, which exact spacing
+        // cannot do. Leave the spacing to PowerPoint.
+        delete para.lineHeightPx;
+      }
       if (para.lineHeightPx) {
         const lh = para.lineHeightPx / G.s; // viewport px
         top -= (lh - first.height) / 2;
         bottom += (lh - last.height) / 2;
       }
       res.rect = { left, top, right, bottom, width: right - left, height: bottom - top };
-      res.lineCount = countLines(rects);
     } else {
       res.lineCount = 1;
     }
     const lines = st.lines.filter((l) => l !== '');
     const wraps = !/^(nowrap|pre)$/.test(wsv);
     if (st.exact && st.track && wraps && lines.length > 1) para.lines = lines;
+    delete para._normal;
     res.para = para;
     res.wrap = wraps;
     return res;
@@ -1507,6 +1580,7 @@
       for (const r of st.runs) delete r._t;
       if (st.runs.length) {
         const para = paraProps(pcs, L);
+        delete para._normal;
         para.runs = st.runs;
         if (!node) node = baseNode(el, 'text', box, pctx, '-p' + which[0]);
         const flexy = /flex|grid/.test(pcs.display);
@@ -1675,8 +1749,10 @@
     const wraps = !/^(nowrap|pre)$/.test(cs.whiteSpace);
     let kids = [];
 
+    // Inline boxes (code chips, badges drawn behind their text) are pushed by
+    // the caller, which knows where the text node goes: they must paint
+    // before it.
     const afterText = (res) => {
-      for (const n of res.behind) kids.push(unit(n, [1, 0]));
       const later = [];
       for (const a of res.atomics) later.push(...walk(a, nctx));
       for (const p of res.pboxes) later.push(...pseudoUnits(p.host, p.which, nctx));
@@ -1696,6 +1772,8 @@
       const res = buildPara(item.nodes, el, cs, nctx, pinfo);
       if (!res) continue;
       const later = afterText(res);
+      const behind = res.behind;
+      if (!res.para || hidden) for (const n of behind) kids.push(unit(n, [1, 0]));
       if (res.para && !hidden) {
         const para = res.para;
         // an inline-level ::before box (dot, icon) shifts the first line
@@ -1726,10 +1804,13 @@
               }
             } else if (b) para.bullet = { kind: 'none' };
           }
-          if (shape) {
+          if (shape && !behind.length) {
             node = shape;
             node.text = body;
           } else {
+            // With inline boxes the text cannot share the element's shape:
+            // the order must be decoration, inline boxes, text.
+            own.push(...behind);
             node = baseNode(el, 'text', box, nctx, '-t');
             node.text = body;
             own.push(node);
@@ -1749,11 +1830,13 @@
             : { x: box.x + insets[0], y: Y(res.rect.top), w: Math.max(1, box.w - insets[0] - insets[2]), h: res.rect.height * G.s };
           node = baseNode(el, 'text', nb, nctx, '-t' + seqs.indexOf(item));
           node.text = body;
+          for (const n of behind) kids.push(unit(n, [1, 0]));
           kids.push(unit(node, [1, 0]));
         } else {
           node = baseNode(el, 'text', box, nctx, '-t' + seqs.indexOf(item));
           body.insets = insets.slice();
           node.text = body;
+          for (const n of behind) kids.push(unit(n, [1, 0]));
           kids.push(unit(node, [1, 0]));
         }
       }

@@ -577,4 +577,56 @@ func TestModernCSSFixture(t *testing.T) {
 	if !strings.Contains(slideText(s2), "computed") || findRun(s2, "HTML") == nil || findRun(s2, "HTML").Highlight == nil {
 		t.Error("inline <code> and <mark> text should stay in the text flow")
 	}
+	// The <code> chip is drawn behind its text: it must come first in paint
+	// order, or PowerPoint covers the word with the box.
+	chip, text := -1, -1
+	i := 0
+	allNodes(s2.Nodes, func(n *scene.Node) {
+		if n.Name == "code" && n.Kind == scene.KindShape && chip < 0 {
+			chip = i
+		}
+		if n.Text != nil && text < 0 {
+			for _, p := range n.Text.Paras {
+				for _, r := range p.Runs {
+					if r.Text == "computed" {
+						text = i
+					}
+				}
+			}
+		}
+		i++
+	})
+	if chip < 0 || text < 0 || chip > text {
+		t.Errorf("inline code box at %d, its text at %d: the box must paint first", chip, text)
+	}
+}
+
+func TestTallInlineGlyphLine(t *testing.T) {
+	c := shared(t)
+	deck, _, err := c.Extract(context.Background(), []Source{File("testdata/fixtures/deck.html")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// .quote::before is a 48px quote mark with line-height 1.5 inside 22px
+	// text: Chrome grows the line box to 72px, and the paragraph must carry
+	// that height (and the big run's metrics) instead of its own 33px.
+	var para *scene.Para
+	allNodes(deck.Slides[2].Nodes, func(n *scene.Node) {
+		if n.Text == nil {
+			return
+		}
+		for i := range n.Text.Paras {
+			for _, r := range n.Text.Paras[i].Runs {
+				if strings.Contains(r.Text, "Quoted text") {
+					para = &n.Text.Paras[i]
+				}
+			}
+		}
+	})
+	if para == nil {
+		t.Fatal("quote paragraph not found")
+	}
+	if para.LineHeightPx < 70 || para.LineHeightPx > 74 || para.AscentPx < 35 {
+		t.Errorf("quote line: lineHeight %.2f, ascent %.2f; want about 72 and the 48px run's ascent", para.LineHeightPx, para.AscentPx)
+	}
 }
