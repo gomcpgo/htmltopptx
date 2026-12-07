@@ -81,7 +81,11 @@ Chrome keeps its sandbox and runs with a fresh temporary profile. For HTML you d
 
 ## Status
 
-Early. The output has been checked for package validity and against Chrome's rendering through the macOS previewer, but **not yet opened in PowerPoint, Keynote or Google Slides**.
+Early. Package validity has been checked, and output was compared with Chrome using the macOS previewer.
+
+As [reported in #25](https://github.com/gomcpgo/htmltopptx/issues/25), all fixtures opened without repair in PowerPoint 365 for Windows. Text placement, bullets, raster images, and fonts were compared with Chrome. The Go module also built and passed its tests on Windows.
+
+PowerPoint for Mac, Keynote, and Google Slides have not yet been checked.
 
 ## Development
 
