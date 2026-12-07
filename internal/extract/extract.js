@@ -608,6 +608,47 @@
     famCache.set(key, f);
     return f;
   }
+
+  // scriptFonts finds the fonts Chrome used for East Asian and complex-script
+  // (Arabic, Hebrew, Indic, Thai) characters. The run's own family rarely
+  // has those glyphs; Chrome falls back per character, and PowerPoint needs
+  // the name for a:ea / a:cs. Each (style, locale, script) gets one off-page
+  // probe holding the characters seen; the Go side asks Chrome which
+  // platform font drew them, as for resolveFamily's probes.
+  const EA_RE = /[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]|[\uD840-\uD8BF][\uDC00-\uDFFF]/g;
+  const CS_RE = /[֐-ࣿऀ-๿יִ-﷿ﹰ-﻿]/g;
+  const scriptProbes = new Map();
+  function scriptFonts(runs) {
+    for (const r of runs) {
+      const cs = r._t && r._t._cs;
+      if (r.break || !cs || !r.text) continue;
+      for (const [kind, re] of [['ea', EA_RE], ['cs', CS_RE]]) {
+        const chars = r.text.match(re);
+        if (!chars) continue;
+        const loc = cs.webkitLocale && cs.webkitLocale !== 'auto' ? unquote(cs.webkitLocale) : '';
+        const key = [kind, cs.fontFamily, cs.fontWeight, cs.fontStyle, loc].join('|');
+        let p = scriptProbes.get(key);
+        if (!p) {
+          const span = document.createElement('span');
+          const id = OUT.probes.length + 1;
+          span.setAttribute('data-h2p-probe', String(id));
+          span.style.cssText = 'position:absolute;left:-10000px;top:0;white-space:nowrap';
+          span.style.fontFamily = cs.fontFamily;
+          span.style.fontWeight = cs.fontWeight;
+          span.style.fontStyle = cs.fontStyle;
+          if (loc) span.lang = loc;
+          document.body.appendChild(span);
+          OUT.probes.push({ id, generic: '', kind });
+          p = { id, span, seen: new Set() };
+          scriptProbes.set(key, p);
+        }
+        for (const ch of chars) {
+          if (p.seen.size < 64 && !p.seen.has(ch)) { p.seen.add(ch); p.span.textContent += ch; }
+        }
+        r[kind === 'ea' ? 'eaFamily' : 'csFamily'] = '@probe:' + p.id;
+      }
+    }
+  }
   // normalLineHeight measures Chrome's line-height: normal for the font of
   // cs, in viewport px. The probe is attached and removed in the same
   // synchronous step, so nothing else ever sees it (selectors such as
@@ -918,6 +959,7 @@
     else if (ta === 'start') align = rtl ? 'r' : 'l';
     else if (ta === 'end') align = rtl ? 'l' : 'r';
     const p = { align, runs: [] };
+    if (rtl) p.rtl = true;
     // line-height: normal is resolved to Chrome's value too, so PowerPoint
     // gets exact spacing (its own single spacing is wider) and the baseline
     // calibration applies.
@@ -986,6 +1028,7 @@
 
     const para = paraProps(cs, L);
     const tall = tallLine(st.runs, para, L);
+    scriptFonts(st.runs);
     for (const r of st.runs) delete r._t;
     para.runs = st.runs;
 
@@ -1070,6 +1113,62 @@
     return b;
   }
 
+  // markerIndent returns the width (slide px) of an outside list marker's
+  // text: "• ", "3. ", "iv. " or a custom string, in the ::marker font.
+  // Chrome ends the marker where the item's content starts, so a hanging
+  // indent of minus this width puts PowerPoint's bullet in the same place.
+  // Returns 0 when it cannot be worked out.
+  function markerIndent(li, lcs, b, L) {
+    if (!b || b.kind === 'none' || lcs.listStylePosition === 'inside') return 0;
+    let text;
+    if (b.kind === 'auto') {
+      let n = 1;
+      const list = li.parentElement;
+      if (list && list.localName === 'ol') {
+        n = list.start || 1;
+        for (let s = list.firstElementChild; s && s !== li; s = s.nextElementSibling) {
+          if (s.localName !== 'li') continue;
+          n = s.hasAttribute('value') ? parseInt(s.getAttribute('value'), 10) + 1 : n + 1;
+        }
+        if (li.hasAttribute('value')) n = parseInt(li.getAttribute('value'), 10);
+      }
+      text = counterText(n, lcs.listStyleType) + '. ';
+    } else {
+      const m = /^"(.*)"$/s.exec(lcs.listStyleType);
+      text = m ? m[1] : b.glyph + ' ';
+    }
+    let mcs = lcs;
+    try { mcs = getComputedStyle(li, '::marker'); } catch (e) { /* unsupported */ }
+    const c = mctx();
+    c.font = `${mcs.fontStyle} ${mcs.fontWeight} ${mcs.fontSize} ${mcs.fontFamily}`;
+    if (BUCHAR[lcs.listStyleType]) {
+      // Chrome paints disc/circle/square as a shape, not as text: measured
+      // across fonts and sizes, its centre is ascent/2 + 6.6px before the
+      // content edge. PowerPoint draws the glyph with its ink centred in its
+      // advance, so start the glyph half an advance before that centre.
+      const a = fontMetrics(mcs).a;
+      if (a) return (a / 2 + 6.6 + c.measureText(b.glyph).width / 2) * L;
+    }
+    return c.measureText(text).width * L;
+  }
+
+  function counterText(n, type) {
+    if (!(n > 0)) return String(n);
+    if (/alpha|latin/.test(type)) {
+      let s = '';
+      for (let k = n; k > 0; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(97 + ((k - 1) % 26)) + s;
+      return /upper/.test(type) ? s.toUpperCase() : s;
+    }
+    if (/roman/.test(type) && n < 4000) {
+      const R = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
+      let s = '';
+      for (const [v, r] of R) while (n >= v) { s += r; n -= v; }
+      return /upper/.test(type) ? s.toUpperCase() : s;
+    }
+    if (type === 'decimal-leading-zero' && n < 10) return '0' + n;
+    return String(n);
+  }
+
   function visiblyDecorated(cs) {
     if (parseColor(cs.backgroundColor).a > 0.003 || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none') return true;
     for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
@@ -1108,8 +1207,8 @@
           const ml = Math.max(0, (contentLeft - st.frameLeft) * G.s);
           if (ml) para.marginLeftPx = ml;
           if (b && b.kind !== 'none' && ml) {
-            const fs = px(cs.fontSize) * L;
-            para.indentPx = -Math.min(ml, fs * 1.5);
+            const w = markerIndent(el, cs, b, L) || px(cs.fontSize) * L * 1.5;
+            para.indentPx = -Math.min(ml, w);
           }
         }
       }
@@ -1577,6 +1676,7 @@
     if (info.text && !d.raster) {
       const st = { runs: [], lines: [''], band: null, atStart: true, lastSpace: false, gap: false, exact: false, track: false, L, tpl: new Map(), promoted: new Set() };
       addText(st, null, info.text, pseudoStyle(el, which, st), el);
+      scriptFonts(st.runs);
       for (const r of st.runs) delete r._t;
       if (st.runs.length) {
         const para = paraProps(pcs, L);
@@ -1800,7 +1900,7 @@
                 box.w += gutter;
                 para.bullet = b;
                 para.marginLeftPx = gutter;
-                para.indentPx = -Math.min(gutter, px(cs.fontSize) * L * 1.5);
+                para.indentPx = -Math.min(gutter, markerIndent(el, cs, b, L) || px(cs.fontSize) * L * 1.5);
               }
             } else if (b) para.bullet = { kind: 'none' };
           }

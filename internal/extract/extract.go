@@ -133,6 +133,7 @@ type jsRaster struct {
 type jsProbe struct {
 	ID      int    `json:"id"`
 	Generic string `json:"generic"`
+	Kind    string `json:"kind"` // "" family, "ea" or "cs" script fallback
 }
 
 type jsOut struct {
@@ -721,6 +722,13 @@ func (t *tab) probeFonts(ctx context.Context) map[string]string {
 				}
 			}
 		}
+		if p.Kind != "" {
+			// A script fallback with no usable name is left to the viewer.
+			if name != "" && !strings.HasPrefix(name, ".") {
+				out["@probe:"+strconv.Itoa(p.ID)] = name
+			}
+			continue
+		}
 		out["@probe:"+strconv.Itoa(p.ID)] = platformFontName(name, p.Generic)
 	}
 	return out
@@ -949,6 +957,8 @@ func fixText(tb *scene.TextBody, fonts map[string]string) {
 			if name, ok := fonts[runs[r].Family]; ok {
 				runs[r].Family = name
 			}
+			runs[r].EAFamily = fonts[runs[r].EAFamily] // "" when unresolved
+			runs[r].CSFamily = fonts[runs[r].CSFamily]
 		}
 	}
 }
