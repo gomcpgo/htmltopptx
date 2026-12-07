@@ -157,6 +157,9 @@ func Launch(ctx context.Context, cfg Config) (*Browser, error) {
 		"--force-device-scale-factor=1",
 		"--font-render-hinting=none",
 		"--force-color-profile=srgb",
+		// GPU rasterization makes gradient dithering vary by one level between
+		// screenshots, so rasterized elements were not byte-identical.
+		"--disable-gpu",
 	}
 	// chrome-headless-shell is always headless and does not take the flag.
 	if !strings.Contains(strings.ToLower(filepath.Base(path)), "headless-shell") {

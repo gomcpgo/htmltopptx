@@ -195,6 +195,7 @@ type Para struct {
 	// line), used for baseline calibration. 0 = unknown.
 	AscentPx     float64 `json:"ascentPx,omitempty"`
 	DescentPx    float64 `json:"descentPx,omitempty"`
+	RTL          bool    `json:"rtl,omitempty"` // CSS direction: rtl
 	SpaceBefore  float64 `json:"spaceBefore,omitempty"`
 	SpaceAfter   float64 `json:"spaceAfter,omitempty"`
 	IndentPx     float64 `json:"indentPx,omitempty"`     // first-line indent relative to MarginLeftPx (negative = hanging)
@@ -228,9 +229,14 @@ type Bullet struct {
 
 // Run is a span of uniformly formatted text, or a line break.
 type Run struct {
-	Text            string  `json:"text,omitempty"`
-	Family          string  `json:"family,omitempty"`
-	WebFont         bool    `json:"webFont,omitempty"`
+	Text    string `json:"text,omitempty"`
+	Family  string `json:"family,omitempty"`
+	WebFont bool   `json:"webFont,omitempty"`
+	// EAFamily and CSFamily are the fonts Chrome used for East Asian and
+	// complex-script (Arabic, Hebrew, Indic, Thai) characters in the run.
+	// Empty when the run has none or the font is unknown.
+	EAFamily        string  `json:"eaFamily,omitempty"`
+	CSFamily        string  `json:"csFamily,omitempty"`
 	SizePx          float64 `json:"sizePx,omitempty"`
 	Weight          int     `json:"weight,omitempty"` // CSS font-weight, 1..1000
 	Bold            bool    `json:"bold,omitempty"`   // Weight >= 600

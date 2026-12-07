@@ -274,24 +274,28 @@ func TestRunProperties(t *testing.T) {
 	hl := scene.RGBA{R: 255, G: 255, A: 1}
 	x, m := render(t, Options{K: 9525, FontMap: map[string]string{"Inter Var": "Inter", "inter var:300": "Inter Light"}},
 		scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1, Text: textBody(true,
-			scene.Run{Text: "Bold <i> & 日本", Family: "Inter Var", SizePx: 24, Weight: 700, Italic: true, Underline: true, Strike: true,
+			scene.Run{Text: "Bold <i> & 日本", Family: "Inter Var", EAFamily: "Yu Gothic", SizePx: 24, Weight: 700, Italic: true, Underline: true, Strike: true,
 				Color: scene.RGBA{R: 255, A: 0.5}, Highlight: &hl, LetterSpacingPx: 1.6, Caps: "all", Baseline: 30,
 				Link: "https://example.com/a?b=1&c=2", Shadow: &scene.Shadow{OffsetX: 2, Blur: 4, Color: black}},
 			scene.Run{Break: true},
 			scene.Run{Text: "light", Family: "Inter Var", SizePx: 16, Weight: 300, Color: black},
 			scene.Run{Text: "שלום", Family: "Arial", SizePx: 16, Weight: 500, Color: black},
+			scene.Run{Text: "中文", Family: "Inter Var", SizePx: 16, Weight: 300, Color: black},
+			scene.Run{Text: "مرحبا", Family: "Arial", CSFamily: "Segoe UI", SizePx: 16, Color: black},
 			scene.Run{Text: "pre\nline", SizePx: 16, Color: black},
 		)})
 	want(t, x,
 		`<p:cNvSpPr txBox="1"/>`, `<a:noFill/><a:ln><a:noFill/></a:ln>`,
 		`<a:rPr sz="1800" b="1" i="1" u="sng" strike="sngStrike" cap="all" spc="120" baseline="30000" dirty="0">`,
 		`<a:solidFill><a:srgbClr val="FF0000"><a:alpha val="50000"/></a:srgbClr></a:solidFill><a:effectLst><a:outerShdw blurRad="38100" dist="19050" dir="0"`,
-		`</a:effectLst><a:highlight><a:srgbClr val="FFFF00"/></a:highlight><a:latin typeface="Inter"/><a:ea typeface="Inter"/><a:hlinkClick r:id="rIdL1"><a:extLst>`,
+		`</a:effectLst><a:highlight><a:srgbClr val="FFFF00"/></a:highlight><a:latin typeface="Inter"/><a:ea typeface="Yu Gothic"/><a:hlinkClick r:id="rIdL1"><a:extLst>`,
 		`<ahyp:hlinkClr xmlns:ahyp="http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor" val="tx"/>`,
 		`<a:t>Bold &lt;i&gt; &amp; 日本</a:t>`,
 		`<a:br><a:rPr sz="1800"/></a:br>`,
 		`<a:rPr sz="1200" b="0" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:latin typeface="Inter Light"/></a:rPr><a:t>light</a:t>`,
 		`<a:latin typeface="Arial"/><a:cs typeface="Arial"/>`,
+		`<a:latin typeface="Inter Light"/></a:rPr><a:t>中文</a:t>`, // no measured East Asian font: a:ea left out
+		`<a:latin typeface="Arial"/><a:cs typeface="Segoe UI"/></a:rPr><a:t>مرحبا</a:t>`,
 		`<a:t>pre</a:t></a:r><a:br><a:rPr sz="1200"/></a:br><a:r>`,
 	)
 	// Weight 300 is mapped, 500 is not: exactly one warning, for Arial.
@@ -588,5 +592,19 @@ func TestBaselineShiftRegimes(t *testing.T) {
 		if got := BaselineShift(c.p); math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("case %d: BaselineShift = %v, want %v", i, got, c.want)
 		}
+	}
+}
+
+func TestRTLParagraph(t *testing.T) {
+	black := scene.RGBA{A: 1}
+	tb := textBody(true, scene.Run{Text: "שלום", Family: "Arial", SizePx: 16, Color: black})
+	tb.Paras[0].RTL = true
+	tb.Paras[0].Align = "r"
+	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1, Text: tb})
+	want(t, x, `<a:pPr algn="r" rtl="1">`)
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1,
+		Text: textBody(true, scene.Run{Text: "ltr", Family: "Arial", SizePx: 16, Color: black})})
+	if strings.Contains(x, `rtl="1"`) {
+		t.Error("left-to-right paragraph got rtl=1")
 	}
 }

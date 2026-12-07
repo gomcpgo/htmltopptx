@@ -274,6 +274,9 @@ func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
 	default:
 		attrs = append(attrs, "algn", "l")
 	}
+	if p.RTL {
+		attrs = append(attrs, "rtl", "1")
+	}
 	b.Open("a:pPr", attrs...)
 	spc := func(tag string, px float64) {
 		if px > 0 {
@@ -461,13 +464,20 @@ func (st *slideState) runProps(b *ooxml.Builder, r *scene.Run, text string, op f
 	if r.Highlight != nil && r.Highlight.A > 0 {
 		b.Open("a:highlight").Empty("a:srgbClr", "val", hex(*r.Highlight)).Close("a:highlight")
 	}
+	ea, cs := scripts(text)
 	if name != "" {
 		b.Empty("a:latin", "typeface", name)
-		ea, cs := scripts(text)
-		if ea {
-			b.Empty("a:ea", "typeface", name)
-		}
-		if cs {
+	}
+	// East Asian text uses the font Chrome fell back to. The Latin family
+	// rarely has those glyphs, so without a measured name a:ea is left out
+	// and PowerPoint picks one by language.
+	if ea && r.EAFamily != "" {
+		b.Empty("a:ea", "typeface", r.EAFamily)
+	}
+	if cs {
+		if r.CSFamily != "" {
+			b.Empty("a:cs", "typeface", r.CSFamily)
+		} else if name != "" {
 			b.Empty("a:cs", "typeface", name)
 		}
 	}

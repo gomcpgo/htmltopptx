@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -238,6 +239,16 @@ func TestExtractFixtureDeck(t *testing.T) {
 	}
 	if ol == nil || ol.Text.Paras[0].Bullet == nil || ol.Text.Paras[0].Bullet.Scheme != "arabicPeriod" || ol.Text.Paras[0].Bullet.StartAt != 3 {
 		t.Errorf("ol = %+v", ol)
+	}
+	// The hanging indent puts the marker where Chrome draws it. A disc is a
+	// shape whose centre is ascent/2 + 6.6px before the text; at 22px that
+	// gives about -20px with the glyph's half advance. A number ends at the
+	// text: "3. " is about 24.5px wide in a 22px sans-serif.
+	if in := ul.Text.Paras[0].IndentPx; in > -18.5 || in < -22.5 {
+		t.Errorf("disc indent = %.2f, want about -20.4", in)
+	}
+	if in := ol.Text.Paras[0].IndentPx; in > -22 || in < -27 {
+		t.Errorf("number indent = %.2f, want about -24.5", in)
 	}
 	if !strings.Contains(slideText(s3), "“") {
 		t.Error("::before text content missing")
@@ -628,5 +639,57 @@ func TestTallInlineGlyphLine(t *testing.T) {
 	}
 	if para.LineHeightPx < 70 || para.LineHeightPx > 74 || para.AscentPx < 35 {
 		t.Errorf("quote line: lineHeight %.2f, ascent %.2f; want about 72 and the 48px run's ascent", para.LineHeightPx, para.AscentPx)
+	}
+}
+
+func TestScriptFontsAndRTL(t *testing.T) {
+	c := shared(t)
+	src := HTML([]byte(`<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;font:24px Arial, sans-serif">`+
+		`<div class="slide" style="width:1280px;height:720px;padding:40px">`+
+		`<p dir="rtl" style="width:600px">مرحبا بالعالم — עברית שלום</p>`+
+		`<p lang="ja">日本語のテキスト and Latin</p>`+
+		`<p>Latin only</p></div></body></html>`), "")
+	deck, _, err := c.Extract(context.Background(), []Source{src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	find := func(sub string) (*scene.Para, *scene.Run) {
+		var p *scene.Para
+		var r *scene.Run
+		allNodes(deck.Slides[0].Nodes, func(n *scene.Node) {
+			if n.Text == nil {
+				return
+			}
+			for i := range n.Text.Paras {
+				for j := range n.Text.Paras[i].Runs {
+					if strings.Contains(n.Text.Paras[i].Runs[j].Text, sub) {
+						p, r = &n.Text.Paras[i], &n.Text.Paras[i].Runs[j]
+					}
+				}
+			}
+		})
+		if p == nil {
+			t.Fatalf("%q not found", sub)
+		}
+		return p, r
+	}
+	p, r := find("עברית")
+	if !p.RTL {
+		t.Error("dir=rtl paragraph: RTL not set")
+	}
+	if r.CSFamily == "" {
+		t.Error("Arabic/Hebrew run: no complex-script font")
+	}
+	_, r = find("日本語")
+	// Windows and macOS ship CJK fonts; elsewhere there may be none to find.
+	if r.EAFamily == "" && (runtime.GOOS == "windows" || runtime.GOOS == "darwin") {
+		t.Error("Japanese run: no East Asian font")
+	}
+	if r.EAFamily != "" && strings.EqualFold(r.EAFamily, r.Family) {
+		t.Errorf("Japanese run: East Asian font %q is the Latin family", r.EAFamily)
+	}
+	p, r = find("Latin only")
+	if p.RTL || r.EAFamily != "" || r.CSFamily != "" {
+		t.Errorf("Latin paragraph got script fonts or RTL: %+v %+v", p, r)
 	}
 }
