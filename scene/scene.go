@@ -185,10 +185,14 @@ type TextBody struct {
 
 // Para is one paragraph.
 type Para struct {
-	Align        string  `json:"align,omitempty"`        // "l" | "ctr" | "r" | "just"
-	LineHeightPx float64 `json:"lineHeightPx,omitempty"` // 0 = normal
-	// AscentPx and DescentPx are the font's ascent and descent for the first
-	// run, used for baseline calibration. 0 = unknown.
+	Align string `json:"align,omitempty"` // "l" | "ctr" | "r" | "just"
+	// LineHeightPx is the height of a line in Chrome, written as exact line
+	// spacing. The extractor resolves line-height: normal too. 0 = let the
+	// viewer use its own single spacing.
+	LineHeightPx float64 `json:"lineHeightPx,omitempty"`
+	// AscentPx and DescentPx are the font's ascent and descent (of the
+	// paragraph's font, or of the run that sets the height of a single tall
+	// line), used for baseline calibration. 0 = unknown.
 	AscentPx     float64 `json:"ascentPx,omitempty"`
 	DescentPx    float64 `json:"descentPx,omitempty"`
 	SpaceBefore  float64 `json:"spaceBefore,omitempty"`

@@ -22,17 +22,35 @@ type bodyLayout struct {
 }
 
 // BaselineShift returns how far (in px, positive = up) the text must move so
-// that PowerPoint's first baseline lands where Chrome's does.
+// that PowerPoint's first baseline lands where Chrome's does. This is the one
+// place that encodes how the two place a line.
 //
 // CSS splits the extra leading of a line half above and half below the
-// glyphs. PowerPoint's exact line spacing puts all of it above the line, so
-// the text sits lower by the half-leading (lineHeight - ascent - descent)/2.
-// This is the one place that encodes that assumption.
+// glyphs, so Chrome's baseline is (lineHeight + ascent - descent)/2 below the
+// top of the line.
+//
+// PowerPoint, with exact line spacing (spcPts), ignores the font's ascent:
+// measured in PowerPoint 365 on Windows across Arial, Georgia, Segoe UI,
+// Consolas and Bahnschrift at 10-60pt, the baseline sits at 3/4 of the line
+// height, except when the line height is at most 1.2 x the font size, where
+// it sits min(lineHeight/4, descent) above the bottom of the line.
 func BaselineShift(p *scene.Para) float64 {
 	if p == nil || p.LineHeightPx <= 0 || p.AscentPx <= 0 || p.AscentPx+p.DescentPx <= 0 {
 		return 0
 	}
-	return (p.LineHeightPx - p.AscentPx - p.DescentPx) / 2
+	lh := p.LineHeightPx
+	size := 0.0
+	for _, r := range p.Runs {
+		if !r.Break && r.SizePx > size {
+			size = r.SizePx
+		}
+	}
+	below := lh / 4
+	if size > 0 && lh <= 1.2*size {
+		below = math.Min(below, p.DescentPx)
+	}
+	chrome := (lh + p.AscentPx - p.DescentPx) / 2
+	return (lh - below) - chrome
 }
 
 // layoutText decides the frame, insets and wrapping of a text body. box is

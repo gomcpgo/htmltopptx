@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/xml"
 	"io"
+	"math"
 	"strconv"
 	"strings"
 	"testing"
@@ -419,9 +420,10 @@ func TestPreserveLines(t *testing.T) {
 }
 
 func TestBaselineCalibration(t *testing.T) {
-	// 16px text, line-height 32px, ascent 15 + descent 4: half-leading 6.5px.
+	// 16px text, line-height 32px (2x the size), ascent 15, descent 4: Chrome puts
+	// the baseline at (32+15-4)/2 = 21.5px, PowerPoint at 3/4 of 32 = 24px.
 	para := scene.Para{LineHeightPx: 32, AscentPx: 15, DescentPx: 4, Runs: []scene.Run{{Text: "x", SizePx: 16, Color: black}}}
-	if got := BaselineShift(&para); got != 6.5 {
+	if got := BaselineShift(&para); got != 2.5 {
 		t.Fatalf("BaselineShift = %v", got)
 	}
 	if BaselineShift(&scene.Para{LineHeightPx: 32}) != 0 || BaselineShift(&scene.Para{AscentPx: 15, DescentPx: 4}) != 0 {
@@ -433,14 +435,15 @@ func TestBaselineCalibration(t *testing.T) {
 	}
 	// Enough inset: it absorbs the shift.
 	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Box: box, Text: tb(10)})
-	want(t, x, `<a:off x="0" y="952500"/><a:ext cx="952500" cy="304800"/>`, `tIns="33338"`, `bIns="61913"`)
-	// Plain text box, no inset: the box moves up by 6.5px and grows.
+	want(t, x, `<a:off x="0" y="952500"/><a:ext cx="952500" cy="304800"/>`, `tIns="71438"`, `bIns="23813"`)
+	// Plain text box, no inset: the box moves up by 2.5px and grows.
 	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Box: box, Text: tb(0)})
-	want(t, x, `<a:off x="0" y="890588"/><a:ext cx="952500" cy="366712"/>`, `tIns="0"`)
+	want(t, x, `<a:off x="0" y="928688"/><a:ext cx="952500" cy="328612"/>`, `tIns="0"`)
 	// Decorated shape: the box stays, the inset clamps at 0.
 	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: box, Fill: solidFill(red), Text: tb(0)})
 	want(t, x, `<a:off x="0" y="952500"/><a:ext cx="952500" cy="304800"/>`, `tIns="0"`)
-	// Tight line-height (negative half-leading) pushes the text down.
+	// Tight line-height (1x the size): PowerPoint keeps the descent below the
+	// baseline (16-4 = 12px), Chrome is at (16+15-4)/2 = 13.5px: 1.5px down.
 	tight := scene.Para{LineHeightPx: 16, AscentPx: 15, DescentPx: 4, Runs: para.Runs}
 	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Box: box, Text: &scene.TextBody{SingleLine: true, Paras: []scene.Para{tight}}})
 	want(t, x, `tIns="14288"`, `<a:off x="0" y="952500"/>`)
@@ -498,6 +501,92 @@ func TestLookupFont(t *testing.T) {
 		got, mapped := LookupFont(fm, c.family, c.weight)
 		if got != c.want || mapped != c.mapped {
 			t.Errorf("LookupFont(%q, %d) = %q, %v", c.family, c.weight, got, mapped)
+		}
+	}
+}
+
+func TestPresetTextInset(t *testing.T) {
+	// Values measured in PowerPoint 365 (a 300 x 120 box).
+	cases := []struct {
+		g    geom
+		want [4]float64
+	}{
+		{resolveGeom(300, 120, [4]float64{}, ""), [4]float64{}},
+		{resolveGeom(300, 120, [4]float64{60, 60, 60, 60}, ""), [4]float64{17.57, 17.57, 17.57, 17.57}},
+		{resolveGeom(300, 120, [4]float64{24, 24, 24, 24}, ""), [4]float64{7.03, 7.03, 7.03, 7.03}},
+		{resolveGeom(300, 120, [4]float64{}, "ellipse"), [4]float64{43.93, 17.57, 43.93, 17.57}},
+		{resolveGeom(300, 120, [4]float64{36, 36, 12, 12}, ""), [4]float64{10.54, 10.54, 10.54, 3.51}},
+		{resolveGeom(300, 120, [4]float64{36, 12, 36, 12}, ""), [4]float64{18, 18, 18, 18}},
+	}
+	for i, c := range cases {
+		got := c.g.TextInset()
+		for j := range got {
+			if math.Abs(got[j]-c.want[j]) > 0.02 {
+				t.Errorf("case %d (%s): inset = %v, want %v", i, c.g.prst, got, c.want)
+				break
+			}
+		}
+	}
+}
+
+func TestTextInRoundedShapes(t *testing.T) {
+	run := []scene.Run{{Text: "x", SizePx: 16, Color: black}}
+	body := func(ins [4]float64, align, anchor string) *scene.TextBody {
+		return &scene.TextBody{Insets: ins, Anchor: anchor, SingleLine: true, Paras: []scene.Para{{Align: align, Runs: run}}}
+	}
+	// Pill badge (radius = half the height): the preset's text rectangle is
+	// 15 x 0.29289 = 4.39px inside the box, so the 16/6px padding shrinks.
+	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{W: 80, H: 30}, Fill: solidFill(red),
+		Radius: [4]float64{15, 15, 15, 15}, Text: body([4]float64{16, 6, 16, 6}, "l", "t")})
+	want(t, x, `prst="roundRect"`, `lIns="110553" tIns="15303" rIns="110553" bIns="15303"`)
+
+	// Circle with centred text and no padding: the negative insets cancel out,
+	// the preset stays.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{W: 40, H: 40}, Fill: solidFill(red),
+		Shape: "ellipse", Text: body([4]float64{}, "ctr", "ctr")})
+	want(t, x, `<a:prstGeom prst="ellipse">`, `lIns="0" tIns="0" rIns="0" bIns="0"`)
+
+	// Left-aligned text with no padding in a rounded box: the preset would
+	// move it, so the shape becomes a custom geometry with a full text rect.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{W: 200, H: 60}, Fill: solidFill(red),
+		Radius: [4]float64{20, 20, 20, 20}, Text: body([4]float64{}, "l", "t")})
+	want(t, x, `<a:custGeom>`, `<a:rect l="0" t="0" r="r" b="b"/>`, `lIns="0" tIns="0"`)
+	wantNot(t, x, `prst="roundRect"`)
+
+	// The same for an ellipse with left-aligned text.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{W: 200, H: 60}, Fill: solidFill(red),
+		Shape: "ellipse", Text: body([4]float64{}, "l", "t")})
+	want(t, x, `<a:custGeom>`, `<a:cubicBezTo>`)
+	wantNot(t, x, `prst="ellipse"`)
+
+	// No text: the preset is kept whatever the radii.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{W: 200, H: 60}, Fill: solidFill(red),
+		Radius: [4]float64{20, 20, 20, 20}})
+	want(t, x, `prst="roundRect"`)
+}
+
+func TestBaselineShiftRegimes(t *testing.T) {
+	para := func(size, lh, a, d float64) *scene.Para {
+		return &scene.Para{LineHeightPx: lh, AscentPx: a, DescentPx: d, Runs: []scene.Run{{Text: "x", SizePx: size}}}
+	}
+	cases := []struct {
+		p    *scene.Para
+		want float64
+	}{
+		// Body text, line-height 1.5 (Arial 22px): PowerPoint at 3/4 of 33 = 24.75,
+		// Chrome at (33 + 19.91 - 4.66)/2 = 24.125.
+		{para(22, 33, 19.91, 4.66), 0.625},
+		// Heading, line-height 1.1 (Arial 56px): PowerPoint keeps the descent
+		// (11.87 < 61.6/4) below the baseline.
+		{para(56, 61.6, 50.68, 11.87), (61.6 - 11.87) - (61.6+50.68-11.87)/2},
+		// Very tight line-height 0.8: a quarter of the line again.
+		{para(40, 32, 36.2, 8.48), 24 - (32+36.2-8.48)/2},
+		// The largest run decides the regime.
+		{&scene.Para{LineHeightPx: 72, AscentPx: 43.44, DescentPx: 10.18, Runs: []scene.Run{{Text: "“", SizePx: 48}, {Text: "q", SizePx: 22}}}, 54 - (72+43.44-10.18)/2},
+	}
+	for i, c := range cases {
+		if got := BaselineShift(c.p); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("case %d: BaselineShift = %v, want %v", i, got, c.want)
 		}
 	}
 }
