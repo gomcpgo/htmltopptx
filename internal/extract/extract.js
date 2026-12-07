@@ -102,12 +102,22 @@
     }
     return parts.reverse().join('/');
   }
+  // cssPath names an element for warnings: up to three steps, stopping at an
+  // id. A step that would also match a sibling gets :nth-child, so two
+  // elements never share a name.
   H.cssPath = function (el) {
     const parts = [];
+    const step = (n) => {
+      if (n.id) return n.localName + '#' + n.id;
+      return n.localName + (n.classList && n.classList.length ? '.' + n.classList[0] : '');
+    };
     for (let n = el, d = 0; n && n.nodeType === 1 && d < 3; n = n.parentElement, d++) {
-      let s = n.localName;
-      if (n.id) s += '#' + n.id;
-      else if (n.classList && n.classList.length) s += '.' + n.classList[0];
+      let s = step(n);
+      const p = n.parentElement;
+      if (!n.id && p) {
+        const sibs = Array.from(p.children);
+        if (sibs.some((c) => c !== n && step(c) === s)) s += ':nth-child(' + (sibs.indexOf(n) + 1) + ')';
+      }
       parts.push(s);
       if (n.id) break;
     }
@@ -116,7 +126,7 @@
   const warned = new Set();
   function warn(code, el, message) {
     const element = el ? H.cssPath(el) : '';
-    const key = code + '|' + G.i + '|' + element + '|' + message;
+    const key = code + '|' + G.i + '|' + (el ? domPath(el) : '') + '|' + message;
     if (warned.has(key)) return;
     warned.add(key);
     OUT.warnings.push({ code, slide: G.i + 1, element, message });
@@ -1719,18 +1729,37 @@
     }
   }
 
+  // overflowsClip reports whether clipping el cuts through something visible.
+  // A scroll size larger than the box is not enough on its own: the empty
+  // line-box space under an inline image (or trailing padding) counts towards
+  // scrollHeight but is never seen, so the descendants' own boxes and text
+  // decide. Pseudo-element content has no box to measure, so when there is
+  // any the scroll size is trusted.
   function overflowsClip(el, cs) {
-    if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) return true;
+    const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
     const r = el.getBoundingClientRect();
+    const outside = (q) => q.width >= 0.5 && q.height >= 0.5 &&
+      (q.left < r.left - 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 1);
+    const shown = (k) => {
+      const kcs = getComputedStyle(k);
+      return kcs.display !== 'none' && kcs.visibility === 'visible';
+    };
     const kids = el.querySelectorAll('*');
-    if (kids.length > 400) return false;
-    for (const k of kids) {
-      const q = k.getBoundingClientRect();
-      if (q.width < 0.5 || q.height < 0.5) continue;
-      if (q.left < r.left - 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.bottom > r.bottom + 1) {
-        const kcs = getComputedStyle(k);
-        if (kcs.display !== 'none' && kcs.visibility === 'visible') return true;
-      }
+    if (kids.length > 400) return scrolls;
+    for (const k of kids) if (outside(k.getBoundingClientRect()) && shown(k)) return true;
+    if (!scrolls) return false;
+    const hasPseudo = (k) => ['::before', '::after'].some((p) => {
+      const c = getComputedStyle(k, p).content;
+      return c && c !== 'none' && c !== 'normal';
+    });
+    if (hasPseudo(el)) return true;
+    for (const k of kids) if (hasPseudo(k)) return true;
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      if (!t.data.trim() || !t.parentElement || !shown(t.parentElement)) continue;
+      range.selectNodeContents(t);
+      for (const q of range.getClientRects()) if (outside(q)) return true;
     }
     return false;
   }

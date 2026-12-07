@@ -1,0 +1,3883 @@
+{
+ "platform": "windows",
+ "warnings": [
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-filter",
+   "message": "rasterized: filter"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-backdrop",
+   "message": "rasterized: backdrop-filter"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-blend",
+   "message": "rasterized: mix-blend-mode"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-mask",
+   "message": "rasterized: mask"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-clip",
+   "message": "rasterized: clip-path"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-skew",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-3d",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div#fx-scale",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "canvas#el-canvas",
+   "message": "rasterized: \u003ccanvas\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "iframe#el-iframe",
+   "message": "rasterized: \u003ciframe\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "input#el-input",
+   "message": "rasterized: \u003cinput\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "textarea#el-textarea",
+   "message": "rasterized: \u003ctextarea\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "select#el-select",
+   "message": "rasterized: \u003cselect\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "progress#el-progress",
+   "message": "rasterized: \u003cprogress\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 1,
+   "element": "meter#el-meter",
+   "message": "rasterized: \u003cmeter\u003e"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div.g \u003e div.c:nth-child(16) \u003e div.twin",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 1,
+   "element": "div.g \u003e div.c:nth-child(17) \u003e div.twin",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "section#bg-radial",
+   "message": "rasterized: radial-gradient"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-radial",
+   "message": "rasterized: radial-gradient"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-conic",
+   "message": "rasterized: conic-gradient"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-repeating",
+   "message": "rasterized: repeating-linear-gradient"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-layers",
+   "message": "rasterized: multiple background layers"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-border-image",
+   "message": "rasterized: border-image"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#dc-inset",
+   "message": "rasterized: inset shadow"
+  },
+  {
+   "code": "W_RASTER_CLIP",
+   "slide": 2,
+   "element": "div#cl-overflow",
+   "message": "rasterized: overflow clipping"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 2,
+   "element": "div#ps-filter",
+   "message": "rasterized: filter"
+  },
+  {
+   "code": "W_BORDER_STYLE",
+   "slide": 3,
+   "element": "button#nt-button",
+   "message": "border-style outset is drawn as a solid line"
+  },
+  {
+   "code": "W_IMAGE_REENCODED",
+   "slide": 2,
+   "element": "im-webp",
+   "message": "image was re-encoded as PNG: data:image/webp;base64,…"
+  },
+  {
+   "code": "W_IMAGE_REENCODED",
+   "slide": 2,
+   "element": "im-webp-bg",
+   "message": "background image was re-encoded as PNG: data:image/webp;base64,…"
+  }
+ ],
+ "scene": {
+  "height": 720,
+  "media": {
+   "m1": {
+    "type": "png"
+   },
+   "m10": {
+    "type": "png"
+   },
+   "m11": {
+    "type": "png"
+   },
+   "m12": {
+    "type": "png"
+   },
+   "m13": {
+    "type": "png"
+   },
+   "m14": {
+    "type": "png"
+   },
+   "m15": {
+    "type": "png"
+   },
+   "m16": {
+    "type": "png"
+   },
+   "m17": {
+    "type": "png"
+   },
+   "m18": {
+    "type": "png"
+   },
+   "m19": {
+    "type": "png"
+   },
+   "m2": {
+    "type": "png"
+   },
+   "m20": {
+    "type": "png"
+   },
+   "m21": {
+    "type": "png"
+   },
+   "m22": {
+    "type": "png"
+   },
+   "m23": {
+    "type": "png"
+   },
+   "m24": {
+    "type": "png"
+   },
+   "m25": {
+    "type": "png"
+   },
+   "m26": {
+    "type": "png"
+   },
+   "m27": {
+    "type": "png"
+   },
+   "m28": {
+    "type": "png"
+   },
+   "m29": {
+    "type": "png"
+   },
+   "m3": {
+    "type": "png"
+   },
+   "m30": {
+    "type": "png"
+   },
+   "m31": {
+    "type": "svg"
+   },
+   "m4": {
+    "type": "png"
+   },
+   "m5": {
+    "type": "png"
+   },
+   "m6": {
+    "type": "png"
+   },
+   "m7": {
+    "type": "png"
+   },
+   "m8": {
+    "type": "png"
+   },
+   "m9": {
+    "type": "png"
+   }
+  },
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 40
+        },
+        "id": "s1-d4a62758",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 112,
+         "w": 172,
+         "x": 43,
+         "y": 43
+        },
+        "id": "s1-5a2d2895-r",
+        "image": {
+         "alt": "Rasterized: filter",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m1"
+        },
+        "kind": "raster",
+        "name": "fx-filter",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e2:tree",
+        "rasterReason": "filter"
+       }
+      ],
+      "id": "s1-d4a62758-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 40
+        },
+        "fill": {
+         "angle": 90,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 68,
+            "g": 68,
+            "r": 239
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 94,
+            "g": 197,
+            "r": 34
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s1-d7a62c11",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 253,
+         "y": 49
+        },
+        "id": "s1-464773cc-r",
+        "image": {
+         "alt": "Rasterized: backdrop-filter",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m2"
+        },
+        "kind": "raster",
+        "name": "fx-backdrop",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e3:tree",
+        "rasterReason": "backdrop-filter"
+       }
+      ],
+      "id": "s1-d7a62c11-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 11,
+          "g": 158,
+          "r": 245
+         },
+         "kind": "solid"
+        },
+        "id": "s1-d6a62a7e",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 457,
+         "y": 49
+        },
+        "id": "s1-7618fd2f-r",
+        "image": {
+         "alt": "Rasterized: mix-blend-mode",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m3"
+        },
+        "kind": "raster",
+        "name": "fx-blend",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e4:tree",
+        "rasterReason": "mix-blend-mode"
+       }
+      ],
+      "id": "s1-d6a62a7e-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 40
+        },
+        "id": "s1-d9a62f37",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 661,
+         "y": 49
+        },
+        "id": "s1-ccb470ae-r",
+        "image": {
+         "alt": "Rasterized: mask",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m4"
+        },
+        "kind": "raster",
+        "name": "fx-mask",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e5:tree",
+        "rasterReason": "mask"
+       }
+      ],
+      "id": "s1-d9a62f37-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 40
+        },
+        "id": "s1-d8a62da4",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 865,
+         "y": 49
+        },
+        "id": "s1-cc900a09-r",
+        "image": {
+         "alt": "Rasterized: clip-path",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m5"
+        },
+        "kind": "raster",
+        "name": "fx-clip",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e6:tree",
+        "rasterReason": "clip-path"
+       }
+      ],
+      "id": "s1-d8a62da4-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 186.795,
+       "x": 1055.603,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 40
+        },
+        "id": "s1-dba6325d",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 186.795,
+         "x": 1055.603,
+         "y": 49
+        },
+        "id": "s1-02df34b0-r",
+        "image": {
+         "alt": "Rasterized: transform",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m6"
+        },
+        "kind": "raster",
+        "name": "fx-skew",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e7:tree",
+        "rasterReason": "transform"
+       }
+      ],
+      "id": "s1-dba6325d-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 224
+        },
+        "id": "s1-daa630ca",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 115.385,
+         "w": 141.072,
+         "x": 49.059,
+         "y": 225.308
+        },
+        "id": "s1-72828833-r",
+        "image": {
+         "alt": "Rasterized: transform",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m7"
+        },
+        "kind": "raster",
+        "name": "fx-3d",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e8:tree",
+        "rasterReason": "transform"
+       }
+      ],
+      "id": "s1-daa630ca-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 208,
+       "x": 229,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 224
+        },
+        "id": "s1-cda61c53",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 70,
+         "w": 208,
+         "x": 229,
+         "y": 248
+        },
+        "id": "s1-523e2852-r",
+        "image": {
+         "alt": "Rasterized: transform",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m8"
+        },
+        "kind": "raster",
+        "name": "fx-scale",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e9:tree",
+        "rasterReason": "transform"
+       }
+      ],
+      "id": "s1-cda61c53-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 224
+        },
+        "id": "s1-cca61ac0",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 457,
+         "y": 233
+        },
+        "id": "s1-5d03cf78-r",
+        "image": {
+         "alt": "Rasterized: \u003ccanvas\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m9"
+        },
+        "kind": "raster",
+        "name": "el-canvas",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e10:tree",
+        "rasterReason": "\u003ccanvas\u003e"
+       }
+      ],
+      "id": "s1-cca61ac0-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 224
+        },
+        "id": "s1-299008b8",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 661,
+         "y": 233
+        },
+        "id": "s1-79c3be60-r",
+        "image": {
+         "alt": "Rasterized: \u003ciframe\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m10"
+        },
+        "kind": "raster",
+        "name": "el-iframe",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e11:tree",
+        "rasterReason": "\u003ciframe\u003e"
+       }
+      ],
+      "id": "s1-299008b8-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 224
+        },
+        "id": "s1-2a900a4b",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 21,
+         "w": 160,
+         "x": 865,
+         "y": 233
+        },
+        "id": "s1-4cc81ecd-r",
+        "image": {
+         "alt": "Rasterized: \u003cinput\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m11"
+        },
+        "kind": "raster",
+        "name": "el-input",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e12:tree",
+        "rasterReason": "\u003cinput\u003e"
+       }
+      ],
+      "id": "s1-2a900a4b-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 1060,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 224
+        },
+        "id": "s1-2b900bde",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 60,
+         "w": 160,
+         "x": 1069,
+         "y": 233
+        },
+        "id": "s1-78ea0b24-r",
+        "image": {
+         "alt": "Rasterized: \u003ctextarea\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m12"
+        },
+        "kind": "raster",
+        "name": "el-textarea",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e13:tree",
+        "rasterReason": "\u003ctextarea\u003e"
+       }
+      ],
+      "id": "s1-2b900bde-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 408
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 408
+        },
+        "id": "s1-2c900d71",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 19,
+         "w": 57,
+         "x": 49,
+         "y": 417
+        },
+        "id": "s1-9aa1b0db-r",
+        "image": {
+         "alt": "Rasterized: \u003cselect\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m13"
+        },
+        "kind": "raster",
+        "name": "el-select",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e14:tree",
+        "rasterReason": "\u003cselect\u003e"
+       }
+      ],
+      "id": "s1-2c900d71-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 408
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 408
+        },
+        "id": "s1-2d900f04",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 16,
+         "w": 160,
+         "x": 253,
+         "y": 418.188
+        },
+        "id": "s1-0b34d123-r",
+        "image": {
+         "alt": "Rasterized: \u003cprogress\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m14"
+        },
+        "kind": "raster",
+        "name": "el-progress",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e15:tree",
+        "rasterReason": "\u003cprogress\u003e"
+       }
+      ],
+      "id": "s1-2d900f04-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 408
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 408
+        },
+        "id": "s1-2e901097",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 16,
+         "w": 160,
+         "x": 457,
+         "y": 418.188
+        },
+        "id": "s1-f6b72398-r",
+        "image": {
+         "alt": "Rasterized: \u003cmeter\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m15"
+        },
+        "kind": "raster",
+        "name": "el-meter",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e16:tree",
+        "rasterReason": "\u003cmeter\u003e"
+       }
+      ],
+      "id": "s1-2e901097-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 162.384,
+       "w": 180,
+       "x": 652,
+       "y": 405.616
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 408
+        },
+        "id": "s1-2f90122a",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 82.768,
+         "w": 162,
+         "x": 661,
+         "y": 405.616
+        },
+        "id": "s1-7384d813-r",
+        "image": {
+         "alt": "Rasterized: transform",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m16"
+        },
+        "kind": "raster",
+        "name": "twin",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e17:tree",
+        "rasterReason": "transform"
+       }
+      ],
+      "id": "s1-2f90122a-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 162.384,
+       "w": 180,
+       "x": 856,
+       "y": 405.616
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 408
+        },
+        "id": "s1-309013bd",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 82.768,
+         "w": 162,
+         "x": 865,
+         "y": 405.616
+        },
+        "id": "s1-b0215f10-r",
+        "image": {
+         "alt": "Rasterized: transform",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m17"
+        },
+        "kind": "raster",
+        "name": "twin",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e18:tree",
+        "rasterReason": "transform"
+       }
+      ],
+      "id": "s1-309013bd-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\raster.html"
+   },
+   {
+    "nodes": [
+     {
+      "box": {
+       "h": 720,
+       "w": 1280,
+       "x": 0,
+       "y": 0
+      },
+      "id": "s2-805e05f1-bg",
+      "image": {
+       "alt": "Rasterized: radial-gradient",
+       "crop": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inset": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "media": "m18"
+      },
+      "kind": "raster",
+      "name": "background",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rasterId": "e19:deco",
+      "rasterReason": "radial-gradient"
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 40
+        },
+        "id": "s2-3fb32f61-d",
+        "image": {
+         "alt": "Rasterized: radial-gradient",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m19"
+        },
+        "kind": "raster",
+        "name": "dc-radial",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e20:deco",
+        "rasterReason": "radial-gradient"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 40
+        },
+        "id": "s2-3fb32f61-t",
+        "kind": "text",
+        "name": "dc-radial",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "radial text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-3fb32f61-g",
+      "kind": "group",
+      "name": "dc-radial",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 40
+        },
+        "id": "s2-3cb32aa8-d",
+        "image": {
+         "alt": "Rasterized: conic-gradient",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m20"
+        },
+        "kind": "raster",
+        "name": "dc-conic",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e21:deco",
+        "rasterReason": "conic-gradient"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 40
+        },
+        "id": "s2-3cb32aa8-t",
+        "kind": "text",
+        "name": "dc-conic",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "conic text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-3cb32aa8-g",
+      "kind": "group",
+      "name": "dc-conic",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 40
+        },
+        "id": "s2-3db32c3b-d",
+        "image": {
+         "alt": "Rasterized: repeating-linear-gradient",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m21"
+        },
+        "kind": "raster",
+        "name": "dc-repeating",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e22:deco",
+        "rasterReason": "repeating-linear-gradient"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 40
+        },
+        "id": "s2-3db32c3b-t",
+        "kind": "text",
+        "name": "dc-repeating",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "repeating text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-3db32c3b-g",
+      "kind": "group",
+      "name": "dc-repeating",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 40
+        },
+        "id": "s2-42b3341a-d",
+        "image": {
+         "alt": "Rasterized: multiple background layers",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m22"
+        },
+        "kind": "raster",
+        "name": "dc-layers",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e23:deco",
+        "rasterReason": "multiple background layers"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 40
+        },
+        "id": "s2-42b3341a-t",
+        "kind": "text",
+        "name": "dc-layers",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "layers text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-42b3341a-g",
+      "kind": "group",
+      "name": "dc-layers",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 40
+        },
+        "id": "s2-43b335ad-d",
+        "image": {
+         "alt": "Rasterized: border-image",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m23"
+        },
+        "kind": "raster",
+        "name": "dc-border-image",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e24:deco",
+        "rasterReason": "border-image"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 40
+        },
+        "id": "s2-43b335ad-t",
+        "kind": "text",
+        "name": "dc-border-image",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          18,
+          18,
+          18,
+          18
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "border-image text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-43b335ad-g",
+      "kind": "group",
+      "name": "dc-border-image",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 1060,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 40
+        },
+        "id": "s2-40b330f4-d",
+        "image": {
+         "alt": "Rasterized: inset shadow",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m24"
+        },
+        "kind": "raster",
+        "name": "dc-inset",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e25:deco",
+        "rasterReason": "inset shadow"
+       },
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 40
+        },
+        "id": "s2-40b330f4-t",
+        "kind": "text",
+        "name": "dc-inset",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "inset text",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-40b330f4-g",
+      "kind": "group",
+      "name": "dc-inset",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 224
+      },
+      "id": "s2-41b33287-r",
+      "image": {
+       "alt": "Rasterized: overflow clipping",
+       "crop": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inset": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "media": "m25"
+      },
+      "kind": "raster",
+      "name": "cl-overflow",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rasterId": "e26:tree",
+      "rasterReason": "overflow clipping"
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 224
+        },
+        "id": "s2-36b32136",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 253,
+         "y": 233
+        },
+        "id": "s2-5af341ab",
+        "image": {
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m26",
+         "src": "data:image/webp;base64,…"
+        },
+        "kind": "image",
+        "name": "im-webp",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e27:tree"
+       }
+      ],
+      "id": "s2-36b32136-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 224
+      },
+      "fill": {
+       "color": {
+        "a": 0,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "image": {
+        "crop": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "inset": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "media": "m27",
+        "src": "data:image/webp;base64,…"
+       },
+       "kind": "image"
+      },
+      "id": "s2-37b322c9",
+      "kind": "shape",
+      "name": "im-webp-bg",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        9,
+        9,
+        9,
+        9
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 255,
+            "g": 255,
+            "r": 255
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "webp background",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 224
+        },
+        "id": "s2-98137c83",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 162,
+         "x": 661,
+         "y": 233
+        },
+        "children": [
+         {
+          "box": {
+           "h": 100,
+           "w": 162,
+           "x": 661,
+           "y": 233
+          },
+          "id": "s2-fac0d2e2-t",
+          "kind": "text",
+          "name": "ps-filter",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 14,
+             "descentPx": 3,
+             "lineHeightPx": 18,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 17,
+                "g": 17,
+                "r": 17
+               },
+               "family": "Arial",
+               "sizePx": 16,
+               "text": "pseudo",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         },
+         {
+          "box": {
+           "h": 58,
+           "w": 98,
+           "x": 672,
+           "y": 254
+          },
+          "id": "s2-fac0d2e2-pb",
+          "image": {
+           "alt": "Rasterized: filter",
+           "crop": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "inset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "media": "m28"
+          },
+          "kind": "raster",
+          "name": "ps-filter-pb",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "rasterId": "e1:before",
+          "rasterReason": "filter"
+         }
+        ],
+        "id": "s2-fac0d2e2-g",
+        "kind": "group",
+        "name": "ps-filter",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-98137c83-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\raster.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 153,
+        "g": 153,
+        "r": 153
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 40
+      },
+      "fill": {
+       "angle": 135,
+       "color": {
+        "a": 0,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "kind": "linear",
+       "stops": [
+        {
+         "color": {
+          "a": 1,
+          "b": 241,
+          "g": 102,
+          "r": 99
+         },
+         "pos": 0
+        },
+        {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 72,
+          "r": 236
+         },
+         "pos": 1
+        }
+       ]
+      },
+      "id": "s3-a3a8e1b6",
+      "kind": "shape",
+      "name": "nt-linear",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        9,
+        9,
+        9,
+        9
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 255,
+            "g": 255,
+            "r": 255
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "linear-gradient",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 40
+        },
+        "id": "s3-a2a8e023",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 253,
+         "y": 49
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 22,
+          "g": 115,
+          "r": 249
+         },
+         "kind": "solid"
+        },
+        "id": "s3-661fa382",
+        "kind": "shape",
+        "name": "nt-rotate",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rotate": 12,
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "rotate",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s3-a2a8e023-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 40
+        },
+        "id": "s3-a1a8de90",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 80,
+         "w": 128,
+         "x": 473,
+         "y": 59
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 94,
+          "g": 197,
+          "r": 34
+         },
+         "kind": "solid"
+        },
+        "id": "s3-7c36e0dd",
+        "kind": "shape",
+        "name": "nt-scale",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rotate": 352,
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 11.2,
+           "descentPx": 2.4,
+           "lineHeightPx": 14.4,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 12.8,
+             "text": "rotate + scale",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s3-a1a8de90-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 153,
+        "g": 153,
+        "r": 153
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 40
+      },
+      "id": "s3-a8a8e995",
+      "kind": "shape",
+      "name": "nt-shadow",
+      "opacity": 1,
+      "radius": [
+       12,
+       12,
+       12,
+       12
+      ],
+      "shadow": {
+       "blur": 24,
+       "color": {
+        "a": 0.35,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "offsetX": 0,
+       "offsetY": 8
+      },
+      "text": {
+       "anchor": "t",
+       "insets": [
+        9,
+        9,
+        9,
+        9
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "outer shadow",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 51,
+        "g": 51,
+        "r": 51
+       },
+       "dash": "dash",
+       "width": 3
+      },
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 40
+      },
+      "id": "s3-a7a8e802",
+      "kind": "shape",
+      "name": "nt-dashed",
+      "opacity": 1,
+      "radius": [
+       16,
+       16,
+       16,
+       16
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        11,
+        11,
+        11,
+        11
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "dashed round",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 1060,
+       "y": 40
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 40
+        },
+        "id": "s3-a6a8e66f",
+        "kind": "shape",
+        "name": "nt-radius-clip",
+        "opacity": 1,
+        "radius": [
+         24,
+         24,
+         24,
+         24
+        ]
+       },
+       {
+        "box": {
+         "h": 50,
+         "w": 178,
+         "x": 1061,
+         "y": 41
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 233,
+          "g": 165,
+          "r": 14
+         },
+         "kind": "solid"
+        },
+        "id": "s3-5fc3e816",
+        "kind": "shape",
+        "name": "div",
+        "opacity": 1,
+        "radius": [
+         23,
+         23,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 52,
+         "w": 178,
+         "x": 1061,
+         "y": 91
+        },
+        "id": "s3-5ec3e683-t",
+        "kind": "text",
+        "name": "div",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          8,
+          8,
+          8,
+          8
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "lines": [
+            "rounded clip, content",
+            "fits"
+           ],
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "rounded clip, content fits",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": false,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s3-a6a8e66f-g",
+      "kind": "group",
+      "name": "nt-radius-clip",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 224
+        },
+        "id": "s3-a5a8e4dc",
+        "kind": "shape",
+        "name": "nt-cover",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 158,
+         "w": 178,
+         "x": 41,
+         "y": 225
+        },
+        "id": "s3-baa5ab5d",
+        "image": {
+         "crop": [
+          0.183,
+          0,
+          0.183,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m29",
+         "src": "photo.png"
+        },
+        "kind": "image",
+        "name": "img",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e29:tree"
+       }
+      ],
+      "id": "s3-a5a8e4dc-g",
+      "kind": "group",
+      "name": "nt-cover",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 244,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 244,
+         "y": 224
+        },
+        "id": "s3-aca8efe1",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 2
+        },
+        "box": {
+         "h": 38,
+         "w": 80.484,
+         "x": 253,
+         "y": 233
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 240,
+          "g": 240,
+          "r": 240
+         },
+         "kind": "solid"
+        },
+        "id": "s3-0347116b",
+        "kind": "shape",
+        "name": "nt-button",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          18,
+          10,
+          18,
+          10
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "button",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s3-aca8efe1-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 153,
+        "g": 153,
+        "r": 153
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 448,
+       "y": 224
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 17,
+        "g": 17,
+        "r": 17
+       },
+       "kind": "solid"
+      },
+      "id": "s3-aba8ee4e",
+      "kind": "shape",
+      "name": "nt-opacity",
+      "opacity": 0.5,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        9,
+        9,
+        9,
+        9
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 255,
+            "g": 255,
+            "r": 255
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "opacity",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 652,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 652,
+         "y": 224
+        },
+        "id": "s3-28db05f2",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 160,
+         "x": 661,
+         "y": 233
+        },
+        "id": "s3-d306877f",
+        "image": {
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m29",
+         "src": "photo.png"
+        },
+        "kind": "image",
+        "name": "nt-png",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e30:tree"
+       }
+      ],
+      "id": "s3-28db05f2-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 224
+        },
+        "id": "s3-29db0785",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 100,
+         "x": 865,
+         "y": 233
+        },
+        "id": "s3-694445fc",
+        "image": {
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "fallback": "m30",
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m31",
+         "src": "icon.svg"
+        },
+        "kind": "svg",
+        "name": "nt-svg",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e31:tree"
+       }
+      ],
+      "id": "s3-29db0785-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 153,
+        "g": 153,
+        "r": 153
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 1060,
+       "y": 224
+      },
+      "id": "s3-26db02cc",
+      "kind": "shape",
+      "name": "nt-hidden-overflow",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        9,
+        9,
+        9,
+        9
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "lines": [
+          "overflow hidden,",
+          "nothing cut"
+         ],
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "overflow hidden, nothing cut",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\raster.html"
+   }
+  ],
+  "width": 1280
+ }
+}

@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: Apache-2.0
+
+package htmltopptx
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"image/png"
+	"strings"
+	"testing"
+
+	"github.com/gomcpgo/htmltopptx/internal/ooxml"
+	"github.com/gomcpgo/htmltopptx/scene"
+)
+
+const fixtureRaster = "testdata/fixtures/raster.html"
+
+// rasterCases lists every trigger in the raster fixture: the element id, the
+// name of the raster node it must produce, the warning code and the reason.
+// deco cases rasterize only the decoration; the element's text stays native.
+var rasterCases = []struct {
+	id, node, code, reason string
+	deco                   bool
+}{
+	{"fx-filter", "fx-filter", "W_RASTER_EFFECT", "filter", false},
+	{"fx-backdrop", "fx-backdrop", "W_RASTER_EFFECT", "backdrop-filter", false},
+	{"fx-blend", "fx-blend", "W_RASTER_EFFECT", "mix-blend-mode", false},
+	{"fx-mask", "fx-mask", "W_RASTER_EFFECT", "mask", false},
+	{"fx-clip", "fx-clip", "W_RASTER_EFFECT", "clip-path", false},
+	{"fx-skew", "fx-skew", "W_RASTER_EFFECT", "transform", false},
+	{"fx-3d", "fx-3d", "W_RASTER_EFFECT", "transform", false},
+	{"fx-scale", "fx-scale", "W_RASTER_EFFECT", "transform", false},
+	{"el-canvas", "el-canvas", "W_RASTER_ELEMENT", "<canvas>", false},
+	{"el-iframe", "el-iframe", "W_RASTER_ELEMENT", "<iframe>", false},
+	{"el-input", "el-input", "W_RASTER_ELEMENT", "<input>", false},
+	{"el-textarea", "el-textarea", "W_RASTER_ELEMENT", "<textarea>", false},
+	{"el-select", "el-select", "W_RASTER_ELEMENT", "<select>", false},
+	{"el-progress", "el-progress", "W_RASTER_ELEMENT", "<progress>", false},
+	{"el-meter", "el-meter", "W_RASTER_ELEMENT", "<meter>", false},
+	{"bg-radial", "background", "W_RASTER_DECORATION", "radial-gradient", false},
+	{"dc-radial", "dc-radial", "W_RASTER_DECORATION", "radial-gradient", true},
+	{"dc-conic", "dc-conic", "W_RASTER_DECORATION", "conic-gradient", true},
+	{"dc-repeating", "dc-repeating", "W_RASTER_DECORATION", "repeating-linear-gradient", true},
+	{"dc-layers", "dc-layers", "W_RASTER_DECORATION", "multiple background layers", true},
+	{"dc-border-image", "dc-border-image", "W_RASTER_DECORATION", "border-image", true},
+	{"dc-inset", "dc-inset", "W_RASTER_DECORATION", "inset shadow", true},
+	{"cl-overflow", "cl-overflow", "W_RASTER_CLIP", "overflow clipping", false},
+	{"ps-filter", "ps-filter-pb", "W_RASTER_EFFECT", "filter", false},
+}
+
+func TestRasterFixture(t *testing.T) {
+	c := shared(t)
+	deck, res, err := c.Extract(context.Background(), []Source{File(fixtureRaster)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	if _, err := c.finish(deck, res, &buf); err != nil {
+		t.Fatal(err)
+	}
+	if err := ooxml.Validate(buf.Bytes()); err != nil {
+		t.Fatalf("package invalid: %v", err)
+	}
+	if len(deck.Slides) != 3 {
+		t.Fatalf("got %d slides, want 3", len(deck.Slides))
+	}
+
+	rasters := map[string][]*scene.Node{}
+	groups := map[string]*scene.Node{}
+	for i := range deck.Slides {
+		allNodes(deck.Slides[i].Nodes, func(n *scene.Node) {
+			switch n.Kind {
+			case scene.KindRaster:
+				rasters[n.Name] = append(rasters[n.Name], n)
+			case scene.KindGroup:
+				groups[n.Name] = n
+			}
+		})
+	}
+
+	for _, tc := range rasterCases {
+		t.Run(tc.id, func(t *testing.T) {
+			ns := rasters[tc.node]
+			if len(ns) != 1 {
+				t.Fatalf("want one raster node %q, got %d", tc.node, len(ns))
+			}
+			n := ns[0]
+			if n.RasterReason != tc.reason {
+				t.Errorf("reason = %q, want %q", n.RasterReason, tc.reason)
+			}
+			if n.Image == nil || n.Image.Alt != "Rasterized: "+tc.reason {
+				t.Errorf("alt text = %+v", n.Image)
+			}
+			checkRasterPNG(t, deck, n)
+
+			var found bool
+			for _, w := range res.Warnings {
+				if w.Code == tc.code && w.Message == "rasterized: "+tc.reason && strings.HasSuffix(w.Element, "#"+tc.id) {
+					found = true
+				}
+			}
+			if !found {
+				t.Errorf("no %s warning for #%s", tc.code, tc.id)
+			}
+
+			if tc.deco {
+				// Only the decoration is a picture: the text is still a text node.
+				g := groups[tc.id]
+				if g == nil {
+					t.Fatalf("no group for #%s", tc.id)
+				}
+				var text bool
+				allNodes(g.Children, func(k *scene.Node) { text = text || (k.Text != nil && k.Kind == scene.KindText) })
+				if !text {
+					t.Errorf("#%s: text did not stay native", tc.id)
+				}
+			}
+		})
+	}
+
+	// Two elements with the same short selector each get a warning, with
+	// names that tell them apart.
+	twins := map[string]bool{}
+	for _, w := range res.Warnings {
+		if w.Code == "W_RASTER_EFFECT" && strings.HasSuffix(w.Element, "div.twin") {
+			twins[w.Element] = true
+		}
+	}
+	if len(twins) != 2 || len(rasters["twin"]) != 2 {
+		t.Errorf("twins: want 2 distinct warnings and 2 rasters, got %v and %d", twins, len(rasters["twin"]))
+	}
+
+	// A WebP picture and a WebP background are re-encoded, not rasterized.
+	for _, id := range []string{"im-webp", "im-webp-bg"} {
+		var ok bool
+		for _, w := range res.Warnings {
+			ok = ok || (w.Code == "W_IMAGE_REENCODED" && w.Element == id)
+		}
+		if !ok {
+			t.Errorf("no W_IMAGE_REENCODED for %s", id)
+		}
+	}
+	var webp, webpBg *scene.Node
+	allNodes(deck.Slides[1].Nodes, func(n *scene.Node) {
+		switch n.Name {
+		case "im-webp":
+			webp = n
+		case "im-webp-bg":
+			webpBg = n
+		}
+	})
+	if webp == nil || webp.Kind != scene.KindImage || deck.Media[webp.Image.Media].Type != "png" {
+		t.Errorf("WebP picture should be a PNG image node: %+v", webp)
+	}
+	if webpBg == nil || webpBg.Fill == nil || webpBg.Fill.Kind != scene.FillImage || deck.Media[webpBg.Fill.Image.Media].Type != "png" {
+		t.Errorf("WebP background should be a PNG image fill: %+v", webpBg)
+	}
+
+	// Slide 3 holds look-alikes PowerPoint can draw: nothing there may be
+	// rasterized.
+	allNodes(deck.Slides[2].Nodes, func(n *scene.Node) {
+		if n.Kind == scene.KindRaster {
+			t.Errorf("slide 3: %s rasterized (%s)", n.Name, n.RasterReason)
+		}
+	})
+	for _, w := range res.Warnings {
+		if w.Slide == 3 && strings.HasPrefix(w.Code, "W_RASTER") {
+			t.Errorf("slide 3: unexpected %s %s: %s", w.Code, w.Element, w.Message)
+		}
+	}
+	var cover *scene.Node
+	allNodes(deck.Slides[2].Nodes, func(n *scene.Node) {
+		if n.Kind == scene.KindImage && n.Image != nil && strings.HasSuffix(n.Image.Src, "photo.png") && cover == nil {
+			cover = n
+		}
+	})
+	if cover == nil || cover.Image.Crop == [4]float64{} {
+		t.Errorf("object-fit: cover in a clipping box should be a cropped picture: %+v", cover)
+	}
+
+	// Strict mode lists every trigger (re-encoded images included) instead
+	// of rasterizing.
+	var want int
+	for _, w := range res.Warnings {
+		if strings.HasPrefix(w.Code, "W_RASTER") || w.Code == "W_IMAGE_REENCODED" {
+			want++
+		}
+	}
+	strict := newConv(t, Options{FailOnRaster: true})
+	_, _, err = strict.Extract(context.Background(), []Source{File(fixtureRaster)})
+	var re *RasterizeRequiredError
+	if !errors.As(err, &re) || len(re.Triggers) != want {
+		t.Fatalf("strict: want RasterizeRequiredError with %d triggers, got %v", want, err)
+	}
+	if !strings.Contains(strings.Join(re.Triggers, "; "), "fx-3d: transform") {
+		t.Errorf("strict: triggers %q lack fx-3d", re.Triggers)
+	}
+}
+
+// checkRasterPNG checks that a raster node's picture is a PNG at the raster
+// scale (2 by default) with something drawn in it.
+func checkRasterPNG(t *testing.T, deck *scene.Deck, n *scene.Node) {
+	t.Helper()
+	m := deck.Media[n.Image.Media]
+	if m == nil || m.Type != "png" {
+		t.Fatalf("%s: missing PNG media", n.Name)
+	}
+	img, err := png.Decode(bytes.NewReader(m.Data))
+	if err != nil {
+		t.Fatalf("%s: %v", n.Name, err)
+	}
+	b := img.Bounds()
+	if d := float64(b.Dx()) - 2*n.Box.W; d < -2 || d > 2 {
+		t.Errorf("%s: PNG is %d px wide for a %.1f px box", n.Name, b.Dx(), n.Box.W)
+	}
+	if d := float64(b.Dy()) - 2*n.Box.H; d < -2 || d > 2 {
+		t.Errorf("%s: PNG is %d px high for a %.1f px box", n.Name, b.Dy(), n.Box.H)
+	}
+	for y := b.Min.Y; y < b.Max.Y; y += 2 {
+		for x := b.Min.X; x < b.Max.X; x += 2 {
+			if _, _, _, a := img.At(x, y).RGBA(); a > 0 {
+				return
+			}
+		}
+	}
+	t.Errorf("%s: PNG is fully transparent", n.Name)
+}

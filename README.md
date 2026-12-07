@@ -83,6 +83,15 @@ Chrome keeps its sandbox and runs with a fresh temporary profile. For HTML you d
 
 Early. The output has been checked for package validity and against Chrome's rendering through the macOS previewer, but **not yet opened in PowerPoint, Keynote or Google Slides**.
 
+## Development
+
+```sh
+go test ./...                    # integration tests need Chrome; -short skips them
+go test -run Golden -update      # after an intended change: rewrite testdata/golden, then review the diff
+```
+
+`testdata/golden` holds the scene extracted from each fixture and the XML written from it. Layout depends on the installed fonts, so the scenes are compared only on the OS that recorded them; the XML is checked everywhere, without Chrome.
+
 ## License
 
 Apache-2.0. See `LICENSE` and `NOTICE`.

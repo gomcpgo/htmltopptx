@@ -1,0 +1,3288 @@
+{
+ "platform": "windows",
+ "warnings": [
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 1,
+   "element": "body \u003e div.slide:nth-child(1) \u003e div.blob",
+   "message": "rasterized: radial-gradient"
+  },
+  {
+   "code": "W_TEXT_GRADIENT",
+   "slide": 1,
+   "element": "div \u003e h1.headline \u003e span.grad",
+   "message": "gradient text is drawn in a single color"
+  }
+ ],
+ "scene": {
+  "height": 720,
+  "media": {
+   "m1": {
+    "type": "png"
+   }
+  },
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 40,
+      "g": 24,
+      "r": 16
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 16,
+       "w": 552,
+       "x": 64,
+       "y": 213.5
+      },
+      "id": "s1-c10acd09-t",
+      "kind": "text",
+      "name": "eyebrow",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 13,
+         "descentPx": 3,
+         "lineHeightPx": 16,
+         "runs": [
+          {
+           "caps": "all",
+           "color": {
+            "a": 1,
+            "b": 252,
+            "g": 180,
+            "r": 165
+           },
+           "family": "Arial",
+           "letterSpacingPx": 3,
+           "sizePx": 14,
+           "text": "Quarterly review",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 126,
+       "w": 552,
+       "x": 64,
+       "y": 245.5
+      },
+      "id": "s1-5225a6da-t",
+      "kind": "text",
+      "name": "headline",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 66,
+         "descentPx": 19,
+         "lineHeightPx": 63,
+         "lines": [
+          "Growth that",
+          "compounds"
+         ],
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 246,
+            "g": 244,
+            "r": 243
+           },
+           "family": "Arial",
+           "sizePx": 60,
+           "text": "Growth that ",
+           "weight": 800
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 248,
+            "g": 140,
+            "r": 129
+           },
+           "family": "Arial",
+           "sizePx": 60,
+           "text": "compounds",
+           "weight": 800
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 64,
+       "w": 480,
+       "x": 64,
+       "y": 395.5
+      },
+      "id": "s1-d766b508-t",
+      "kind": "text",
+      "name": "lead",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 18,
+         "descentPx": 4,
+         "lineHeightPx": 32,
+         "lines": [
+          "Revenue is up across every region, and retention has",
+          "never been higher."
+         ],
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 225,
+            "g": 213,
+            "r": 203
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": "Revenue is up across every region, and retention has never been higher.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 23,
+       "w": 92.766,
+       "x": 64,
+       "y": 483.5
+      },
+      "children": [
+       {
+        "box": {
+         "h": 23,
+         "w": 92.766,
+         "x": 64,
+         "y": 483.5
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 129,
+          "g": 46,
+          "r": 49
+         },
+         "kind": "solid"
+        },
+        "id": "s1-0386780e",
+        "kind": "shape",
+        "name": "chip",
+        "opacity": 1,
+        "radius": [
+         11.5,
+         11.5,
+         11.5,
+         11.5
+        ]
+       },
+       {
+        "box": {
+         "h": 8,
+         "w": 8,
+         "x": 76,
+         "y": 491
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 211,
+          "r": 52
+         },
+         "kind": "solid"
+        },
+        "id": "s1-0386780e-pb",
+        "kind": "shape",
+        "name": "chip-pb",
+        "opacity": 1,
+        "radius": [
+         4,
+         4,
+         4,
+         4
+        ],
+        "shape": "ellipse"
+       },
+       {
+        "box": {
+         "h": 15,
+         "w": 52.766,
+         "x": 92,
+         "y": 487.5
+        },
+        "id": "s1-0386780e-t0",
+        "kind": "text",
+        "name": "chip",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 12,
+           "descentPx": 3,
+           "lineHeightPx": 15,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 254,
+              "g": 210,
+              "r": 199
+             },
+             "family": "Arial",
+             "sizePx": 13,
+             "text": "Live data",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s1-0386780e-g",
+      "kind": "group",
+      "name": "chip",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 87,
+       "w": 552,
+       "x": 664,
+       "y": 213.5
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 0.12,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 87,
+         "w": 552,
+         "x": 664,
+         "y": 213.5
+        },
+        "fill": {
+         "color": {
+          "a": 0.06,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s1-c12f33ae",
+        "kind": "shape",
+        "name": "stat",
+        "opacity": 1,
+        "radius": [
+         16,
+         16,
+         16,
+         16
+        ]
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 130,
+         "x": 689,
+         "y": 234.5
+        },
+        "id": "s1-dea0ea3f-t",
+        "kind": "text",
+        "name": "num",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "r",
+           "ascentPx": 36,
+           "descentPx": 8,
+           "lineHeightPx": 45,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 182,
+              "g": 114,
+              "r": 244
+             },
+             "family": "Arial",
+             "sizePx": 40,
+             "text": "+42%",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 21,
+         "w": 131.094,
+         "x": 839,
+         "y": 236.5
+        },
+        "id": "s1-dfa0ebd2-t0",
+        "kind": "text",
+        "name": "lbl",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 240,
+              "g": 232,
+              "r": 226
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "Revenue growth",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 15,
+         "w": 131.094,
+         "x": 839,
+         "y": 262
+        },
+        "id": "s1-b7ff9baf-t",
+        "kind": "text",
+        "name": "small",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 12,
+           "descentPx": 3,
+           "lineHeightPx": 15,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 184,
+              "g": 163,
+              "r": 148
+             },
+             "family": "Arial",
+             "sizePx": 13,
+             "text": "year over year",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s1-c12f33ae-g",
+      "kind": "group",
+      "name": "stat",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 87,
+       "w": 552,
+       "x": 664,
+       "y": 316.5
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 0.12,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 87,
+         "w": 552,
+         "x": 664,
+         "y": 316.5
+        },
+        "fill": {
+         "color": {
+          "a": 0.06,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s1-c02f321b",
+        "kind": "shape",
+        "name": "stat",
+        "opacity": 1,
+        "radius": [
+         16,
+         16,
+         16,
+         16
+        ]
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 130,
+         "x": 689,
+         "y": 337.5
+        },
+        "id": "s1-5c64362a-t",
+        "kind": "text",
+        "name": "num",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "r",
+           "ascentPx": 36,
+           "descentPx": 8,
+           "lineHeightPx": 45,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 182,
+              "g": 114,
+              "r": 244
+             },
+             "family": "Arial",
+             "sizePx": 40,
+             "text": "96%",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 21,
+         "w": 125,
+         "x": 839,
+         "y": 339.5
+        },
+        "id": "s1-5b643497-t0",
+        "kind": "text",
+        "name": "lbl",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 240,
+              "g": 232,
+              "r": 226
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "Net retention",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 15,
+         "w": 125,
+         "x": 839,
+         "y": 365
+        },
+        "id": "s1-cca4ac8a-t",
+        "kind": "text",
+        "name": "small",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 12,
+           "descentPx": 3,
+           "lineHeightPx": 15,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 184,
+              "g": 163,
+              "r": 148
+             },
+             "family": "Arial",
+             "sizePx": 13,
+             "text": "trailing twelve months",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s1-c02f321b-g",
+      "kind": "group",
+      "name": "stat",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 87,
+       "w": 552,
+       "x": 664,
+       "y": 419.5
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 0.12,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 87,
+         "w": 552,
+         "x": 664,
+         "y": 419.5
+        },
+        "fill": {
+         "color": {
+          "a": 0.06,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s1-bf2f3088",
+        "kind": "shape",
+        "name": "stat",
+        "opacity": 1,
+        "radius": [
+         16,
+         16,
+         16,
+         16
+        ]
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 130,
+         "x": 689,
+         "y": 440.5
+        },
+        "id": "s1-890f9de5-t",
+        "kind": "text",
+        "name": "num",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "r",
+           "ascentPx": 36,
+           "descentPx": 8,
+           "lineHeightPx": 45,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 182,
+              "g": 114,
+              "r": 244
+             },
+             "family": "Arial",
+             "sizePx": 40,
+             "text": "1.2M",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 21,
+         "w": 98.047,
+         "x": 839,
+         "y": 442.5
+        },
+        "id": "s1-860f992c-t0",
+        "kind": "text",
+        "name": "lbl",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 240,
+              "g": 232,
+              "r": 226
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "Active users",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 15,
+         "w": 98.047,
+         "x": 839,
+         "y": 468
+        },
+        "id": "s1-c022353d-t",
+        "kind": "text",
+        "name": "small",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 12,
+           "descentPx": 3,
+           "lineHeightPx": 15,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 184,
+              "g": 163,
+              "r": 148
+             },
+             "family": "Arial",
+             "sizePx": 13,
+             "text": "monthly",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s1-bf2f3088-g",
+      "kind": "group",
+      "name": "stat",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 280,
+       "w": 320,
+       "x": 0,
+       "y": 440
+      },
+      "id": "s1-a975cd5d-d",
+      "image": {
+       "alt": "Rasterized: radial-gradient",
+       "crop": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inset": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "media": "m1"
+      },
+      "kind": "raster",
+      "name": "blob",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rasterId": "e6:deco",
+      "rasterReason": "radial-gradient"
+     }
+    ],
+    "source": "testdata\\fixtures\\modern.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 252,
+      "g": 250,
+      "r": 248
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 45,
+       "w": 1152,
+       "x": 64,
+       "y": 56
+      },
+      "id": "s2-a53baa21-t",
+      "kind": "text",
+      "name": "h2",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 36,
+         "descentPx": 8,
+         "lineHeightPx": 45,
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 42,
+            "g": 23,
+            "r": 15
+           },
+           "family": "Arial",
+           "sizePx": 40,
+           "text": "How it works",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 280,
+       "w": 368,
+       "x": 64,
+       "y": 133
+      },
+      "children": [
+       {
+        "box": {
+         "h": 280,
+         "w": 368,
+         "x": 64,
+         "y": 133
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s2-f0c2c540",
+        "kind": "shape",
+        "name": "tile",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shadow": {
+         "blur": 24,
+         "color": {
+          "a": 0.08,
+          "b": 42,
+          "g": 23,
+          "r": 15
+         },
+         "offsetX": 0,
+         "offsetY": 4
+        }
+       },
+       {
+        "box": {
+         "h": 120,
+         "w": 368,
+         "x": 64,
+         "y": 133
+        },
+        "fill": {
+         "angle": 135,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 241,
+            "g": 102,
+            "r": 99
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 153,
+            "g": 72,
+            "r": 236
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s2-b459ce6d",
+        "kind": "shape",
+        "name": "top",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "b",
+         "insets": [
+          16,
+          16,
+          16,
+          16
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 13,
+           "descentPx": 3,
+           "lineHeightPx": 16,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 14,
+             "text": "STEP ONE",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 23,
+         "w": 328,
+         "x": 84,
+         "y": 273
+        },
+        "id": "s2-51bc46e5-t",
+        "kind": "text",
+        "name": "h3",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 18,
+           "descentPx": 4,
+           "lineHeightPx": 23,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 20,
+             "text": "Load",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 328,
+         "x": 84,
+         "y": 304
+        },
+        "id": "s2-0d0d470b-t",
+        "kind": "text",
+        "name": "p",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 22.5,
+           "lines": [
+            "Chrome lays out the HTML exactly as a browser",
+            "would."
+           ],
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 105,
+              "g": 85,
+              "r": 71
+             },
+             "family": "Arial",
+             "sizePx": 15,
+             "text": "Chrome lays out the ",
+             "weight": 400
+            },
+            {
+             "color": {
+              "a": 1,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "family": "Arial",
+             "highlight": {
+              "a": 1,
+              "b": 138,
+              "g": 240,
+              "r": 254
+             },
+             "sizePx": 15,
+             "text": "HTML",
+             "weight": 400
+            },
+            {
+             "color": {
+              "a": 1,
+              "b": 105,
+              "g": 85,
+              "r": 71
+             },
+             "family": "Arial",
+             "sizePx": 15,
+             "text": " exactly as a browser would.",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": false,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 28,
+         "w": 328,
+         "x": 84,
+         "y": 365
+        },
+        "children": [
+         {
+          "border": {
+           "color": {
+            "a": 0,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "sides": [
+            {
+             "color": {
+              "a": 1,
+              "b": 225,
+              "g": 213,
+              "r": 203
+             },
+             "dash": "dash",
+             "width": 1
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            }
+           ]
+          },
+          "box": {
+           "h": 28,
+           "w": 328,
+           "x": 84,
+           "y": 365
+          },
+          "id": "s2-710bb453",
+          "kind": "shape",
+          "name": "meta",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 39.047,
+           "x": 84,
+           "y": 378
+          },
+          "id": "s2-e18ff729-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "Layout",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 50.234,
+           "x": 361.766,
+           "y": 378
+          },
+          "id": "s2-de8ff270-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "~200 ms",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-710bb453-g",
+        "kind": "group",
+        "name": "meta",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-f0c2c540-g",
+      "kind": "group",
+      "name": "tile",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 280,
+       "w": 368,
+       "x": 456,
+       "y": 133
+      },
+      "children": [
+       {
+        "box": {
+         "h": 280,
+         "w": 368,
+         "x": 456,
+         "y": 133
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s2-f3c2c9f9",
+        "kind": "shape",
+        "name": "tile",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shadow": {
+         "blur": 24,
+         "color": {
+          "a": 0.08,
+          "b": 42,
+          "g": 23,
+          "r": 15
+         },
+         "offsetX": 0,
+         "offsetY": 4
+        }
+       },
+       {
+        "box": {
+         "h": 120,
+         "w": 368,
+         "x": 456,
+         "y": 133
+        },
+        "fill": {
+         "angle": 135,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 241,
+            "g": 102,
+            "r": 99
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 153,
+            "g": 72,
+            "r": 236
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s2-bbb15864",
+        "kind": "shape",
+        "name": "top",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "b",
+         "insets": [
+          16,
+          16,
+          16,
+          16
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 13,
+           "descentPx": 3,
+           "lineHeightPx": 16,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 14,
+             "text": "STEP TWO",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 23,
+         "w": 328,
+         "x": 476,
+         "y": 273
+        },
+        "id": "s2-b9123fb6-t",
+        "kind": "text",
+        "name": "h3",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 18,
+           "descentPx": 4,
+           "lineHeightPx": 23,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 20,
+             "text": "Extract",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 328,
+         "x": 476,
+         "y": 304
+        },
+        "children": [
+         {
+          "box": {
+           "h": 19,
+           "w": 71.391,
+           "x": 575.219,
+           "y": 306
+          },
+          "fill": {
+           "color": {
+            "a": 1,
+            "b": 240,
+            "g": 232,
+            "r": 226
+           },
+           "kind": "solid"
+          },
+          "id": "s2-25955203-i",
+          "kind": "shape",
+          "name": "code",
+          "opacity": 1,
+          "radius": [
+           4,
+           4,
+           4,
+           4
+          ]
+         },
+         {
+          "box": {
+           "h": 45,
+           "w": 328,
+           "x": 476,
+           "y": 304
+          },
+          "id": "s2-b851ba1e-t",
+          "kind": "text",
+          "name": "p",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 14,
+             "descentPx": 3,
+             "lineHeightPx": 22.5,
+             "lines": [
+              "Geometry and computed styles are read for",
+              "every element."
+             ],
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 105,
+                "g": 85,
+                "r": 71
+               },
+               "family": "Arial",
+               "sizePx": 15,
+               "text": "Geometry and ",
+               "weight": 400
+              },
+              {
+               "color": {
+                "a": 1,
+                "b": 105,
+                "g": 85,
+                "r": 71
+               },
+               "family": "Consolas",
+               "sizePx": 13.5,
+               "text": "computed",
+               "weight": 400
+              },
+              {
+               "color": {
+                "a": 1,
+                "b": 105,
+                "g": 85,
+                "r": 71
+               },
+               "family": "Arial",
+               "sizePx": 15,
+               "text": " styles are read for every element.",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": false,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-b851ba1e-g",
+        "kind": "group",
+        "name": "p",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 28,
+         "w": 328,
+         "x": 476,
+         "y": 365
+        },
+        "children": [
+         {
+          "border": {
+           "color": {
+            "a": 0,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "sides": [
+            {
+             "color": {
+              "a": 1,
+              "b": 225,
+              "g": 213,
+              "r": 203
+             },
+             "dash": "dash",
+             "width": 1
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            }
+           ]
+          },
+          "box": {
+           "h": 28,
+           "w": 328,
+           "x": 476,
+           "y": 365
+          },
+          "id": "s2-c924d116",
+          "kind": "shape",
+          "name": "meta",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 53.484,
+           "x": 476,
+           "y": 378
+          },
+          "id": "s2-4b4c98da-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "Scene IR",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 43,
+           "x": 761,
+           "y": 378
+          },
+          "id": "s2-4a4c9747-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "~50 ms",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-c924d116-g",
+        "kind": "group",
+        "name": "meta",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-f3c2c9f9-g",
+      "kind": "group",
+      "name": "tile",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 280,
+       "w": 368,
+       "x": 848,
+       "y": 133
+      },
+      "children": [
+       {
+        "box": {
+         "h": 280,
+         "w": 368,
+         "x": 848,
+         "y": 133
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 255,
+          "g": 255,
+          "r": 255
+         },
+         "kind": "solid"
+        },
+        "id": "s2-f2c2c866",
+        "kind": "shape",
+        "name": "tile",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shadow": {
+         "blur": 24,
+         "color": {
+          "a": 0.08,
+          "b": 42,
+          "g": 23,
+          "r": 15
+         },
+         "offsetX": 0,
+         "offsetY": 4
+        }
+       },
+       {
+        "box": {
+         "h": 120,
+         "w": 368,
+         "x": 848,
+         "y": 133
+        },
+        "fill": {
+         "angle": 135,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 241,
+            "g": 102,
+            "r": 99
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 153,
+            "g": 72,
+            "r": 236
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s2-45354a67",
+        "kind": "shape",
+        "name": "top",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "b",
+         "insets": [
+          16,
+          16,
+          16,
+          16
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 13,
+           "descentPx": 3,
+           "lineHeightPx": 16,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 14,
+             "text": "STEP THREE",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 23,
+         "w": 328,
+         "x": 868,
+         "y": 273
+        },
+        "id": "s2-770cff3b-t",
+        "kind": "text",
+        "name": "h3",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 18,
+           "descentPx": 4,
+           "lineHeightPx": 23,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 20,
+             "text": "Write",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 45,
+         "w": 328,
+         "x": 868,
+         "y": 304
+        },
+        "id": "s2-ff2d7205-t",
+        "kind": "text",
+        "name": "p",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 22.5,
+           "lines": [
+            "Each element becomes a native DrawingML",
+            "object."
+           ],
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 105,
+              "g": 85,
+              "r": 71
+             },
+             "family": "Arial",
+             "sizePx": 15,
+             "text": "Each element becomes a native DrawingML object.",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": false,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 28,
+         "w": 328,
+         "x": 868,
+         "y": 365
+        },
+        "children": [
+         {
+          "border": {
+           "color": {
+            "a": 0,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "sides": [
+            {
+             "color": {
+              "a": 1,
+              "b": 225,
+              "g": 213,
+              "r": 203
+             },
+             "dash": "dash",
+             "width": 1
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            },
+            {
+             "color": {
+              "a": 0,
+              "b": 0,
+              "g": 0,
+              "r": 0
+             },
+             "dash": "solid",
+             "width": 0
+            }
+           ]
+          },
+          "box": {
+           "h": 28,
+           "w": 328,
+           "x": 868,
+           "y": 365
+          },
+          "id": "s2-ac5737e9",
+          "kind": "shape",
+          "name": "meta",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 46.969,
+           "x": 868,
+           "y": 378
+          },
+          "id": "s2-18abb44b-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "OOXML",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         },
+         {
+          "box": {
+           "h": 15,
+           "w": 43,
+           "x": 1153,
+           "y": 378
+          },
+          "id": "s2-19abb5de-t",
+          "kind": "text",
+          "name": "span",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 12,
+             "descentPx": 3,
+             "lineHeightPx": 15,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 139,
+                "g": 116,
+                "r": 100
+               },
+               "family": "Arial",
+               "sizePx": 13,
+               "text": "~10 ms",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-ac5737e9-g",
+        "kind": "group",
+        "name": "meta",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-f2c2c866-g",
+      "kind": "group",
+      "name": "tile",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 1152,
+       "x": 64,
+       "y": 551
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 42,
+        "g": 23,
+        "r": 15
+       },
+       "kind": "solid"
+      },
+      "id": "s2-80d962e5",
+      "kind": "shape",
+      "name": "pre",
+      "opacity": 1,
+      "radius": [
+       12,
+       12,
+       12,
+       12
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        16,
+        16,
+        16,
+        16
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 13,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 240,
+            "g": 232,
+            "r": 226
+           },
+           "family": "Consolas",
+           "sizePx": 14,
+           "text": "conv, _ := htmltopptx.New(ctx, htmltopptx.Options{})",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 240,
+            "g": 232,
+            "r": 226
+           },
+           "family": "Consolas",
+           "sizePx": 14,
+           "text": "defer conv.Close()",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": false
+      }
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 404,
+       "x": 64,
+       "y": 453
+      },
+      "children": [
+       {
+        "box": {
+         "h": 74,
+         "w": 288,
+         "x": 64,
+         "y": 453
+        },
+        "id": "s2-d2e7bfc3-t",
+        "kind": "text",
+        "name": "step",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          56,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "Navigate",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 40,
+         "w": 40,
+         "x": 188,
+         "y": 453
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 241,
+          "g": 102,
+          "r": 99
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d2e7bfc3-pb",
+        "kind": "shape",
+        "name": "step-pb",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shape": "ellipse",
+        "text": {
+         "anchor": "ctr",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "1",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": false
+        }
+       },
+       {
+        "box": {
+         "h": 2,
+         "w": 232,
+         "x": 236,
+         "y": 472
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 210,
+          "r": 199
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d2e7bfc3-pa",
+        "kind": "shape",
+        "name": "step-pa",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-d2e7bfc3-g",
+      "kind": "group",
+      "name": "step",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 404,
+       "x": 352,
+       "y": 453
+      },
+      "children": [
+       {
+        "box": {
+         "h": 74,
+         "w": 288,
+         "x": 352,
+         "y": 453
+        },
+        "id": "s2-d3e7c156-t",
+        "kind": "text",
+        "name": "step",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          56,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "Normalize",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 40,
+         "w": 40,
+         "x": 476,
+         "y": 453
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 241,
+          "g": 102,
+          "r": 99
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d3e7c156-pb",
+        "kind": "shape",
+        "name": "step-pb",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shape": "ellipse",
+        "text": {
+         "anchor": "ctr",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "2",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": false
+        }
+       },
+       {
+        "box": {
+         "h": 2,
+         "w": 232,
+         "x": 524,
+         "y": 472
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 210,
+          "r": 199
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d3e7c156-pa",
+        "kind": "shape",
+        "name": "step-pa",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-d3e7c156-g",
+      "kind": "group",
+      "name": "step",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 404,
+       "x": 640,
+       "y": 453
+      },
+      "children": [
+       {
+        "box": {
+         "h": 74,
+         "w": 288,
+         "x": 640,
+         "y": 453
+        },
+        "id": "s2-d4e7c2e9-t",
+        "kind": "text",
+        "name": "step",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          56,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "Extract",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 40,
+         "w": 40,
+         "x": 764,
+         "y": 453
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 241,
+          "g": 102,
+          "r": 99
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d4e7c2e9-pb",
+        "kind": "shape",
+        "name": "step-pb",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shape": "ellipse",
+        "text": {
+         "anchor": "ctr",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "3",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": false
+        }
+       },
+       {
+        "box": {
+         "h": 2,
+         "w": 232,
+         "x": 812,
+         "y": 472
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 210,
+          "r": 199
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d4e7c2e9-pa",
+        "kind": "shape",
+        "name": "step-pa",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-d4e7c2e9-g",
+      "kind": "group",
+      "name": "step",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 288,
+       "x": 928,
+       "y": 453
+      },
+      "children": [
+       {
+        "box": {
+         "h": 74,
+         "w": 288,
+         "x": 928,
+         "y": 453
+        },
+        "id": "s2-d5e7c47c-t",
+        "kind": "text",
+        "name": "step",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          56,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 42,
+              "g": 23,
+              "r": 15
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "Package",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 40,
+         "w": 40,
+         "x": 1052,
+         "y": 453
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 241,
+          "g": 102,
+          "r": 99
+         },
+         "kind": "solid"
+        },
+        "id": "s2-d5e7c47c-pb",
+        "kind": "shape",
+        "name": "step-pb",
+        "opacity": 1,
+        "radius": [
+         20,
+         20,
+         20,
+         20
+        ],
+        "shape": "ellipse",
+        "text": {
+         "anchor": "ctr",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "4",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": false
+        }
+       }
+      ],
+      "id": "s2-d5e7c47c-g",
+      "kind": "group",
+      "name": "step",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 14,
+       "w": 55.359,
+       "x": 64,
+       "y": 682
+      },
+      "id": "s2-aa4738d0-t",
+      "kind": "text",
+      "name": "span",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 11,
+         "descentPx": 3,
+         "lineHeightPx": 14,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 184,
+            "g": 163,
+            "r": 148
+           },
+           "family": "Arial",
+           "sizePx": 12,
+           "text": "htmltopptx",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 14,
+       "w": 23.359,
+       "x": 1192.641,
+       "y": 682
+      },
+      "id": "s2-ad473d89-t",
+      "kind": "text",
+      "name": "span",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 11,
+         "descentPx": 3,
+         "lineHeightPx": 14,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 184,
+            "g": 163,
+            "r": 148
+           },
+           "family": "Arial",
+           "sizePx": 12,
+           "text": "2 / 2",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\modern.html"
+   }
+  ],
+  "width": 1280
+ }
+}
