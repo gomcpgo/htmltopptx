@@ -1377,17 +1377,19 @@
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
-<a:off x="800100" y="3476625"/>
-<a:ext cx="3124200" cy="9525"/>
+<a:off x="800100" y="3481388"/>
+<a:ext cx="3124200" cy="0"/>
 </a:xfrm>
-<a:prstGeom prst="rect">
+<a:prstGeom prst="line">
 <a:avLst/>
 </a:prstGeom>
+<a:ln w="9525" cap="flat">
 <a:solidFill>
 <a:srgbClr val="CBD5E1"/>
 </a:solidFill>
-<a:ln>
-<a:noFill/>
+<a:custDash>
+<a:ds d="300000" sp="200000"/>
+</a:custDash>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1740,17 +1742,19 @@
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
-<a:off x="4533900" y="3476625"/>
-<a:ext cx="3124200" cy="9525"/>
+<a:off x="4533900" y="3481388"/>
+<a:ext cx="3124200" cy="0"/>
 </a:xfrm>
-<a:prstGeom prst="rect">
+<a:prstGeom prst="line">
 <a:avLst/>
 </a:prstGeom>
+<a:ln w="9525" cap="flat">
 <a:solidFill>
 <a:srgbClr val="CBD5E1"/>
 </a:solidFill>
-<a:ln>
-<a:noFill/>
+<a:custDash>
+<a:ds d="300000" sp="200000"/>
+</a:custDash>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2046,17 +2050,19 @@
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
-<a:off x="8267700" y="3476625"/>
-<a:ext cx="3124200" cy="9525"/>
+<a:off x="8267700" y="3481388"/>
+<a:ext cx="3124200" cy="0"/>
 </a:xfrm>
-<a:prstGeom prst="rect">
+<a:prstGeom prst="line">
 <a:avLst/>
 </a:prstGeom>
+<a:ln w="9525" cap="flat">
 <a:solidFill>
 <a:srgbClr val="CBD5E1"/>
 </a:solidFill>
-<a:ln>
-<a:noFill/>
+<a:custDash>
+<a:ds d="300000" sp="200000"/>
+</a:custDash>
 </a:ln>
 </p:spPr>
 </p:sp>

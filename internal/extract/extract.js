@@ -394,7 +394,7 @@
     return { r, ellipse };
   }
 
-  const DASH = { solid: 'solid', dashed: 'dash', dotted: 'dot' };
+  const DASH = { solid: 'solid', dashed: 'dash', dotted: 'dot', double: 'double' };
 
   // decoration reads fill, border, radius and shadow from a computed style.
   // el/which are used for warnings only.
@@ -438,7 +438,10 @@
       const color = parseColor(cs['border' + s + 'Color']);
       const vis = width > 0 && style !== 'none' && style !== 'hidden' && color.a > 0.003;
       if (vis && !DASH[style]) warn('W_BORDER_STYLE', el, `border-style ${style} is drawn as a solid line`);
-      sides.push(vis ? { width, color, dash: DASH[style] || 'solid' } : { width: 0, color: { r: 0, g: 0, b: 0, a: 0 }, dash: 'solid' });
+      // A double border thinner than 3 CSS px has no room for two lines and a gap.
+      let dash = DASH[style] || 'solid';
+      if (dash === 'double' && px(cs['border' + s + 'Width']) < 3) dash = 'solid';
+      sides.push(vis ? { width, color, dash } : { width: 0, color: { r: 0, g: 0, b: 0, a: 0 }, dash: 'solid' });
       any = any || vis;
     }
     if (any) {
@@ -1306,7 +1309,9 @@
     const width = px(cs['border' + s + 'Width']) * L;
     const color = parseColor(cs['border' + s + 'Color']);
     if (!(width > 0) || style === 'none' || style === 'hidden' || color.a <= 0.003) return null;
-    return { width, color, dash: DASH[style] || 'solid' };
+    let dash = DASH[style] || 'solid';
+    if (dash === 'double' && px(cs['border' + s + 'Width']) < 3) dash = 'solid';
+    return { width, color, dash };
   }
 
   function tableNode(el, cs, ctx, box) {
