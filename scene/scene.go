@@ -202,9 +202,12 @@ type Para struct {
 	SpaceAfter   float64 `json:"spaceAfter,omitempty"`
 	IndentPx     float64 `json:"indentPx,omitempty"`     // first-line indent relative to MarginLeftPx (negative = hanging)
 	MarginLeftPx float64 `json:"marginLeftPx,omitempty"` // left margin of the text
-	Level        int     `json:"level,omitempty"`
-	Bullet       *Bullet `json:"bullet,omitempty"`
-	Runs         []Run   `json:"runs"`
+	// TabSizePx is the distance between tab stops (CSS tab-size) for
+	// paragraphs whose runs keep tab characters (white-space: pre*).
+	TabSizePx float64 `json:"tabSizePx,omitempty"`
+	Level     int     `json:"level,omitempty"`
+	Bullet    *Bullet `json:"bullet,omitempty"`
+	Runs      []Run   `json:"runs"`
 	// Lines is the text of each visual line as Chrome wrapped it. It is
 	// recorded only for wrapped multi-line paragraphs and is used only with
 	// TextWrap=PreserveLines.

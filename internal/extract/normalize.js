@@ -55,6 +55,46 @@
     return rest === '' ? out : null;
   }
 
+  // notesText reads speaker notes the same way whether the author hid them
+  // or not (innerText would collapse line breaks only in a rendered element).
+  // Line breaks in the source, <br> and block boundaries become line breaks.
+  // Other white space collapses to one space and each line is trimmed, except
+  // inside white-space: pre / pre-wrap / break-spaces. Elements that are
+  // display: none inside the notes (script, style, hidden parts) are skipped.
+  const KEEP = '\uE000'; // a preserved space, until the lines are trimmed
+  const EDGE = '\u0001'; // a block boundary: one line break, absorbing the white space around it
+  function notesText(root) {
+    let out = '';
+    const walk = (el) => {
+      for (let n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) {
+          const ws = getComputedStyle(el).whiteSpace;
+          let t = n.nodeValue.replace(/\r\n?/g, '\n');
+          if (/^(pre|pre-wrap|break-spaces)$/.test(ws)) t = t.replace(/[ \t]/g, KEEP);
+          else t = t.replace(/[ \t\f]+/g, ' ');
+          out += t;
+          continue;
+        }
+        if (n.nodeType !== 1) continue;
+        if (n.localName === 'br') { out += '\n'; continue; }
+        const d = getComputedStyle(n).display;
+        if (d === 'none') continue;
+        const block = !d.startsWith('inline') && d !== 'contents';
+        if (block) out += EDGE;
+        walk(n);
+        if (block) out += EDGE;
+      }
+    };
+    walk(root);
+    return out
+      .replace(/[ \n]*\u0001[\u0001 \n]*/g, '\n')
+      .split('\n')
+      .map((l) => l.trim().replaceAll(KEEP, ' '))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
   function hasDeco(cs) {
     if (cs.backgroundImage !== 'none') return true;
     if (!/rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\)|^transparent$/.test(cs.backgroundColor)) return true;
@@ -121,7 +161,7 @@
         try {
           els = Array.from((mode === 'page' ? document : root).querySelectorAll(o.notes));
         } catch (e) { /* invalid selector: no notes */ }
-        text = els.map((e) => (e.innerText || '').trim()).filter(Boolean).join('\n');
+        text = els.map(notesText).filter(Boolean).join('\n');
         els.forEach((e) => e.setAttribute('data-h2p-skip', ''));
       }
       notes.push(text);

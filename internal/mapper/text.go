@@ -277,6 +277,9 @@ func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
 	if p.RTL {
 		attrs = append(attrs, "rtl", "1")
 	}
+	if p.TabSizePx > 0 {
+		attrs = append(attrs, "defTabSz", itoa(m.emu(p.TabSizePx)))
+	}
 	b.Open("a:pPr", attrs...)
 	spc := func(tag string, px float64) {
 		if px > 0 {
