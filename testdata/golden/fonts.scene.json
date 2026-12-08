@@ -1,0 +1,439 @@
+{
+ "platform": "windows",
+ "warnings": [],
+ "scene": {
+  "height": 720,
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 32,
+       "w": 1200,
+       "x": 40,
+       "y": 40
+      },
+      "id": "s1-76f0818a-t",
+      "kind": "text",
+      "name": "f-helvetica",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 25,
+         "descentPx": 6,
+         "lineHeightPx": 32,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 28,
+           "text": "Helvetica is an alias on Windows",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 31,
+       "w": 1200,
+       "x": 40,
+       "y": 86
+      },
+      "id": "s1-75f07ff7-t",
+      "kind": "text",
+      "name": "f-courier",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 23,
+         "descentPx": 8,
+         "lineHeightPx": 31,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 28,
+           "text": "Courier is an alias on Windows",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 40,
+       "w": 1200,
+       "x": 40,
+       "y": 131
+      },
+      "id": "s1-74f07e64-t",
+      "kind": "text",
+      "name": "f-arial-900",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 31,
+         "descentPx": 9,
+         "lineHeightPx": 40,
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "face": "Arial Black",
+           "family": "Arial",
+           "sizePx": 28,
+           "text": "Arial at weight 900",
+           "weight": 900
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 32,
+       "w": 1200,
+       "x": 40,
+       "y": 185
+      },
+      "id": "s1-73f07cd1-t",
+      "kind": "text",
+      "name": "f-arial-300",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 25,
+         "descentPx": 6,
+         "lineHeightPx": 32,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "face": "Arial",
+           "family": "Arial",
+           "sizePx": 28,
+           "text": "Arial at weight 300",
+           "weight": 300
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1200,
+       "x": 40,
+       "y": 231
+      },
+      "id": "s1-72f07b3e-t",
+      "kind": "text",
+      "name": "f-segoe-300",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 30,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "face": "Segoe UI Light",
+           "family": "Segoe UI",
+           "sizePx": 28,
+           "text": "Segoe UI at weight 300",
+           "weight": 300
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1200,
+       "x": 40,
+       "y": 282
+      },
+      "id": "s1-71f079ab-t",
+      "kind": "text",
+      "name": "f-segoe-600",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 30,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "face": "Segoe UI Semibold",
+           "family": "Segoe UI",
+           "sizePx": 28,
+           "text": "Segoe UI at weight 600",
+           "weight": 600
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1200,
+       "x": 40,
+       "y": 333
+      },
+      "id": "s1-70f07818-t",
+      "kind": "text",
+      "name": "f-segoe-700",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 30,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Segoe UI",
+           "sizePx": 28,
+           "text": "Segoe UI at weight 700",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 32,
+       "w": 1200,
+       "x": 40,
+       "y": 384
+      },
+      "id": "s1-6ff07685-t",
+      "kind": "text",
+      "name": "f-serif",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 25,
+         "descentPx": 6,
+         "lineHeightPx": 32,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Times New Roman",
+           "sizePx": 28,
+           "text": "The generic serif family",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\fonts.html"
+   }
+  ],
+  "width": 1280
+ }
+}

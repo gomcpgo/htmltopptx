@@ -237,6 +237,13 @@ type Run struct {
 	Text    string `json:"text,omitempty"`
 	Family  string `json:"family,omitempty"`
 	WebFont bool   `json:"webFont,omitempty"`
+	// Face is the font Chrome drew the run with when Weight is not 400 or 700
+	// (or the run sets font-stretch) and that font is known. It is either a
+	// family of its own for that weight, such as "Arial Black" or "Segoe UI
+	// Semibold", written as the typeface with bold off, or Family itself
+	// when Chrome drew Family's regular or bold face, as PowerPoint will.
+	// Empty when the weight can only be approximated.
+	Face string `json:"face,omitempty"`
 	// EAFamily and CSFamily are the fonts Chrome used for East Asian and
 	// complex-script (Arabic, Hebrew, Indic, Thai) characters in the run.
 	// Empty when the run has none or the font is unknown.

@@ -390,10 +390,17 @@ func (st *slideState) typeface(r *scene.Run) (string, bool) {
 		bold = weight >= 600
 	}
 	name, weightMapped := lookupFont(m.fontMap, r.Family, weight)
-	if weightMapped {
+	switch {
+	case weightMapped:
 		bold = false
-	} else if weight > 0 && weight != 400 && weight != 700 {
-		key := strings.ToLower(r.Family)
+	case r.Face != "" && !strings.EqualFold(r.Face, r.Family):
+		// A face that is a family of its own (Arial Black, Segoe UI Light).
+		name, _ = lookupFont(m.fontMap, r.Face, 0)
+		bold = false
+	case r.Face != "":
+		// Chrome drew Family's regular or bold face, as PowerPoint will.
+	case weight > 0 && weight != 400 && weight != 700:
+		key := strings.ToLower(r.Family) + ":" + strconv.Itoa(weight)
 		if !m.warned[key] {
 			m.warned[key] = true
 			st.warn("W_FONT_WEIGHT", "", "font \""+r.Family+"\" is used at weight "+strconv.Itoa(weight)+
