@@ -112,6 +112,7 @@ func TestBuiltinDeck(t *testing.T) {
 		`</p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId r:id="`,
 		`<p:sldSz cx="12192000" cy="6858000"/>`,
 		`<p:embeddedFontLst><p:embeddedFont><p:font typeface="Test Sans"/><p:regular r:id="`,
+		` embedTrueTypeFonts="1">`, // PowerPoint ignores the font list without it
 	} {
 		if !strings.Contains(pres, want) {
 			t.Errorf("presentation.xml lacks %s\n%s", want, pres)
@@ -186,6 +187,8 @@ func TestTemplateRoundTrip(t *testing.T) {
 	// Pretend it is a .potx with a section list and a custom show.
 	tpl.Overrides["ppt/presentation.xml"] = ctPml + "template.main+xml"
 	x := string(tpl.Parts["ppt/presentation.xml"])
+	// A template that turned embedding off must have it turned back on.
+	x = strings.Replace(x, `embedTrueTypeFonts="1"`, `embedTrueTypeFonts='0'`, 1)
 	x = strings.Replace(x, "<p:defaultTextStyle>",
 		`<p:custShowLst><p:custShow name="s" id="0"><p:sldLst><p:sld r:id="rId6"/></p:sldLst></p:custShow></p:custShowLst><p:defaultTextStyle>`, 1)
 	x = strings.Replace(x, "</p:presentation>",
@@ -227,6 +230,9 @@ func TestTemplateRoundTrip(t *testing.T) {
 	}
 	if strings.Count(pres, "<p:embeddedFont>") != 2 || strings.Count(pres, "<p:embeddedFontLst>") != 1 {
 		t.Errorf("embedded fonts not merged: %s", pres)
+	}
+	if strings.Count(pres, "embedTrueTypeFonts") != 1 || !strings.Contains(pres, ` embedTrueTypeFonts="1"`) {
+		t.Errorf("embedTrueTypeFonts not turned on: %s", pres[:200])
 	}
 	if p.Overrides["ppt/presentation.xml"] != CTPresentation {
 		t.Error("main content type not forced to presentation")

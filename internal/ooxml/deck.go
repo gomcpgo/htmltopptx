@@ -64,6 +64,8 @@ var (
 	reAttrCy      = regexp.MustCompile(`\bcy="(\d+)"`)
 	reLayoutType  = regexp.MustCompile(`<p:sldLayout\b[^>]*\btype="([^"]*)"`)
 	reCSldName    = regexp.MustCompile(`<p:cSld\b[^>]*\bname="([^"]*)"`)
+	rePresRoot    = regexp.MustCompile(`<p:presentation\b[^>]*>`)
+	reEmbedTTAttr = regexp.MustCompile(`\sembedTrueTypeFonts\s*=\s*("[^"]*"|'[^']*')`)
 )
 
 // NewDeck prepares base for slide injection. Existing slides are dropped.
@@ -392,6 +394,19 @@ func (d *Deck) WriteZip(w io.Writer) error {
 			}
 			x = x[:loc[1]] + "<p:embeddedFontLst>" + b.String() + end + x[loc[1]:]
 		}
+		// PowerPoint ignores <p:embeddedFontLst> unless the presentation
+		// says it embeds TrueType fonts.
+		loc := rePresRoot.FindStringIndex(x)
+		if loc == nil {
+			return errors.New("ooxml: presentation.xml has no <p:presentation> element")
+		}
+		root := x[loc[0]:loc[1]]
+		if reEmbedTTAttr.MatchString(root) {
+			root = reEmbedTTAttr.ReplaceAllLiteralString(root, ` embedTrueTypeFonts="1"`)
+		} else {
+			root = strings.TrimSuffix(root, ">") + ` embedTrueTypeFonts="1">`
+		}
+		x = x[:loc[0]] + root + x[loc[1]:]
 	}
 
 	d.pkg.Parts[d.presPath] = []byte(x)

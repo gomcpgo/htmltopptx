@@ -318,6 +318,7 @@ func TestWriteEmbedFonts(t *testing.T) {
 	p := parts(t, buf.Bytes())
 	pres := string(p.Parts["ppt/presentation.xml"])
 	if !strings.Contains(pres, `<p:embeddedFontLst><p:embeddedFont><p:font typeface="Test Sans"/><p:regular r:id="`) ||
+		!strings.Contains(pres, ` embedTrueTypeFonts="1"`) ||
 		!strings.Contains(pres, `<p:bold r:id="`) || strings.Contains(pres, "<p:italic") {
 		t.Errorf("embedded font list: %s", pres)
 	}
@@ -343,7 +344,7 @@ func TestWriteEmbedFonts(t *testing.T) {
 
 	// Without the option nothing is embedded.
 	out, _ := writeBytes(t, deck, WriteOptions{})
-	if strings.Contains(string(parts(t, out).Parts["ppt/presentation.xml"]), "embeddedFont") {
+	if strings.Contains(string(parts(t, out).Parts["ppt/presentation.xml"]), "embed") {
 		t.Error("fonts embedded without EmbedFonts")
 	}
 }
