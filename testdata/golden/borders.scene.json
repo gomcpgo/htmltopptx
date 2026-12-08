@@ -1,0 +1,746 @@
+{
+ "platform": "windows",
+ "warnings": [
+  {
+   "code": "W_BORDER_STYLE",
+   "slide": 1,
+   "element": "div#b-groove",
+   "message": "border-style groove is drawn as a solid line"
+  }
+ ],
+ "scene": {
+  "height": 720,
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 138,
+        "g": 58,
+        "r": 30
+       },
+       "dash": "double",
+       "width": 6
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 40,
+       "y": 40
+      },
+      "id": "s1-d4a62758",
+      "kind": "shape",
+      "name": "b-double",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        22,
+        22,
+        22,
+        22
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "double",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 138,
+        "g": 58,
+        "r": 30
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 332,
+       "y": 40
+      },
+      "id": "s1-d7a62c11",
+      "kind": "shape",
+      "name": "b-thin-double",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        18,
+        18,
+        18,
+        18
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "thin double",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 28,
+        "g": 28,
+        "r": 185
+       },
+       "dash": "dash",
+       "width": 4
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 624,
+       "y": 40
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 242,
+        "g": 242,
+        "r": 254
+       },
+       "kind": "solid"
+      },
+      "id": "s1-d6a62a7e",
+      "kind": "shape",
+      "name": "b-dashed",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        20,
+        20,
+        20,
+        20
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "dashed",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 87,
+        "g": 120,
+        "r": 4
+       },
+       "dash": "dot",
+       "width": 6
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 916,
+       "y": 40
+      },
+      "id": "s1-d9a62f37",
+      "kind": "shape",
+      "name": "b-dotted",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        22,
+        22,
+        22,
+        22
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "dotted",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 51,
+        "g": 51,
+        "r": 51
+       },
+       "dash": "dash",
+       "width": 3
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 40,
+       "y": 212
+      },
+      "id": "s1-d8a62da4",
+      "kind": "shape",
+      "name": "b-dashed-round",
+      "opacity": 1,
+      "radius": [
+       16,
+       16,
+       16,
+       16
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        19,
+        19,
+        19,
+        19
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "dashed round",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 0,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "sides": [
+        {
+         "color": {
+          "a": 1,
+          "b": 139,
+          "g": 116,
+          "r": 100
+         },
+         "dash": "dot",
+         "width": 3
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        }
+       ]
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 332,
+       "y": 212
+      },
+      "id": "s1-dba6325d",
+      "kind": "shape",
+      "name": "b-dotted-top",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        16,
+        19,
+        16,
+        16
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "dotted top",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 0,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "sides": [
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 1,
+          "b": 139,
+          "g": 116,
+          "r": 100
+         },
+         "dash": "dash",
+         "width": 1
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        }
+       ]
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 624,
+       "y": 212
+      },
+      "id": "s1-daa630ca",
+      "kind": "shape",
+      "name": "b-dashed-bottom",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        16,
+        16,
+        16,
+        17
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "dashed bottom",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 153,
+        "g": 153,
+        "r": 153
+       },
+       "dash": "solid",
+       "width": 6
+      },
+      "box": {
+       "h": 140,
+       "w": 260,
+       "x": 916,
+       "y": 212
+      },
+      "id": "s1-cda61c53",
+      "kind": "shape",
+      "name": "b-groove",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        22,
+        22,
+        22,
+        22
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "groove",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 47,
+       "w": 260,
+       "x": 40,
+       "y": 392
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 235,
+        "g": 99,
+        "r": 37
+       },
+       "kind": "solid"
+      },
+      "id": "s1-3ce050c0",
+      "kind": "shape",
+      "name": "b-link",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        12,
+        12,
+        12,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 18,
+         "descentPx": 4,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 255,
+            "g": 255,
+            "r": 255
+           },
+           "family": "Arial",
+           "link": "https://example.com/start",
+           "sizePx": 20,
+           "text": "Block link button",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 23,
+       "w": 1200,
+       "x": 40,
+       "y": 459
+      },
+      "id": "s1-74f07e64-t",
+      "kind": "text",
+      "name": "b-inline",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 18,
+         "descentPx": 4,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": "Read ",
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 238,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "link": "https://example.com/docs",
+           "sizePx": 20,
+           "text": "the docs",
+           "underline": true,
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": " first.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\borders.html"
+   }
+  ],
+  "width": 1280
+ }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Border styles and links that must stay native. borders_test.go looks the
+  elements up by id.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  .g { display: grid; grid-template-columns: repeat(4, 260px); gap: 32px; }
+  .c { height: 140px; font-size: 18px; padding: 16px; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <div class="g">
+    <div class="c" id="b-double" style="border: 6px double #1e3a8a">double</div>
+    <div class="c" id="b-thin-double" style="border: 2px double #1e3a8a">thin double</div>
+    <div class="c" id="b-dashed" style="border: 4px dashed #b91c1c; background: #fef2f2">dashed</div>
+    <div class="c" id="b-dotted" style="border: 6px dotted #047857">dotted</div>
+    <div class="c" id="b-dashed-round" style="border: 3px dashed #333; border-radius: 16px">dashed round</div>
+    <div class="c" id="b-dotted-top" style="border-top: 3px dotted #64748b">dotted top</div>
+    <div class="c" id="b-dashed-bottom" style="border-bottom: 1px dashed #64748b">dashed bottom</div>
+    <div class="c" id="b-groove" style="border: 6px groove #999">groove</div>
+  </div>
+  <a id="b-link" href="https://example.com/start" style="display: block; width: 260px; margin-top: 40px; padding: 12px; background: #2563eb; color: #fff; text-decoration: none; font-size: 20px">Block link button</a>
+  <p id="b-inline" style="font-size: 20px">Read <a href="https://example.com/docs">the docs</a> first.</p>
+</section>
+</body>
+</html>

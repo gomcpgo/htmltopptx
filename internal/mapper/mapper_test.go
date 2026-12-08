@@ -127,7 +127,8 @@ func TestShapeFillBorderShadow(t *testing.T) {
 		`<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 8333"/>`,
 		// fill alpha 0.5 * opacity 0.5
 		`<a:solidFill><a:srgbClr val="12ABEF"><a:alpha val="25000"/></a:srgbClr></a:solidFill>`,
-		`<a:ln w="38100"><a:solidFill><a:srgbClr val="000000"><a:alpha val="50000"/></a:srgbClr></a:solidFill><a:prstDash val="dash"/></a:ln>`,
+		// Chrome's 2:1 dashes, the gap fitted to the 570.3 px outline (48 dashes).
+		`<a:ln w="38100" cap="flat"><a:solidFill><a:srgbClr val="000000"><a:alpha val="50000"/></a:srgbClr></a:solidFill><a:custDash><a:ds d="200000" sp="97014"/></a:custDash></a:ln>`,
 		`<a:outerShdw blurRad="190500" dist="95250" dir="5400000" algn="ctr" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="20000"/>`,
 	)
 	wantNot(t, x, "txBody", `txBox="1"`)
@@ -482,7 +483,7 @@ func TestTable(t *testing.T) {
 		`<a:tbl><a:tblPr/><a:tblGrid><a:gridCol w="952500"/><a:gridCol w="1905000"/></a:tblGrid><a:tr h="381000"><a:tc gridSpan="2"><a:txBody><a:bodyPr/><a:lstStyle/><a:p>`,
 		`<a:tcPr marL="76200" marR="76200" marT="38100" marB="38100" anchor="ctr"><a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR>`+
 			`<a:lnT w="9525" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:prstDash val="solid"/></a:lnT>`+
-			`<a:lnB w="19050" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:prstDash val="sysDot"/></a:lnB>`+
+			`<a:lnB w="19050" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:custDash><a:ds d="100000" sp="100000"/></a:custDash></a:lnB>`+
 			`<a:solidFill><a:srgbClr val="FF0000"/></a:solidFill></a:tcPr></a:tc>`,
 		`<a:tc hMerge="1"><a:txBody><a:bodyPr/><a:lstStyle/><a:p/></a:txBody>`,
 	)
@@ -607,4 +608,109 @@ func TestRTLParagraph(t *testing.T) {
 	if strings.Contains(x, `rtl="1"`) {
 		t.Error("left-to-right paragraph got rtl=1")
 	}
+}
+
+// Dash counts measured in Chrome for a border side of length L: each side
+// starts and ends with a dash, and the gaps stretch to fit.
+func TestDashFitMatchesChrome(t *testing.T) {
+	for _, c := range []struct {
+		style string
+		w, l  float64
+		n     float64
+	}{
+		{scene.DashDash, 1, 1000, 200}, {scene.DashDash, 2, 301, 31}, {scene.DashDash, 3, 1000, 111},
+		{scene.DashDash, 4, 997, 83}, {scene.DashDash, 10, 1000, 34}, {scene.DashDash, 10, 301, 10},
+		{scene.DashDash, 16, 301, 7},
+		{scene.DashDot, 2, 1000, 251}, {scene.DashDot, 4, 1000, 126}, {scene.DashDot, 4, 997, 125},
+		{scene.DashDot, 10, 301, 16}, {scene.DashDot, 16, 1000, 32},
+	} {
+		d, g, _ := dashPattern(c.style, c.w)
+		g = fitGap(c.l, d, g, false)
+		if n := (c.l + g) / (d + g); math.Abs(n-c.n) > 1e-6 {
+			t.Errorf("%s w=%v L=%v: %.3f dashes, Chrome draws %v", c.style, c.w, c.l, n, c.n)
+		}
+	}
+	// A closed outline holds as many gaps as dashes.
+	if g := fitGap(570, 8, 4, true); math.Abs(48*(8+g)-570) > 1e-9 {
+		t.Errorf("closed fit: gap %v", g)
+	}
+}
+
+func TestDashedAndDottedBorders(t *testing.T) {
+	box := scene.Rect{X: 10, Y: 20, W: 300, H: 100}
+	node := func(b *scene.Border) scene.Node {
+		return scene.Node{Kind: scene.KindShape, Name: "b", Box: box, Fill: solidFill(red), Border: b}
+	}
+	// A dashed square box: one line per side over the whole side, so each
+	// corner gets a dash as in Chrome. Top: 25 dashes of 8 px, gaps 4.1667.
+	// Left: 9 dashes, gaps 3.5.
+	x, _ := render(t, Options{K: 9525}, node(&scene.Border{Width: 4, Color: black, Dash: scene.DashDash}))
+	want(t, x, `<p:grpSp>`,
+		`name="b border-top"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="95250" y="209550"/><a:ext cx="2857500" cy="0"/></a:xfrm><a:prstGeom prst="line">`,
+		`<a:ln w="38100" cap="flat"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:custDash><a:ds d="200000" sp="104167"/></a:custDash></a:ln>`,
+		`<a:off x="114300" y="190500"/><a:ext cx="0" cy="952500"/>`,
+		`<a:custDash><a:ds d="200000" sp="87500"/></a:custDash>`)
+	if strings.Count(x, `prst="line"`) != 4 {
+		t.Errorf("want 4 side lines, got %d", strings.Count(x, `prst="line"`))
+	}
+
+	// Dotted from 3 px: round caps on a near-zero dash. The line starts w/2 in,
+	// so the first dot sits inside the box, and ends half a gap after the
+	// last dot (PowerPoint drops a dot exactly at the end): 300-4+2 px.
+	x, _ = render(t, Options{K: 9525}, node(&scene.Border{Width: 4, Color: black, Dash: scene.DashDot}))
+	want(t, x, `<a:off x="114300" y="209550"/><a:ext cx="2838450" cy="0"/>`,
+		`<a:ln w="38100" cap="rnd"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:custDash><a:ds d="1" sp="100000"/></a:custDash></a:ln>`)
+
+	// Only the top side dashed (2 px: 3w dashes, 2w gaps; 30 dashes).
+	x, _ = render(t, Options{K: 9525}, node(&scene.Border{Sides: &[4]scene.BorderSide{{Width: 2, Color: black, Dash: scene.DashDash}, {}, {}, {}}}))
+	want(t, x, `name="b border-top"`, `<a:off x="95250" y="200025"/><a:ext cx="2857500" cy="0"/>`,
+		`<a:custDash><a:ds d="300000" sp="206897"/></a:custDash>`)
+	wantNot(t, x, "border-bottom", "border-left", "border-right")
+
+	// Rounded or rotated boxes keep one outline, fitted to its length.
+	rounded := node(&scene.Border{Width: 4, Color: black, Dash: scene.DashDash})
+	rounded.Radius = [4]float64{12, 12, 12, 12}
+	x, _ = render(t, Options{K: 9525}, rounded)
+	want(t, x, `prst="roundRect"`, `<a:ln w="38100" cap="flat">`, `<a:custDash><a:ds d="200000" sp=`)
+	wantNot(t, x, `prst="line"`, `<a:miter`)
+	rotated := node(&scene.Border{Width: 4, Color: black, Dash: scene.DashDash})
+	rotated.Rotate = 30
+	x, _ = render(t, Options{K: 9525}, rotated)
+	want(t, x, `<a:custDash><a:ds d="200000" sp=`, `<a:miter lim="800000"/>`)
+	wantNot(t, x, `prst="line"`)
+}
+
+func TestDoubleBorders(t *testing.T) {
+	box := scene.Rect{X: 10, Y: 20, W: 300, H: 100}
+	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Name: "d", Box: box,
+		Border: &scene.Border{Width: 6, Color: black, Dash: scene.DashDouble}})
+	want(t, x, `<a:ln w="57150" cmpd="dbl"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:miter lim="800000"/></a:ln>`)
+
+	// A double side on its own is two bands, each a third of the width.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindShape, Name: "d", Box: box,
+		Border: &scene.Border{Sides: &[4]scene.BorderSide{{Width: 6, Color: black, Dash: scene.DashDouble}, {}, {}, {}}}})
+	want(t, x, `name="d border-top"`, `<a:off x="95250" y="190500"/><a:ext cx="2857500" cy="19050"/>`,
+		`name="d border-top-inner"`, `<a:off x="95250" y="228600"/><a:ext cx="2857500" cy="19050"/>`)
+}
+
+func TestWholeTextLinkGoesOnTheShape(t *testing.T) {
+	const url = "https://example.com"
+	run := func(s, link string) scene.Run {
+		return scene.Run{Text: s, SizePx: 16, Color: black, Link: link}
+	}
+	block := scene.Node{Kind: scene.KindShape, Name: "btn", Box: scene.Rect{W: 200, H: 40}, Fill: solidFill(red),
+		Text: textBody(true, run("Block ", url), run("link", url))}
+	x, _ := render(t, Options{K: 9525}, block)
+	want(t, x, `<p:cNvPr id="2" name="btn"><a:hlinkClick r:id="rIdL1"/></p:cNvPr>`)
+	if strings.Count(x, "hlinkClick") != 1 {
+		t.Errorf("run-level links left on a whole-text link:\n%s", x)
+	}
+	if block.Text.Paras[0].Runs[0].Link != url {
+		t.Error("the scene was modified")
+	}
+
+	// A link on part of the text stays on its run.
+	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "p", Box: scene.Rect{W: 200, H: 40},
+		Text: textBody(true, run("Read ", ""), run("more", url))})
+	want(t, x, `<p:cNvPr id="2" name="p"/>`, `<a:hlinkClick r:id="rIdL1"><a:extLst>`)
 }

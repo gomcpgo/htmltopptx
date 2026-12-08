@@ -140,11 +140,13 @@ type Image struct {
 	Alt   string     `json:"alt,omitempty"`
 }
 
-// Dash styles.
+// Dash styles. Dashes and dots follow Chrome's pattern for the border width;
+// a double line is two lines, each a third of the width.
 const (
-	DashSolid = "solid"
-	DashDash  = "dash"
-	DashDot   = "dot"
+	DashSolid  = "solid"
+	DashDash   = "dash"
+	DashDot    = "dot"
+	DashDouble = "double"
 )
 
 // BorderSide is one edge of a border.

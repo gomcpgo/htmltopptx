@@ -450,18 +450,90 @@ func (st *slideState) blip(b *ooxml.Builder, rid, svgRid string, opacity float64
 	b.Close("a:blip")
 }
 
-func (st *slideState) line(b *ooxml.Builder, width float64, c scene.RGBA, dash string, opacity float64) {
-	if width <= 0 || c.A <= 0 {
+// stroke describes an outline or border line.
+type stroke struct {
+	width  float64
+	color  scene.RGBA
+	dash   string  // scene.Dash*
+	length float64 // path length in px, to fit the dashes to; 0 = don't fit
+	closed bool    // the path is closed (a shape outline), not one border side
+	miter  bool    // square corners (rectangles), as CSS draws them
+}
+
+// dashPattern returns Chrome's dash and gap, in px, for a dashed or dotted
+// border of width w. round reports dots drawn as circles. Measured in
+// Chrome: dashes are 2w long with w gaps (3w and 2w below 3 px); dots are
+// w with w gaps, round from 3 px.
+func dashPattern(style string, w float64) (dash, gap float64, round bool) {
+	if style == scene.DashDot {
+		return w, w, w >= 3
+	}
+	if w < 3 {
+		return 3 * w, 2 * w, false
+	}
+	return 2 * w, w, false
+}
+
+// fitGap stretches or shrinks the gap so whole dashes fill length, as
+// Chrome does: an open line (one border side) starts and ends with a dash;
+// a closed path holds the same number of dashes and gaps.
+func fitGap(length, dash, gap float64, closed bool) float64 {
+	if length <= 0 || dash+gap <= 0 {
+		return gap
+	}
+	if closed {
+		n := math.Max(1, math.Round(length/(dash+gap)))
+		return math.Max(0, length/n-dash)
+	}
+	n := math.Round((length + gap) / (dash + gap))
+	if n < 2 {
+		return gap
+	}
+	return math.Max(0, (length-n*dash)/(n-1))
+}
+
+// strokeStyle returns the a:ln cap and compound attributes and the dash
+// element for s. DrawingML has no preset for Chrome's 2:1 dashes, so dashes
+// and dots are a custDash in percent of the line width. Round dots are a
+// near-zero dash with round caps: each cap adds w/2, so the pattern is the
+// dot plus the gap.
+func strokeStyle(s stroke) (cap, cmpd, dashXML string) {
+	cap, cmpd = "flat", "sng"
+	switch s.dash {
+	case scene.DashDouble:
+		cmpd = "dbl"
+	case scene.DashDash, scene.DashDot:
+		d, g, round := dashPattern(s.dash, s.width)
+		g = fitGap(s.length, d, g, s.closed)
+		pct := func(v float64) string { return itoa(int64(math.Round(v / s.width * 100000))) }
+		ds := pct(d)
+		if round {
+			cap, ds = "rnd", "1"
+		}
+		dashXML = `<a:custDash><a:ds d="` + ds + `" sp="` + pct(g) + `"/></a:custDash>`
+	}
+	return
+}
+
+func (st *slideState) line(b *ooxml.Builder, s stroke, opacity float64) {
+	if s.width <= 0 || s.color.A <= 0 {
 		b.Raw("<a:ln><a:noFill/></a:ln>")
 		return
 	}
-	b.Open("a:ln", "w", itoa(st.m.emu(width)))
-	solid(b, c, opacity)
-	switch dash {
-	case scene.DashDash:
-		b.Empty("a:prstDash", "val", "dash")
-	case scene.DashDot:
-		b.Empty("a:prstDash", "val", "sysDot")
+	cap, cmpd, dash := strokeStyle(s)
+	attrs := []string{"w", itoa(st.m.emu(s.width))}
+	if dash != "" {
+		attrs = append(attrs, "cap", cap)
+	}
+	if cmpd != "sng" {
+		attrs = append(attrs, "cmpd", cmpd)
+	}
+	b.Open("a:ln", attrs...)
+	solid(b, s.color, opacity)
+	b.Raw(dash)
+	if s.miter {
+		// PowerPoint rounds the outer corners of a thick outline otherwise.
+		b.Empty("a:miter", "lim", "800000")
 	}
 	b.Close("a:ln")
 }
@@ -554,6 +626,24 @@ func (g geom) TextInset() [4]float64 {
 		return [4]float64{d, d, d, d}
 	}
 	return [4]float64{}
+}
+
+// perimeter returns the length of the outline in px.
+func (g geom) perimeter() float64 {
+	if g.prst == "ellipse" {
+		a, b := g.w/2, g.h/2 // Ramanujan's approximation
+		return math.Pi * (3*(a+b) - math.Sqrt((3*a+b)*(a+3*b)))
+	}
+	p := 2 * (g.w + g.h)
+	r := g.r
+	if g.prst == "roundRect" {
+		d := g.adjPx(g.r[0])
+		r = [4]float64{d, d, d, d}
+	}
+	for _, v := range r {
+		p -= (2 - math.Pi/2) * v // a quarter circle instead of two straight legs
+	}
+	return p
 }
 
 // geometry writes the shape geometry. full forces a custom geometry whose
@@ -748,6 +838,18 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 	if !text && !filled && uniform == nil && sides == nil {
 		return 0
 	}
+	// Chrome dashes each side of a square box on its own, starting and
+	// ending with a dash, so every corner gets one. One outline can't do
+	// that (its pattern starts at the top-left corner and runs round), so
+	// such a box is drawn with one line per side. Rounded boxes are dashed
+	// as one path by Chrome too and keep their outline.
+	if uniform != nil && (uniform.Dash == scene.DashDash || uniform.Dash == scene.DashDot) &&
+		n.Rotate == 0 && (shadow == nil || filled) &&
+		resolveGeom(n.Box.W, n.Box.H, n.Radius, n.Shape).prst == "rect" {
+		s := scene.BorderSide{Width: uniform.Width, Color: uniform.Color, Dash: uniform.Dash}
+		sides = &[4]scene.BorderSide{s, s, s, s}
+		uniform = nil
+	}
 
 	main := func(cb *ooxml.Builder) {
 		// An image fill without text is a native picture.
@@ -778,8 +880,18 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 		if lay != nil {
 			full = !fitTextInsets(lay, g)
 		}
+		link := n.Link
+		if lay != nil && link == "" {
+			// A link around the whole text (a block link or button) goes on
+			// the shape: PowerPoint underlines every hyperlinked run, while
+			// the shape-level link leaves the runs as the page styled them.
+			if l := wholeLink(lay.paras); l != "" {
+				link = l
+				lay.paras = withoutLinks(lay.paras)
+			}
+		}
 		cb.Open("p:sp").Open("p:nvSpPr")
-		st.cNvPr(cb, nodeName(n), "", n.Link)
+		st.cNvPr(cb, nodeName(n), "", link)
 		if decorated {
 			cb.Raw("<p:cNvSpPr/>")
 		} else {
@@ -791,7 +903,8 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 		st.geometry(cb, g, full)
 		st.fill(cb, n.Fill, op)
 		if uniform != nil {
-			st.line(cb, uniform.Width, uniform.Color, uniform.Dash, op)
+			st.line(cb, stroke{width: uniform.Width, color: uniform.Color, dash: uniform.Dash,
+				length: g.perimeter(), closed: true, miter: g.prst == "rect"}, op)
 		} else {
 			cb.Raw("<a:ln><a:noFill/></a:ln>")
 		}
@@ -807,42 +920,150 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 		main(b)
 		return 1
 	}
-	// Per-side borders: the box itself plus one thin rectangle per side.
+	// Per-side borders: the box itself plus each side as a filled band (solid
+	// and double) or a dashed line along the middle of the side.
 	return st.group(b, nodeName(n), func(cb *ooxml.Builder) (int, scene.Rect) {
 		count := 0
 		if text || filled {
 			main(cb)
 			count++
 		}
-		bx := n.Box
-		top, right, bottom, left := sides[0], sides[1], sides[2], sides[3]
-		midH := math.Max(0, bx.H-top.Width-bottom.Width)
-		rects := []struct {
-			side scene.BorderSide
-			r    scene.Rect
-			name string
-		}{
-			{top, scene.Rect{X: bx.X, Y: bx.Y, W: bx.W, H: top.Width}, "border-top"},
-			{right, scene.Rect{X: bx.X + bx.W - right.Width, Y: bx.Y + top.Width, W: right.Width, H: midH}, "border-right"},
-			{bottom, scene.Rect{X: bx.X, Y: bx.Y + bx.H - bottom.Width, W: bx.W, H: bottom.Width}, "border-bottom"},
-			{left, scene.Rect{X: bx.X, Y: bx.Y + top.Width, W: left.Width, H: midH}, "border-left"},
-		}
-		for _, e := range rects {
-			if e.side.Width <= 0 || e.side.Color.A <= 0 {
-				continue
-			}
+		for _, sh := range sideShapes(n.Box, sides) {
 			cb.Open("p:sp").Open("p:nvSpPr")
-			st.cNvPr(cb, nodeName(n)+" "+e.name, "", "")
+			st.cNvPr(cb, nodeName(n)+" "+sh.name, "", "")
 			cb.Raw("<p:cNvSpPr/><p:nvPr/>").Close("p:nvSpPr")
 			cb.Open("p:spPr")
-			st.xfrm(cb, "a:xfrm", e.r, 0)
-			cb.Raw(`<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`)
-			solid(cb, e.side.Color, op)
-			cb.Raw("<a:ln><a:noFill/></a:ln>").Close("p:spPr").Close("p:sp")
+			st.xfrm(cb, "a:xfrm", sh.r, 0)
+			if sh.line {
+				cb.Raw(`<a:prstGeom prst="line"><a:avLst/></a:prstGeom>`)
+				st.line(cb, stroke{width: sh.side.Width, color: sh.side.Color, dash: sh.side.Dash, length: sh.length}, op)
+			} else {
+				cb.Raw(`<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>`)
+				solid(cb, sh.side.Color, op)
+				cb.Raw("<a:ln><a:noFill/></a:ln>")
+			}
+			cb.Close("p:spPr").Close("p:sp")
 			count++
 		}
 		return count, n.Box
 	})
+}
+
+// sideShape is one shape drawn for a border side.
+type sideShape struct {
+	name   string
+	side   scene.BorderSide
+	r      scene.Rect // a band, or for a line its start point and extent (W or H is 0)
+	line   bool
+	length float64 // dash pattern length of a line
+}
+
+// sideShapes lays out the shapes for per-side borders of box bx (sides are
+// top, right, bottom, left). Solid sides are bands; top and bottom span the
+// whole width, left and right fit between them. A double side is two bands,
+// each a third of the width, at its outer and inner edges. Dashed and dotted
+// sides are lines along the middle of the side over its whole length, as
+// Chrome draws them, so the dashes at a corner meet. Round dots come from
+// the line's caps, which reach w/2 past its ends, so the line is shortened
+// by that much.
+func sideShapes(bx scene.Rect, sides *[4]scene.BorderSide) []sideShape {
+	top, right, bottom, left := sides[0], sides[1], sides[2], sides[3]
+	midH := math.Max(0, bx.H-top.Width-bottom.Width)
+	bands := [4]scene.Rect{
+		{X: bx.X, Y: bx.Y, W: bx.W, H: top.Width},
+		{X: bx.X + bx.W - right.Width, Y: bx.Y + top.Width, W: right.Width, H: midH},
+		{X: bx.X, Y: bx.Y + bx.H - bottom.Width, W: bx.W, H: bottom.Width},
+		{X: bx.X, Y: bx.Y + top.Width, W: left.Width, H: midH},
+	}
+	names := [4]string{"border-top", "border-right", "border-bottom", "border-left"}
+	var out []sideShape
+	for i, s := range sides {
+		if s.Width <= 0 || s.Color.A <= 0 {
+			continue
+		}
+		w := s.Width
+		horiz := i%2 == 0
+		switch s.Dash {
+		case scene.DashDash, scene.DashDot:
+			var r scene.Rect
+			length := bx.W
+			switch i {
+			case 0:
+				r = scene.Rect{X: bx.X, Y: bx.Y + w/2, W: bx.W}
+			case 1:
+				r = scene.Rect{X: bx.X + bx.W - w/2, Y: bx.Y, H: bx.H}
+				length = bx.H
+			case 2:
+				r = scene.Rect{X: bx.X, Y: bx.Y + bx.H - w/2, W: bx.W}
+			case 3:
+				r = scene.Rect{X: bx.X + w/2, Y: bx.Y, H: bx.H}
+				length = bx.H
+			}
+			if d, g, round := dashPattern(s.Dash, w); round {
+				// PowerPoint drops a dot that falls exactly on the end of
+				// the line, so the line runs on by half a gap: too short
+				// for another dot.
+				l := math.Max(0, length-w+fitGap(length, d, g, false)/2)
+				if horiz {
+					r.X, r.W = r.X+w/2, l
+				} else {
+					r.Y, r.H = r.Y+w/2, l
+				}
+			}
+			out = append(out, sideShape{name: names[i], side: s, r: r, line: true, length: length})
+		case scene.DashDouble:
+			outer, inner := bands[i], bands[i]
+			t := w / 3
+			switch i {
+			case 0:
+				outer.H, inner.Y, inner.H = t, inner.Y+w-t, t
+			case 1:
+				outer.X, outer.W, inner.W = outer.X+w-t, t, t
+			case 2:
+				outer.Y, outer.H, inner.H = outer.Y+w-t, t, t
+			case 3:
+				outer.W, inner.X, inner.W = t, inner.X+w-t, t
+			}
+			out = append(out, sideShape{name: names[i], side: s, r: outer},
+				sideShape{name: names[i] + "-inner", side: s, r: inner})
+		default:
+			out = append(out, sideShape{name: names[i], side: s, r: bands[i]})
+		}
+	}
+	return out
+}
+
+// wholeLink returns the link shared by every run with text, or "" if some
+// run has no link or a different one.
+func wholeLink(paras []scene.Para) string {
+	link := ""
+	for _, p := range paras {
+		for _, r := range p.Runs {
+			if r.Text == "" {
+				continue
+			}
+			if r.Link == "" || (link != "" && r.Link != link) {
+				return ""
+			}
+			link = r.Link
+		}
+	}
+	return link
+}
+
+// withoutLinks returns a copy of paras with the run links removed.
+func withoutLinks(paras []scene.Para) []scene.Para {
+	out := make([]scene.Para, len(paras))
+	for i, p := range paras {
+		runs := make([]scene.Run, len(p.Runs))
+		for j, r := range p.Runs {
+			r.Link = ""
+			runs[j] = r
+		}
+		p.Runs = runs
+		out[i] = p
+	}
+	return out
 }
 
 // ---- pictures ----
@@ -872,9 +1093,11 @@ func (st *slideState) pic(b *ooxml.Builder, p picSpec) {
 	b.Raw("<a:stretch><a:fillRect/></a:stretch>").Close("p:blipFill")
 	b.Open("p:spPr")
 	st.xfrm(b, "a:xfrm", p.box, p.rotate)
-	st.geometry(b, resolveGeom(p.box.W, p.box.H, p.radius, p.shape), false)
+	g := resolveGeom(p.box.W, p.box.H, p.radius, p.shape)
+	st.geometry(b, g, false)
 	if p.border != nil && p.border.Sides == nil && p.border.Width > 0 && p.border.Color.A > 0 {
-		st.line(b, p.border.Width, p.border.Color, p.border.Dash, p.opacity)
+		st.line(b, stroke{width: p.border.Width, color: p.border.Color, dash: p.border.Dash,
+			length: g.perimeter(), closed: true, miter: g.prst == "rect"}, p.opacity)
 	}
 	st.effects(b, p.shadow, p.opacity)
 	b.Close("p:spPr").Close("p:pic")
@@ -1021,16 +1244,14 @@ func (st *slideState) cell(b *ooxml.Builder, c *scene.Cell, op float64) {
 			b.Open(s.tag, "w", "0").Raw("<a:noFill/>").Close(s.tag)
 			continue
 		}
-		b.Open(s.tag, "w", itoa(st.m.emu(s.side.Width)), "cap", "flat", "cmpd", "sng", "algn", "ctr")
+		// Cell sides are not fitted: the pattern keeps Chrome's ratio only.
+		cap, cmpd, dash := strokeStyle(stroke{width: s.side.Width, dash: s.side.Dash})
+		b.Open(s.tag, "w", itoa(st.m.emu(s.side.Width)), "cap", cap, "cmpd", cmpd, "algn", "ctr")
 		solid(b, s.side.Color, op)
-		switch s.side.Dash {
-		case scene.DashDash:
-			b.Empty("a:prstDash", "val", "dash")
-		case scene.DashDot:
-			b.Empty("a:prstDash", "val", "sysDot")
-		default:
-			b.Empty("a:prstDash", "val", "solid")
+		if dash == "" {
+			dash = `<a:prstDash val="solid"/>`
 		}
+		b.Raw(dash)
 		b.Close(s.tag)
 	}
 	st.fill(b, c.Fill, op)

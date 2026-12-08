@@ -404,6 +404,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -475,6 +476,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -538,6 +540,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -599,6 +602,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -660,6 +664,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -721,6 +726,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -782,6 +788,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -843,6 +850,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -904,6 +912,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -965,6 +974,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1026,6 +1036,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1087,6 +1098,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1148,6 +1160,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1209,6 +1222,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1270,6 +1284,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1331,6 +1346,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -1392,6 +1408,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2011,6 +2028,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2119,6 +2137,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2265,6 +2284,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 <p:txBody>
@@ -2323,6 +2343,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2404,6 +2425,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2522,11 +2544,13 @@
 </a:avLst>
 </a:prstGeom>
 <a:noFill/>
-<a:ln w="28575">
+<a:ln w="28575" cap="flat">
 <a:solidFill>
 <a:srgbClr val="333333"/>
 </a:solidFill>
-<a:prstDash val="dash"/>
+<a:custDash>
+<a:ds d="200000" sp="101927"/>
+</a:custDash>
 </a:ln>
 </p:spPr>
 <p:txBody>
@@ -2691,6 +2715,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2753,6 +2778,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2777,6 +2803,7 @@
 <a:solidFill>
 <a:srgbClr val="000000"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 <p:txBody>
@@ -2828,6 +2855,7 @@
 <a:alpha val="50000"/>
 </a:srgbClr>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 <p:txBody>
@@ -2888,6 +2916,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -2949,6 +2978,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 </p:sp>
@@ -3002,6 +3032,7 @@
 <a:solidFill>
 <a:srgbClr val="999999"/>
 </a:solidFill>
+<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 <p:txBody>
