@@ -1,0 +1,440 @@
+{
+ "platform": "windows",
+ "warnings": [],
+ "scene": {
+  "height": 720,
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 93,
+       "w": 1200,
+       "x": 40,
+       "y": 40
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 243,
+        "g": 243,
+        "r": 243
+       },
+       "kind": "solid"
+      },
+      "id": "s1-8ca8828f",
+      "kind": "shape",
+      "name": "t-eight",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        12,
+        12,
+        12,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "a\tb\tc",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "abcdefghij\td",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "\tindented\te",
+           "weight": 400
+          }
+         ],
+         "tabSizePx": 96.016
+        }
+       ],
+       "singleLine": false,
+       "wrap": false
+      }
+     },
+     {
+      "box": {
+       "h": 93,
+       "w": 1200,
+       "x": 40,
+       "y": 157
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 243,
+        "g": 243,
+        "r": 243
+       },
+       "kind": "solid"
+      },
+      "id": "s1-8da88422",
+      "kind": "shape",
+      "name": "t-four",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        12,
+        12,
+        12,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "a\tb\tc",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "abcdefghij\td",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "\tindented\te",
+           "weight": 400
+          }
+         ],
+         "tabSizePx": 48.008
+        }
+       ],
+       "singleLine": false,
+       "wrap": false
+      }
+     },
+     {
+      "box": {
+       "h": 70,
+       "w": 1200,
+       "x": 40,
+       "y": 274
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 243,
+        "g": 243,
+        "r": 243
+       },
+       "kind": "solid"
+      },
+      "id": "s1-8ea885b5",
+      "kind": "shape",
+      "name": "t-prop",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        12,
+        12,
+        12,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 18,
+         "descentPx": 4,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": "one\ttwo\tthree",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": "x\ty\tz",
+           "weight": 400
+          }
+         ],
+         "tabSizePx": 22.227
+        }
+       ],
+       "singleLine": false,
+       "wrap": false
+      }
+     },
+     {
+      "box": {
+       "h": 47,
+       "w": 1200,
+       "x": 40,
+       "y": 368
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 243,
+        "g": 243,
+        "r": 243
+       },
+       "kind": "solid"
+      },
+      "id": "s1-87a87ab0",
+      "kind": "shape",
+      "name": "t-length",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        12,
+        12,
+        12,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 23,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "left\tright",
+           "weight": 400
+          }
+         ],
+         "tabSizePx": 120
+        }
+       ],
+       "singleLine": true,
+       "wrap": false
+      }
+     }
+    ],
+    "notes": "First line\nsecond line\nafter a break\nA paragraph\nAnother paragraph\n  kept  spaces",
+    "source": "testdata\\fixtures\\text.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 18,
+       "w": 1200,
+       "x": 40,
+       "y": 56
+      },
+      "id": "s2-1b5a2647-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "The same notes, not hidden.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "notes": "First line\nsecond line\nafter a break\nA paragraph\nAnother paragraph\n  kept  spaces",
+    "source": "testdata\\fixtures\\text.html"
+   }
+  ],
+  "width": 1280
+ }
+}

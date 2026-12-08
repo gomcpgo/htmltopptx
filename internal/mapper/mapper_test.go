@@ -714,3 +714,11 @@ func TestWholeTextLinkGoesOnTheShape(t *testing.T) {
 		Text: textBody(true, run("Read ", ""), run("more", url))})
 	want(t, x, `<p:cNvPr id="2" name="p"/>`, `<a:hlinkClick r:id="rIdL1"><a:extLst>`)
 }
+
+func TestTabSizeBecomesDefaultTabStops(t *testing.T) {
+	black := scene.RGBA{A: 1}
+	tb := textBody(false, scene.Run{Text: "a\tb", Family: "Courier New", SizePx: 20, Color: black})
+	tb.Paras[0].TabSizePx = 96
+	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1, Text: tb})
+	want(t, x, `<a:pPr algn="l" defTabSz="914400">`, `<a:t>a&#9;b</a:t>`)
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Preserved tabs and speaker notes. text_test.go looks the elements up by id.
+  Both slides have the same notes: hidden on slide 1, shown on slide 2.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  pre { font: 20px "Courier New", monospace; margin: 0 0 24px; padding: 12px; background: #f3f3f3; }
+  #notes-hidden aside.notes { display: none; }
+  aside.notes { font-size: 14px; }
+</style>
+</head>
+<body>
+<section class="slide" id="notes-hidden">
+  <pre id="t-eight">a&#9;b&#9;c
+abcdefghij&#9;d
+&#9;indented&#9;e</pre>
+  <pre id="t-four" style="tab-size: 4">a&#9;b&#9;c
+abcdefghij&#9;d
+&#9;indented&#9;e</pre>
+  <pre id="t-prop" style="font-family: Arial, sans-serif; tab-size: 4">one&#9;two&#9;three
+x&#9;y&#9;z</pre>
+  <pre id="t-length" style="tab-size: 120px">left&#9;right</pre>
+  <aside class="notes">First line
+    second line<br>after a break
+    <p>A paragraph</p><p>Another   paragraph</p>
+    <script type="text/plain">ignored script text</script>
+    <pre>  kept  spaces</pre></aside>
+</section>
+<section class="slide">
+  <p>The same notes, not hidden.</p>
+  <aside class="notes">First line
+    second line<br>after a break
+    <p>A paragraph</p><p>Another   paragraph</p>
+    <script type="text/plain">ignored script text</script>
+    <pre>  kept  spaces</pre></aside>
+</section>
+</body>
+</html>

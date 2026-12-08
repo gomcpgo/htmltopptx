@@ -838,7 +838,7 @@
       const parts = raw.replace(/\r\n?/g, '\n').split('\n');
       parts.forEach((p, i) => {
         if (i > 0) pushBreak(st);
-        if (p !== '') { pushRun(st, t, p.replace(/\t/g, '    ')); st.atStart = false; }
+        if (p !== '') { pushRun(st, t, p); st.atStart = false; }
       });
       return;
     }
@@ -988,6 +988,19 @@
     return p;
   }
 
+  // tabStop returns the distance between tab stops (slide px) for tabs kept
+  // by white-space: pre*. CSS tab-size is either a length or a number of
+  // space advances in the block's font, letter-spacing and word-spacing
+  // included.
+  function tabStop(cs, L) {
+    const v = cs.tabSize || '8';
+    if (/px$/.test(v)) return px(v) * L;
+    const c = mctx();
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ls = cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing);
+    return (parseFloat(v) || 0) * (c.measureText(' ').width + ls + px(cs.wordSpacing)) * L;
+  }
+
   // tallLine works out the CSS line box of a line holding all the runs:
   // each inline box adds half its leading above its ascent and below its
   // descent, and the paragraph's own strut takes part too. It returns
@@ -1040,6 +1053,12 @@
     if (!st.runs.some((r) => !r.break && r.text.trim() !== '')) return res;
 
     const para = paraProps(cs, L);
+    if (st.runs.some((r) => !r.break && r.text.includes('\t'))) {
+      // Tabs stay tabs; PowerPoint's default tab stops are set to tab-size.
+      const ts = tabStop(cs, L);
+      if (ts > 0) para.tabSizePx = ts;
+      else for (const r of st.runs) if (!r.break) r.text = r.text.replace(/\t/g, '');
+    }
     const tall = tallLine(st.runs, para, L);
     scriptFonts(st.runs);
     for (const r of st.runs) delete r._t;
