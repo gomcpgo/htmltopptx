@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Line-break room. wrap_test.go looks the paragraphs up by id. Monospace text
+  in boxes measured in ch, so every number is a whole count of characters:
+  "aaaa bbbb cccc" in 11ch wraps after "bbbb" with 2ch free on the first line,
+  and taking "cccc" up would need 3ch more (a space and four letters).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  p { font: 20px/1.5 "Courier New", monospace; margin: 0 0 16px; width: 11ch; color: #111; }
+  #w-deco { width: calc(11ch + 36px); padding: 10px 16px; border: 2px solid #446; background: #eef; }
+  #w-hyphen { width: 9ch; }
+  #w-tight { width: 10ch; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <p id="w-left">aaaa bbbb cccc</p>
+  <p id="w-just" style="text-align: justify">aaaa bbbb cccc</p>
+  <p id="w-center" style="text-align: center">aaaa bbbb cccc</p>
+  <p id="w-right" style="text-align: right">aaaa bbbb cccc</p>
+  <p id="w-deco">aaaa bbbb cccc</p>
+  <!-- Breaks after the hyphen: 1ch free, and "cc" needs no space: 1ch. -->
+  <p id="w-hyphen">aaaa bb-cc dd</p>
+  <!-- A forced break protects nothing; the second line has 2ch free. -->
+  <p id="w-break">aaaa<br>bbbb cccc</p>
+  <!-- 1ch free, and taking "c" up needs 1ch more: the area keeps its width. -->
+  <p id="w-tight">aaaa bbbb c</p>
+</section>
+</body>
+</html>

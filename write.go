@@ -21,7 +21,8 @@ import (
 // emuPerPx is the scale at which 1280x720 px is PowerPoint's 16:9 slide.
 const emuPerPx = 9525
 
-// defaultWrapSlack is the extra width given to multi-line text boxes.
+// defaultWrapSlack is the most width (a fraction) a wrapped text area gains
+// or loses so that its lines break where Chrome broke them.
 const defaultWrapSlack = 0.02
 
 // Write runs only the PPTX half: it writes deck as a .pptx to w. It needs no

@@ -836,9 +836,16 @@
     st.atStart = true;
     st.gap = false;
     st.lines.push('');
+    if (st.li) st.li.push({ p: [], forced: true });
     st.band = null;
   }
-  function trackWord(st, tn, idx, word, gap) {
+  // trackWord adds a word (a run of non-space characters within one text
+  // node; gap says whether white space precedes it) to the current visual
+  // line, starting a new line when the word's first character sits lower.
+  // hyph says the word continues the previous one after a hyphen (a break
+  // opportunity without a space). st.li[i].p collects each word's viewport
+  // left and right for lineRoom.
+  function trackWord(st, tn, idx, word, gap, hyph) {
     if (tn && st.track) {
       R.setStart(tn, idx);
       R.setEnd(tn, idx + 1);
@@ -849,11 +856,18 @@
           const ov = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
           if (ov < 0.3 * Math.min(b.bottom - b.top, r.height)) {
             st.lines.push('');
+            st.li.push({ p: [], forced: false });
             st.band = { top: r.top, bottom: r.bottom };
           }
         } else st.band = { top: r.top, bottom: r.bottom };
-      }
-    }
+        // The whole word: more than one box means it was broken across
+        // lines (a hyphen, no spaces at all) or split by bidi reordering.
+        R.setEnd(tn, idx + word.length);
+        const rs = Array.from(R.getClientRects()).filter((q) => q.width > 0);
+        if (rs.length === 1) st.li[st.li.length - 1].p.push({ l: rs[0].left, r: rs[0].right, gap, brk: gap || !!hyph });
+        else st.roomBad = true;
+      } else st.roomBad = true;
+    } else st.roomBad = true;
     const i = st.lines.length - 1;
     st.lines[i] += (gap && st.lines[i] ? ' ' : '') + word;
   }
@@ -892,7 +906,13 @@
         let m, end = 0;
         while ((m = re.exec(seg))) {
           const gap = st.gap || m.index > end;
-          trackWord(st, tn, offset + m.index, m[0], gap);
+          // Chrome (and PowerPoint) may break after a hyphen: track the parts
+          // separately so a break there is seen and each part is one box.
+          let at = 0;
+          for (const part of m[0].match(/[^-]*-+|[^-]+/g)) {
+            trackWord(st, tn, offset + m.index + at, part, at === 0 && gap, at > 0);
+            at += part.length;
+          }
           st.gap = false;
           end = m.index + m[0].length;
         }
@@ -1065,11 +1085,61 @@
   // buildPara turns one inline sequence into a paragraph. Returns null when
   // the sequence has no visible text. rect is in viewport px, grown to the
   // line boxes (half-leading included).
+  // lineRoom works out how far the width available to a paragraph can change
+  // before its lines break differently from Chrome's: shrink is the smallest
+  // free space at the end of a line (narrower, and that line overflows), grow
+  // the smallest extra width that would pull the next line's first word up
+  // (0 when no line ends in a soft wrap). Both in slide px. null when the
+  // lines cannot be measured word by word.
+  function lineRoom(st, el, cs, ctx, align, rtl) {
+    if (st.roomBad || !st.li || st.atomics.length || st.pboxes.length) return null;
+    const lines = [];
+    let forced = false;
+    for (const l of st.li) {
+      forced = forced || l.forced;
+      if (!l.p.length) continue;
+      lines.push({ p: l.p, forced });
+      forced = false;
+    }
+    if (!lines.length) return null;
+    const er = el.getBoundingClientRect(), k = ctx.ts;
+    const cl = er.left + (px(cs.borderLeftWidth) + px(cs.paddingLeft)) * k;
+    const cr = er.right - (px(cs.borderRightWidth) + px(cs.paddingRight)) * k;
+    const c = mctx();
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ls = cs.letterSpacing === 'normal' ? 0 : px(cs.letterSpacing);
+    const sp = (c.measureText(' ').width + ls + px(cs.wordSpacing)) * k;
+    let shrink = Infinity, grow = Infinity;
+    for (let i = 0; i < lines.length; i++) {
+      const p = lines[i].p, next = lines[i + 1];
+      const soft = next && !next.forced;
+      let lo = Infinity, hi = -Infinity, nat = 0;
+      for (const w of p) { lo = Math.min(lo, w.l); hi = Math.max(hi, w.r); }
+      if (align === 'just' && soft) {
+        // Chrome stretched the spaces of this line; add them back unstretched.
+        for (let j = 0; j < p.length; j++) nat += p[j].r - p[j].l + (j > 0 && p[j].gap ? sp : 0);
+      } else nat = hi - lo;
+      const start = align === 'r' || (align === 'just' && rtl) ? 'r' : align === 'ctr' ? 'c' : 'l';
+      const free = start === 'l' ? cr - (lo + nat) : start === 'r' ? (hi - nat) - cl : (cr - cl) - nat;
+      shrink = Math.min(shrink, free);
+      if (soft) {
+        let word = 0;
+        for (let j = 0; j < next.p.length && (j === 0 || !next.p[j].brk); j++) word += next.p[j].r - next.p[j].l;
+        const need = (next.p[0].gap ? sp : 0) + word - free;
+        if (need <= 0) return null; // Chrome broke where the model says it fits
+        grow = Math.min(grow, need);
+      }
+    }
+    const room = { shrinkPx: shrink * G.s };
+    if (grow < Infinity) room.growPx = grow * G.s;
+    return room;
+  }
+
   function buildPara(nodes, el, cs, ctx, pinfo) {
     const L = G.s * ctx.ts;
     const wsv = cs.whiteSpace;
     const st = {
-      runs: [], lines: [''], band: null, atStart: true, lastSpace: false, gap: false, exact: true,
+      runs: [], lines: [''], li: [{ p: [], forced: false }], band: null, atStart: true, lastSpace: false, gap: false, exact: true,
       atomics: [], behind: [], pboxes: [], promoted: new Set(), tpl: new Map(),
       container: el, ctx, L, pinfo: pinfo || {}, rot: normAng(ctx.ang) !== 0,
       track: normAng(ctx.ang) === 0,
@@ -1139,6 +1209,10 @@
     const lines = st.lines.filter((l) => l !== '');
     const wraps = !/^(nowrap|pre)$/.test(wsv);
     if (st.exact && st.track && wraps && lines.length > 1) para.lines = lines;
+    if (st.exact && st.track && wraps) {
+      const room = lineRoom(st, el, cs, ctx, para.align, !!para.rtl);
+      if (room) para.room = room;
+    }
     delete para._normal;
     res.para = para;
     res.wrap = wraps;

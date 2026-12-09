@@ -35,7 +35,7 @@ import (
 //	go test -run Golden -update
 var update = flag.Bool("update", false, "rewrite the golden files in testdata/golden")
 
-var goldenFixtures = []string{"deck", "modern", "raster", "borders", "text", "fonts"}
+var goldenFixtures = []string{"deck", "modern", "raster", "borders", "text", "fonts", "wrap"}
 
 const goldenDir = "testdata/golden"
 

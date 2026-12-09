@@ -90,7 +90,7 @@ func (st *slideState) layoutText(tb *scene.TextBody, box scene.Rect, decorated b
 		lay.wrap = "none"
 	default:
 		lay.wrap = "square"
-		if slack := st.m.opts.WrapSlack * box.W; slack > 0 {
+		if slack := wrapExtra(tb.Paras, st.m.opts.WrapSlack*box.W); slack != 0 {
 			if decorated {
 				// The box must not move: give the text room inside it.
 				switch align {
@@ -137,6 +137,35 @@ func (st *slideState) layoutText(tb *scene.TextBody, box scene.Rect, decorated b
 	return lay
 }
 
+// wrapExtra returns the width to add to a wrapped text area (negative:
+// to take away), at most limit either way. PowerPoint and other viewers lay
+// text out a little narrower or wider than Chrome, so the area is sized to
+// the middle of the range in which every paragraph keeps Chrome's line
+// breaks: wider than that and a line takes the next line's first word,
+// narrower and a line overflows. Without measurements (a paragraph has no
+// Room) or without a soft wrap to protect, the text gets limit, so a wider
+// rendering still fits.
+func wrapExtra(paras []scene.Para, limit float64) float64 {
+	if limit <= 0 {
+		return 0
+	}
+	lo, hi := math.Inf(-1), math.Inf(1)
+	for i := range paras {
+		r := paras[i].Room
+		if r == nil {
+			return limit
+		}
+		lo = math.Max(lo, -r.ShrinkPx)
+		if r.GrowPx > 0 {
+			hi = math.Min(hi, r.GrowPx)
+		}
+	}
+	if math.IsInf(hi, 1) {
+		return limit
+	}
+	return math.Max(-limit, math.Min(limit, (lo+hi)/2))
+}
+
 // preserveBody rewrites every wrapped paragraph with Chrome's line breaks.
 // It reports false (leaving lay untouched) if any paragraph cannot be matched.
 func (st *slideState) preserveBody(lay *bodyLayout) bool {
@@ -169,8 +198,9 @@ func PreserveLines(runs []scene.Run, lines []string) ([]scene.Run, bool) {
 		}
 		return n
 	}
-	// The lines must spell the same words as the runs.
-	var all strings.Builder
+	// The lines must spell the same words as the runs. A line may end inside
+	// a word only after a hyphen, where Chrome may break.
+	var all, joined strings.Builder
 	for _, r := range runs {
 		if r.Break {
 			all.WriteByte(' ')
@@ -178,7 +208,13 @@ func PreserveLines(runs []scene.Run, lines []string) ([]scene.Run, bool) {
 			all.WriteString(r.Text)
 		}
 	}
-	if strings.Join(strings.Fields(all.String()), " ") != strings.Join(strings.Fields(strings.Join(lines, " ")), " ") {
+	for i, l := range lines {
+		if i > 0 && !strings.HasSuffix(strings.TrimRightFunc(lines[i-1], unicode.IsSpace), "-") {
+			joined.WriteByte(' ')
+		}
+		joined.WriteString(l)
+	}
+	if strings.Join(strings.Fields(all.String()), " ") != strings.Join(strings.Fields(joined.String()), " ") {
 		return nil, false
 	}
 	targets := make([]int, 0, len(lines))

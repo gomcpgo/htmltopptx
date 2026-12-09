@@ -447,6 +447,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 997.203
+         },
          "runs": [
           {
            "color": {

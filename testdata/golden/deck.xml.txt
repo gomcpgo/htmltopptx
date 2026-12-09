@@ -973,7 +973,7 @@
 <p:spPr>
 <a:xfrm>
 <a:off x="1000125" y="1772841"/>
-<a:ext cx="2972943" cy="736997"/>
+<a:ext cx="2856357" cy="736997"/>
 </a:xfrm>
 <a:prstGeom prst="rect">
 <a:avLst/>
@@ -1105,7 +1105,7 @@
 <p:spPr>
 <a:xfrm>
 <a:off x="4619625" y="1772841"/>
-<a:ext cx="2972943" cy="766915"/>
+<a:ext cx="2875302" cy="766915"/>
 </a:xfrm>
 <a:prstGeom prst="rect">
 <a:avLst/>
@@ -1335,7 +1335,7 @@
 <p:spPr>
 <a:xfrm>
 <a:off x="8286750" y="1763316"/>
-<a:ext cx="2972943" cy="494109"/>
+<a:ext cx="2856357" cy="494109"/>
 </a:xfrm>
 <a:prstGeom prst="rect">
 <a:avLst/>

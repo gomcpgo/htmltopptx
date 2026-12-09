@@ -46,6 +46,9 @@
          "ascentPx": 25,
          "descentPx": 6,
          "lineHeightPx": 32,
+         "room": {
+          "shrinkPx": 792.25
+         },
          "runs": [
           {
            "color": {
@@ -97,6 +100,9 @@
          "ascentPx": 23,
          "descentPx": 8,
          "lineHeightPx": 31,
+         "room": {
+          "shrinkPx": 695.906
+         },
          "runs": [
           {
            "color": {
@@ -148,6 +154,9 @@
          "ascentPx": 31,
          "descentPx": 9,
          "lineHeightPx": 40,
+         "room": {
+          "shrinkPx": 909.906
+         },
          "runs": [
           {
            "bold": true,
@@ -201,6 +210,9 @@
          "ascentPx": 25,
          "descentPx": 6,
          "lineHeightPx": 32,
+         "room": {
+          "shrinkPx": 969.641
+         },
          "runs": [
           {
            "color": {
@@ -253,6 +265,9 @@
          "ascentPx": 30,
          "descentPx": 7,
          "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 927.984
+         },
          "runs": [
           {
            "color": {
@@ -305,6 +320,9 @@
          "ascentPx": 30,
          "descentPx": 7,
          "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 904.797
+         },
          "runs": [
           {
            "bold": true,
@@ -358,6 +376,9 @@
          "ascentPx": 30,
          "descentPx": 7,
          "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 894.859
+         },
          "runs": [
           {
            "bold": true,
@@ -410,6 +431,9 @@
          "ascentPx": 25,
          "descentPx": 6,
          "lineHeightPx": 32,
+         "room": {
+          "shrinkPx": 930.234
+         },
          "runs": [
           {
            "color": {

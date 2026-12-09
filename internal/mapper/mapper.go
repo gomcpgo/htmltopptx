@@ -24,8 +24,8 @@ type Options struct {
 	// PreserveLines reproduces Chrome's line breaks instead of letting
 	// PowerPoint re-wrap.
 	PreserveLines bool
-	// WrapSlack is the fraction of extra width given to multi-line text
-	// boxes. 0 disables it.
+	// WrapSlack is the most width, as a fraction of the box, that a text
+	// area may gain or lose (see wrapExtra). 0 disables it.
 	WrapSlack float64
 	// NoBaselineShift turns off the baseline calibration (BaselineShift).
 	NoBaselineShift bool

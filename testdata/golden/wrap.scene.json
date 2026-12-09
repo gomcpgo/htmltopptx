@@ -1,0 +1,535 @@
+{
+ "platform": "windows",
+ "warnings": [],
+ "scene": {
+  "height": 720,
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 60,
+       "w": 132.016,
+       "x": 40,
+       "y": 40
+      },
+      "id": "s1-76f0818a-t",
+      "kind": "text",
+      "name": "w-left",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "cccc"
+         ],
+         "room": {
+          "growPx": 36.033,
+          "shrinkPx": 23.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 132.016,
+       "x": 40,
+       "y": 116
+      },
+      "id": "s1-75f07ff7-t",
+      "kind": "text",
+      "name": "w-just",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "just",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "cccc"
+         ],
+         "room": {
+          "growPx": 36.051,
+          "shrinkPx": 23.967
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 132.016,
+       "x": 40,
+       "y": 192
+      },
+      "id": "s1-74f07e64-t",
+      "kind": "text",
+      "name": "w-center",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "cccc"
+         ],
+         "room": {
+          "growPx": 36.033,
+          "shrinkPx": 23.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 132.016,
+       "x": 40,
+       "y": 268
+      },
+      "id": "s1-73f07cd1-t",
+      "kind": "text",
+      "name": "w-right",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "r",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "cccc"
+         ],
+         "room": {
+          "growPx": 36.033,
+          "shrinkPx": 23.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 102,
+        "g": 68,
+        "r": 68
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 84,
+       "w": 168.016,
+       "x": 40,
+       "y": 344
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 255,
+        "g": 238,
+        "r": 238
+       },
+       "kind": "solid"
+      },
+      "id": "s1-72f07b3e",
+      "kind": "shape",
+      "name": "w-deco",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        18,
+        12,
+        18,
+        12
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "cccc"
+         ],
+         "room": {
+          "growPx": 36.033,
+          "shrinkPx": 23.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 108.016,
+       "x": 40,
+       "y": 444
+      },
+      "id": "s1-71f079ab-t",
+      "kind": "text",
+      "name": "w-hyphen",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bb-",
+          "cc dd"
+         ],
+         "room": {
+          "growPx": 12.016,
+          "shrinkPx": 12
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bb-cc dd",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 132.016,
+       "x": 40,
+       "y": 520
+      },
+      "id": "s1-70f07818-t",
+      "kind": "text",
+      "name": "w-break",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa",
+          "bbbb cccc"
+         ],
+         "room": {
+          "shrinkPx": 23.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa",
+           "weight": 400
+          },
+          {
+           "break": true,
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           }
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "bbbb cccc",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 60,
+       "w": 120.016,
+       "x": 40,
+       "y": 596
+      },
+      "id": "s1-6ff07685-t",
+      "kind": "text",
+      "name": "w-tight",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 17,
+         "descentPx": 6,
+         "lineHeightPx": 30,
+         "lines": [
+          "aaaa bbbb",
+          "c"
+         ],
+         "room": {
+          "growPx": 12.033,
+          "shrinkPx": 11.984
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Courier New",
+           "sizePx": 20,
+           "text": "aaaa bbbb c",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\wrap.html"
+   }
+  ],
+  "width": 1280
+ }
+}
