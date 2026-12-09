@@ -21,32 +21,33 @@ const fixtureRaster = "testdata/fixtures/raster.html"
 // deco cases rasterize only the decoration; the element's text stays native.
 var rasterCases = []struct {
 	id, node, code, reason string
-	deco                   bool
+	deco                   bool // only the decoration is a picture
+	under                  bool // captured with what is behind it
 }{
-	{"fx-filter", "fx-filter", "W_RASTER_EFFECT", "filter", false},
-	{"fx-backdrop", "fx-backdrop", "W_RASTER_EFFECT", "backdrop-filter", false},
-	{"fx-blend", "fx-blend", "W_RASTER_EFFECT", "mix-blend-mode", false},
-	{"fx-mask", "fx-mask", "W_RASTER_EFFECT", "mask", false},
-	{"fx-clip", "fx-clip", "W_RASTER_EFFECT", "clip-path", false},
-	{"fx-skew", "fx-skew", "W_RASTER_EFFECT", "transform", false},
-	{"fx-3d", "fx-3d", "W_RASTER_EFFECT", "transform", false},
-	{"fx-scale", "fx-scale", "W_RASTER_EFFECT", "transform", false},
-	{"el-canvas", "el-canvas", "W_RASTER_ELEMENT", "<canvas>", false},
-	{"el-iframe", "el-iframe", "W_RASTER_ELEMENT", "<iframe>", false},
-	{"el-input", "el-input", "W_RASTER_ELEMENT", "<input>", false},
-	{"el-textarea", "el-textarea", "W_RASTER_ELEMENT", "<textarea>", false},
-	{"el-select", "el-select", "W_RASTER_ELEMENT", "<select>", false},
-	{"el-progress", "el-progress", "W_RASTER_ELEMENT", "<progress>", false},
-	{"el-meter", "el-meter", "W_RASTER_ELEMENT", "<meter>", false},
-	{"bg-radial", "background", "W_RASTER_DECORATION", "radial-gradient", false},
-	{"dc-radial", "dc-radial", "W_RASTER_DECORATION", "radial-gradient", true},
-	{"dc-conic", "dc-conic", "W_RASTER_DECORATION", "conic-gradient", true},
-	{"dc-repeating", "dc-repeating", "W_RASTER_DECORATION", "repeating-linear-gradient", true},
-	{"dc-layers", "dc-layers", "W_RASTER_DECORATION", "multiple background layers", true},
-	{"dc-border-image", "dc-border-image", "W_RASTER_DECORATION", "border-image", true},
-	{"dc-inset", "dc-inset", "W_RASTER_DECORATION", "inset shadow", true},
-	{"cl-overflow", "cl-overflow", "W_RASTER_CLIP", "overflow clipping", false},
-	{"ps-filter", "ps-filter-pb", "W_RASTER_EFFECT", "filter", false},
+	{"fx-filter", "fx-filter", "W_RASTER_EFFECT", "filter", false, false},
+	{"fx-backdrop", "fx-backdrop", "W_RASTER_EFFECT", "backdrop-filter", false, true},
+	{"fx-blend", "fx-blend", "W_RASTER_EFFECT", "mix-blend-mode", false, true},
+	{"fx-mask", "fx-mask", "W_RASTER_EFFECT", "mask", false, false},
+	{"fx-clip", "fx-clip", "W_RASTER_EFFECT", "clip-path", false, false},
+	{"fx-skew", "fx-skew", "W_RASTER_EFFECT", "transform", false, false},
+	{"fx-3d", "fx-3d", "W_RASTER_EFFECT", "transform", false, false},
+	{"fx-scale", "fx-scale", "W_RASTER_EFFECT", "transform", false, false},
+	{"el-canvas", "el-canvas", "W_RASTER_ELEMENT", "<canvas>", false, false},
+	{"el-iframe", "el-iframe", "W_RASTER_ELEMENT", "<iframe>", false, false},
+	{"el-input", "el-input", "W_RASTER_ELEMENT", "<input>", false, false},
+	{"el-textarea", "el-textarea", "W_RASTER_ELEMENT", "<textarea>", false, false},
+	{"el-select", "el-select", "W_RASTER_ELEMENT", "<select>", false, false},
+	{"el-progress", "el-progress", "W_RASTER_ELEMENT", "<progress>", false, false},
+	{"el-meter", "el-meter", "W_RASTER_ELEMENT", "<meter>", false, false},
+	{"bg-radial", "background", "W_RASTER_DECORATION", "radial-gradient", false, false},
+	{"dc-radial", "dc-radial", "W_RASTER_DECORATION", "radial-gradient", true, false},
+	{"dc-conic", "dc-conic", "W_RASTER_DECORATION", "conic-gradient", true, false},
+	{"dc-repeating", "dc-repeating", "W_RASTER_DECORATION", "repeating-linear-gradient", true, false},
+	{"dc-layers", "dc-layers", "W_RASTER_DECORATION", "multiple background layers", true, false},
+	{"dc-border-image", "dc-border-image", "W_RASTER_DECORATION", "border-image", true, false},
+	{"dc-inset", "dc-inset", "W_RASTER_DECORATION", "inset shadow", true, false},
+	{"cl-overflow", "cl-overflow", "W_RASTER_CLIP", "overflow clipping", false, false},
+	{"ps-filter", "ps-filter-pb", "W_RASTER_EFFECT", "filter", false, false},
 }
 
 func TestRasterFixture(t *testing.T) {
@@ -94,9 +95,13 @@ func TestRasterFixture(t *testing.T) {
 			}
 			checkRasterPNG(t, deck, n)
 
+			msg := "rasterized: "
+			if tc.under {
+				msg = "rasterized with what is behind it: "
+			}
 			var found bool
 			for _, w := range res.Warnings {
-				if w.Code == tc.code && w.Message == "rasterized: "+tc.reason && strings.HasSuffix(w.Element, "#"+tc.id) {
+				if w.Code == tc.code && w.Message == msg+tc.reason && strings.HasSuffix(w.Element, "#"+tc.id) {
 					found = true
 				}
 			}

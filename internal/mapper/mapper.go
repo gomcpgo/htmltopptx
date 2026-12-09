@@ -397,17 +397,7 @@ func (st *slideState) fill(b *ooxml.Builder, f *scene.Fill, opacity float64) {
 	case scene.FillSolid:
 		solid(b, f.Color, opacity)
 	case scene.FillLinear:
-		stops := append([]scene.Stop(nil), f.Stops...)
-		sort.SliceStable(stops, func(i, j int) bool { return stops[i].Pos < stops[j].Pos })
-		b.Open("a:gradFill", "rotWithShape", "1").Open("a:gsLst")
-		for _, s := range stops {
-			b.Open("a:gs", "pos", frac(s.Pos))
-			colour(b, s.Color, opacity)
-			b.Close("a:gs")
-		}
-		b.Close("a:gsLst")
-		b.Empty("a:lin", "ang", itoa(GradientAngle(f.Angle)), "scaled", "0")
-		b.Close("a:gradFill")
+		gradFill(b, GradientStops(sortedStops(f), 0, 1), f.Angle, opacity)
 	case scene.FillImage:
 		rid, ok := st.ctx.AddMedia(f.Image.Media)
 		if !ok {
@@ -837,6 +827,21 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 	}
 	if !text && !filled && uniform == nil && sides == nil {
 		return 0
+	}
+	if shadow != nil && !filled && text {
+		// PowerPoint casts the shadow of a shape without a fill from its
+		// text and outline, so the text would be shadowed and the box would
+		// only get a faint halo. Draw the outline with the shadow and the
+		// text as two shapes. (The extractor fills such boxes with the
+		// colour behind them, or rasterizes the decoration, so this only
+		// meets hand-made scenes.)
+		deco, txt := *n, *n
+		deco.Text, deco.Link = nil, ""
+		txt.Kind, txt.Fill, txt.Border, txt.Shadow = scene.KindText, nil, nil, nil
+		txt.Radius, txt.Shape = [4]float64{}, ""
+		return st.group(b, nodeName(n), func(cb *ooxml.Builder) (int, scene.Rect) {
+			return st.shape(cb, &deco) + st.shape(cb, &txt), n.Box
+		})
 	}
 	// Chrome dashes each side of a square box on its own, starting and
 	// ending with a dash, so every corner gets one. One outline can't do

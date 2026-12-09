@@ -14,6 +14,7 @@
   const HTML_NS = 'http://www.w3.org/1999/xhtml';
 
   const SHOT = 'html[data-h2p-shot]';
+  const UNDER = 'html[data-h2p-under]';
   const CSS_TEXT = [
     '*,*::before,*::after{animation-play-state:paused!important;animation-delay:-1ms!important;transition:none!important;caret-color:transparent!important}',
     '[data-h2p-skip]{display:none!important}',
@@ -24,6 +25,9 @@
     `${SHOT} [data-h2p-show="tree"],${SHOT} [data-h2p-show="tree"] *,${SHOT} [data-h2p-show="tree"]::before,${SHOT} [data-h2p-show="tree"]::after,${SHOT} [data-h2p-show="tree"] *::before,${SHOT} [data-h2p-show="tree"] *::after{visibility:visible!important}`,
     `${SHOT} [data-h2p-show="deco"]{visibility:visible!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}`,
     `${SHOT} [data-h2p-show="before"]::before,${SHOT} [data-h2p-show="after"]::after{visibility:visible!important}`,
+    // Capture with what is behind (blend modes, backdrop filters): only what
+    // paints later than the element is hidden.
+    `${UNDER} [data-h2p-front],${UNDER} [data-h2p-front]::before,${UNDER} [data-h2p-front]::after,${UNDER} [data-h2p-noafter]::after{visibility:hidden!important}`,
   ].join('\n');
 
   let idSeq = 0;
@@ -233,10 +237,25 @@
     return true;
   };
 
-  // Screenshot isolation (see CSS_TEXT). mode: tree | deco | before | after.
+  // Screenshot isolation (see CSS_TEXT). tree, deco, before and after show
+  // the element (or one of its pseudo-elements) alone. under, under-before
+  // and under-after show it with everything behind it: only the elements
+  // that come later in document order are hidden (for ::before also the
+  // host's own content and its ::after). An earlier element stacked above
+  // it with z-index is not detected and ends up in the picture.
   H.show = function (id, mode) {
     const el = document.querySelector('[data-h2p-id="' + id + '"]');
     if (!el) return false;
+    if (mode.startsWith('under')) {
+      const before = mode === 'under-before';
+      document.documentElement.setAttribute('data-h2p-under', '');
+      if (before) el.setAttribute('data-h2p-noafter', '');
+      for (const n of document.body ? document.body.querySelectorAll('*') : []) {
+        if (!(el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        if (before || !el.contains(n)) n.setAttribute('data-h2p-front', '');
+      }
+      return true;
+    }
     document.documentElement.setAttribute('data-h2p-shot', '');
     el.setAttribute('data-h2p-show', mode);
     return true;
@@ -244,6 +263,10 @@
   H.unshow = function () {
     document.documentElement.removeAttribute('data-h2p-shot');
     for (const el of document.querySelectorAll('[data-h2p-show]')) el.removeAttribute('data-h2p-show');
+    document.documentElement.removeAttribute('data-h2p-under');
+    for (const a of ['data-h2p-front', 'data-h2p-noafter']) {
+      for (const el of document.querySelectorAll('[' + a + ']')) el.removeAttribute(a);
+    }
     return true;
   };
 })();

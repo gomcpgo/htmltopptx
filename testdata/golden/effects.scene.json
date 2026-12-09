@@ -1,0 +1,1915 @@
+{
+ "platform": "windows",
+ "warnings": [
+  {
+   "code": "W_TEXT_GRADIENT",
+   "slide": 1,
+   "element": "span#g-tiled-span",
+   "message": "gradient text is drawn in a single color"
+  },
+  {
+   "code": "W_GROUP_OPACITY",
+   "slide": 2,
+   "element": "div#op-grad",
+   "message": "opacity is applied to the text and to the background under it separately"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 2,
+   "element": "div#sh-grad",
+   "message": "rasterized: box-shadow on a box without a background"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 3,
+   "element": "div#fx-blend",
+   "message": "rasterized with what is behind it: mix-blend-mode"
+  },
+  {
+   "code": "W_BORDER_STYLE",
+   "slide": 3,
+   "element": "button#btn-author-bg",
+   "message": "border-style outset is drawn as a solid line"
+  },
+  {
+   "code": "W_BORDER_STYLE",
+   "slide": 3,
+   "element": "button#btn-radius",
+   "message": "border-style outset is drawn as a solid line"
+  },
+  {
+   "code": "W_BORDER_STYLE",
+   "slide": 3,
+   "element": "button#btn-none",
+   "message": "border-style outset is drawn as a solid line"
+  }
+ ],
+ "scene": {
+  "height": 720,
+  "media": {
+   "m1": {
+    "type": "png"
+   },
+   "m2": {
+    "type": "png"
+   }
+  },
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 55,
+       "w": 1200,
+       "x": 40,
+       "y": 40
+      },
+      "id": "s1-9f68ad3b-t",
+      "kind": "text",
+      "name": "g-word",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 522.641
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Growth that ",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 248,
+            "g": 140,
+            "r": 129
+           },
+           "family": "Arial",
+           "fill": {
+            "angle": 90,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 248,
+               "g": 140,
+               "r": 129
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 182,
+               "g": 114,
+               "r": 244
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 53,
+            "w": 272,
+            "x": 322.641,
+            "y": 41
+           },
+           "lineBox": {
+            "h": 55,
+            "w": 677.359,
+            "x": 40,
+            "y": 40
+           },
+           "sizePx": 48,
+           "text": "compounds",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": " daily",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 100,
+       "w": 520,
+       "x": 40,
+       "y": 125
+      },
+      "id": "s1-3df88427-t",
+      "kind": "text",
+      "name": "g-block",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 40,
+         "descentPx": 9,
+         "lineHeightPx": 50,
+         "lines": [
+          "A gradient heading that",
+          "wraps onto two lines"
+         ],
+         "room": {
+          "growPx": 109.115,
+          "shrinkPx": 30.281
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 94,
+            "g": 197,
+            "r": 34
+           },
+           "family": "Arial",
+           "fill": {
+            "angle": 135,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 233,
+               "g": 165,
+               "r": 14
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 94,
+               "g": 197,
+               "r": 34
+              },
+              "pos": 0.6
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 8,
+               "g": 179,
+               "r": 234
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 100,
+            "w": 520,
+            "x": 40,
+            "y": 125
+           },
+           "lineBox": {
+            "h": 50,
+            "w": 489.719,
+            "x": 40,
+            "y": 124.5
+           },
+           "sizePx": 44,
+           "text": "A gradient heading that ",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 94,
+            "g": 197,
+            "r": 34
+           },
+           "family": "Arial",
+           "fill": {
+            "angle": 135,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 233,
+               "g": 165,
+               "r": 14
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 94,
+               "g": 197,
+               "r": 34
+              },
+              "pos": 0.6
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 8,
+               "g": 179,
+               "r": 234
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 100,
+            "w": 520,
+            "x": 40,
+            "y": 125
+           },
+           "lineBox": {
+            "h": 50,
+            "w": 435.156,
+            "x": 40,
+            "y": 174.5
+           },
+           "sizePx": 44,
+           "text": "wraps onto two lines",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 74,
+       "w": 560,
+       "x": 40,
+       "y": 255
+      },
+      "id": "s1-74f07e64-t",
+      "kind": "text",
+      "name": "g-inline",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "lines": [
+          "Some plain words then an inline",
+          "gradient broken across two lines."
+         ],
+         "room": {
+          "growPx": 18.141,
+          "shrinkPx": 92.203
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "Some plain words then ",
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 248,
+            "g": 140,
+            "r": 129
+           },
+           "family": "Arial",
+           "fill": {
+            "angle": 90,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 248,
+               "g": 140,
+               "r": 129
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 182,
+               "g": 114,
+               "r": 244
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 36,
+            "w": 444.719,
+            "x": 374.406,
+            "y": 255
+           },
+           "lineBox": {
+            "h": 37,
+            "w": 453.609,
+            "x": 40,
+            "y": 254.5
+           },
+           "sizePx": 32,
+           "text": "an inline ",
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 248,
+            "g": 140,
+            "r": 129
+           },
+           "family": "Arial",
+           "fill": {
+            "angle": 90,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 248,
+               "g": 140,
+               "r": 129
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 182,
+               "g": 114,
+               "r": 244
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 36,
+            "w": 444.719,
+            "x": -79.203,
+            "y": 292
+           },
+           "lineBox": {
+            "h": 37,
+            "w": 467.797,
+            "x": 40,
+            "y": 291.5
+           },
+           "sizePx": 32,
+           "text": "gradient broken across",
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": " two lines.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1200,
+       "x": 40,
+       "y": 359
+      },
+      "id": "s1-73f07cd1-t",
+      "kind": "text",
+      "name": "g-tiled",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 1016.766
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 248,
+            "g": 140,
+            "r": 129
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "tiled gradient",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\effects.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 40,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 40,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 242,
+          "r": 224
+         },
+         "kind": "solid"
+        },
+        "id": "s2-0e19442c",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 52,
+         "y": 52
+        },
+        "children": [
+         {
+          "box": {
+           "h": 90,
+           "w": 200,
+           "x": 52,
+           "y": 52
+          },
+          "fill": {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "kind": "solid"
+          },
+          "id": "s2-3fb32f61",
+          "kind": "shape",
+          "name": "op-own",
+          "opacity": 0.5,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "box": {
+           "h": 90,
+           "w": 200,
+           "x": 52,
+           "y": 52
+          },
+          "id": "s2-3fb32f61-t",
+          "kind": "text",
+          "name": "op-own",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            10,
+            10,
+            10,
+            10
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 16,
+             "descentPx": 4,
+             "lineHeightPx": 21,
+             "room": {
+              "shrinkPx": 124.969
+             },
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 255,
+                "g": 249,
+                "r": 240
+               },
+               "family": "Arial",
+               "sizePx": 18,
+               "text": "own fill",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-3fb32f61-g",
+        "kind": "group",
+        "name": "op-own",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-0e19442c-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 340,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 340,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 242,
+          "r": 224
+         },
+         "kind": "solid"
+        },
+        "id": "s2-111948e5",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 0.6,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 352,
+         "y": 52
+        },
+        "id": "s2-a148b3e8-t",
+        "kind": "text",
+        "name": "op-parent",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          10,
+          10,
+          10,
+          10
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 106.953
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 102,
+              "g": 102,
+              "r": 102
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "parent fill",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-111948e5-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 90,
+       "w": 200,
+       "x": 652,
+       "y": 52
+      },
+      "id": "s2-e7f14bab-t",
+      "kind": "text",
+      "name": "op-nofill",
+      "opacity": 0.5,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        10,
+        10,
+        10,
+        10
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 16,
+         "descentPx": 4,
+         "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 137.969
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "sizePx": 18,
+           "text": "no fill",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 940,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 940,
+         "y": 40
+        },
+        "fill": {
+         "angle": 180,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 138,
+            "g": 230,
+            "r": 253
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 22,
+            "g": 115,
+            "r": 249
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s2-0b193f73",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 952,
+         "y": 52
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 17,
+          "g": 17,
+          "r": 17
+         },
+         "kind": "solid"
+        },
+        "id": "s2-3f52be72",
+        "kind": "shape",
+        "name": "op-grad",
+        "opacity": 0.5,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          10,
+          10,
+          10,
+          10
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 74.922
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "over gradient",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-0b193f73-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 40,
+       "y": 300
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 40,
+         "y": 300
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 199,
+          "g": 243,
+          "r": 254
+         },
+         "kind": "solid"
+        },
+        "id": "s2-0a193de0",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 52,
+         "y": 312
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 199,
+          "g": 243,
+          "r": 254
+         },
+         "kind": "solid"
+        },
+        "id": "s2-f6ff480d",
+        "kind": "shape",
+        "name": "sh-solid",
+        "opacity": 1,
+        "radius": [
+         12,
+         12,
+         12,
+         12
+        ],
+        "shadow": {
+         "blur": 24,
+         "color": {
+          "a": 0.35,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "offsetX": 0,
+         "offsetY": 8
+        },
+        "text": {
+         "anchor": "t",
+         "insets": [
+          10,
+          10,
+          10,
+          10
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 117.953
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 17,
+              "g": 17,
+              "r": 17
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "shadow",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-0a193de0-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 170,
+       "w": 280,
+       "x": 320,
+       "y": 280
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 340,
+         "y": 300
+        },
+        "fill": {
+         "angle": 90,
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "kind": "linear",
+         "stops": [
+          {
+           "color": {
+            "a": 1,
+            "b": 252,
+            "g": 180,
+            "r": 165
+           },
+           "pos": 0
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 212,
+            "g": 168,
+            "r": 249
+           },
+           "pos": 1
+          }
+         ]
+        },
+        "id": "s2-0d194299",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 154,
+         "w": 264,
+         "x": 320,
+         "y": 280
+        },
+        "children": [
+         {
+          "box": {
+           "h": 154,
+           "w": 264,
+           "x": 320,
+           "y": 280
+          },
+          "id": "s2-96272104-d",
+          "image": {
+           "alt": "Rasterized: box-shadow on a box without a background",
+           "crop": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "inset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "media": "m1"
+          },
+          "kind": "raster",
+          "name": "sh-grad",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "rasterId": "e1:deco",
+          "rasterReason": "box-shadow on a box without a background"
+         },
+         {
+          "box": {
+           "h": 90,
+           "w": 200,
+           "x": 352,
+           "y": 312
+          },
+          "id": "s2-96272104-t",
+          "kind": "text",
+          "name": "sh-grad",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            10,
+            10,
+            10,
+            10
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 16,
+             "descentPx": 4,
+             "lineHeightPx": 21,
+             "room": {
+              "shrinkPx": 22.875
+             },
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 17,
+                "g": 17,
+                "r": 17
+               },
+               "family": "Arial",
+               "sizePx": 18,
+               "text": "shadow on gradient",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s2-96272104-g",
+        "kind": "group",
+        "name": "sh-grad",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s2-0d194299-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\effects.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 118,
+        "g": 118,
+        "r": 118
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 21,
+       "w": 53.063,
+       "x": 40,
+       "y": 49
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 239,
+        "g": 239,
+        "r": 239
+       },
+       "kind": "solid"
+      },
+      "id": "s3-24ae05d6",
+      "kind": "shape",
+      "name": "btn-native",
+      "opacity": 1,
+      "radius": [
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        8,
+        3,
+        8,
+        3
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 12,
+         "descentPx": 3,
+         "lineHeightPx": 15,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "sizePx": 13.333,
+           "text": "button",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 118,
+        "g": 118,
+        "r": 118
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 38,
+       "w": 138.328,
+       "x": 117.516,
+       "y": 40
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 239,
+        "g": 239,
+        "r": 239
+       },
+       "kind": "solid"
+      },
+      "id": "s3-23ae0443",
+      "kind": "shape",
+      "name": "btn-padded",
+      "opacity": 1,
+      "radius": [
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        18,
+        10,
+        18,
+        10
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "padded button",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 208,
+        "g": 208,
+        "r": 208
+       },
+       "dash": "solid",
+       "width": 1
+      },
+      "box": {
+       "h": 21,
+       "w": 65.656,
+       "x": 280.297,
+       "y": 49
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 238,
+        "g": 238,
+        "r": 238
+       },
+       "kind": "solid"
+      },
+      "id": "s3-22ae02b0",
+      "kind": "shape",
+      "name": "btn-disabled",
+      "opacity": 1,
+      "radius": [
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        8,
+        3,
+        8,
+        3
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 12,
+         "descentPx": 3,
+         "lineHeightPx": 15,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 0.3,
+            "b": 16,
+            "g": 16,
+            "r": 16
+           },
+           "family": "Arial",
+           "sizePx": 13.333,
+           "text": "disabled",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 21,
+       "w": 127.172,
+       "x": 370.406,
+       "y": 49
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 246,
+        "g": 130,
+        "r": 59
+       },
+       "kind": "solid"
+      },
+      "id": "s3-29ae0db5",
+      "kind": "shape",
+      "name": "btn-author-bg",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        8,
+        3,
+        8,
+        3
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 12,
+         "descentPx": 3,
+         "lineHeightPx": 15,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 255,
+            "g": 255,
+            "r": 255
+           },
+           "family": "Arial",
+           "sizePx": 13.333,
+           "text": "author background",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 21,
+       "w": 93.813,
+       "x": 522.031,
+       "y": 49
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 240,
+        "g": 240,
+        "r": 240
+       },
+       "kind": "solid"
+      },
+      "id": "s3-28ae0c22",
+      "kind": "shape",
+      "name": "btn-radius",
+      "opacity": 1,
+      "radius": [
+       10.5,
+       10.5,
+       10.5,
+       10.5
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        8,
+        3,
+        8,
+        3
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 12,
+         "descentPx": 3,
+         "lineHeightPx": 15,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "sizePx": 13.333,
+           "text": "author radius",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 21,
+       "w": 119.781,
+       "x": 640.297,
+       "y": 49
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 240,
+        "g": 240,
+        "r": 240
+       },
+       "kind": "solid"
+      },
+      "id": "s3-27ae0a8f",
+      "kind": "shape",
+      "name": "btn-none",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        8,
+        3,
+        8,
+        3
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 12,
+         "descentPx": 3,
+         "lineHeightPx": 15,
+         "room": {
+          "shrinkPx": 0
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 0,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "sizePx": 13.333,
+           "text": "appearance none",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 200,
+       "w": 300,
+       "x": 40,
+       "y": 200
+      },
+      "children": [
+       {
+        "box": {
+         "h": 200,
+         "w": 300,
+         "x": 40,
+         "y": 200
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 11,
+          "g": 158,
+          "r": 245
+         },
+         "kind": "solid"
+        },
+        "id": "s3-e5a8c8e9",
+        "kind": "shape",
+        "name": "div",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 200,
+         "x": 90,
+         "y": 250
+        },
+        "id": "s3-7634fc74-r",
+        "image": {
+         "alt": "Rasterized: mix-blend-mode",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m2"
+        },
+        "kind": "raster",
+        "name": "fx-blend",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e2:under",
+        "rasterReason": "mix-blend-mode"
+       },
+       {
+        "box": {
+         "h": 40,
+         "w": 80,
+         "x": 240,
+         "y": 260
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 38,
+          "g": 38,
+          "r": 220
+         },
+         "kind": "solid"
+        },
+        "id": "s3-7935012d",
+        "kind": "shape",
+        "name": "blend-front",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s3-e5a8c8e9-g",
+      "kind": "group",
+      "name": "div",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\effects.html"
+   }
+  ],
+  "width": 1280
+ }
+}

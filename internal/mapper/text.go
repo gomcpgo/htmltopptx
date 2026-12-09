@@ -501,7 +501,7 @@ func (st *slideState) runProps(b *ooxml.Builder, r *scene.Run, text string, op f
 	}
 	attrs = append(attrs, "dirty", "0")
 	b.Open("a:rPr", attrs...)
-	solid(b, r.Color, op)
+	textFill(b, r, op)
 	if r.Shadow != nil && r.Shadow.Color.A > 0 {
 		b.Open("a:effectLst")
 		st.outerShadow(b, r.Shadow, op)
