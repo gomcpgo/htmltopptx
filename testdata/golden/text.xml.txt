@@ -14,6 +14,7 @@
 <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
 <Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 <Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 <Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>
 <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
 <Override PartName="/ppt/theme/theme2.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
@@ -49,6 +50,7 @@
 <Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
 <Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster" Target="notesMasters/notesMaster1.xml"/>
 <Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
 </Relationships>
 === ppt/notesMasters/_rels/notesMaster1.xml.rels
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -354,6 +356,7 @@
 <p:sldIdLst>
 <p:sldId id="256" r:id="rId6"/>
 <p:sldId id="257" r:id="rId8"/>
+<p:sldId id="258" r:id="rId9"/>
 </p:sldIdLst>
 <p:sldSz cx="12192000" cy="6858000"/>
 <p:notesSz cx="6858000" cy="9144000"/>
@@ -570,6 +573,11 @@
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide2.xml"/>
+</Relationships>
+=== ppt/slides/_rels/slide3.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
 </Relationships>
 === ppt/slides/slide1.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -903,6 +911,361 @@
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>The same notes, not hidden.</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+=== ppt/slides/slide3.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg>
+<p:bgPr>
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:effectLst/>
+</p:bgPr>
+</p:bg>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="e-face"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="528638"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Launch day 🚀 is here 😀</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="e-vs16"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="881063"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Made with ❤️ and coffee</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="4" name="e-keycap"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="1233488"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Step 1️⃣ first</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="5" name="e-flag"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="1585913"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Shipping to 🇯🇵</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="6" name="e-pseudo"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="1938338"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>⭐ </a:t>
+</a:r>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Starred item</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:graphicFrame>
+<p:nvGraphicFramePr>
+<p:cNvPr id="7" name="table"/>
+<p:cNvGraphicFramePr>
+<a:graphicFrameLocks noGrp="1"/>
+</p:cNvGraphicFramePr>
+<p:nvPr/>
+</p:nvGraphicFramePr>
+<p:xfrm>
+<a:off x="381000" y="2314575"/>
+<a:ext cx="673151" cy="219075"/>
+</p:xfrm>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">
+<a:tbl>
+<a:tblPr/>
+<a:tblGrid>
+<a:gridCol w="673151"/>
+</a:tblGrid>
+<a:tr h="219075">
+<a:tc>
+<a:txBody>
+<a:bodyPr/>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>Done ✅</a:t>
+</a:r>
+</a:p>
+</a:txBody>
+<a:tcPr marL="9525" marR="9525" marT="9525" marB="9525" anchor="ctr">
+<a:lnL w="0">
+<a:noFill/>
+</a:lnL>
+<a:lnR w="0">
+<a:noFill/>
+</a:lnR>
+<a:lnT w="0">
+<a:noFill/>
+</a:lnT>
+<a:lnB w="0">
+<a:noFill/>
+</a:lnB>
+<a:noFill/>
+</a:tcPr>
+</a:tc>
+</a:tr>
+</a:tbl>
+</a:graphicData>
+</a:graphic>
+</p:graphicFrame>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="8" name="e-plain"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="381000" y="2700338"/>
+<a:ext cx="11677650" cy="204787"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>© 2026 Example™ ↔ ✓ no emoji here</a:t>
 </a:r>
 </a:p>
 </p:txBody>

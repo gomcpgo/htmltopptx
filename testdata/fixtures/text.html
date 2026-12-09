@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!--
-  Preserved tabs and speaker notes. text_test.go looks the elements up by id.
-  Both slides have the same notes: hidden on slide 1, shown on slide 2.
+  Preserved tabs, speaker notes and emoji. text_test.go looks the elements up by id.
+  Slides 1 and 2 have the same notes: hidden on slide 1, shown on slide 2.
+  Slide 3: elements with emoji (W_EMOJI each) and one with text symbols only.
 -->
 <html>
 <head>
@@ -40,6 +41,16 @@ x&#9;y&#9;z</pre>
     <p>A paragraph</p><p>Another   paragraph</p>
     <script type="text/plain">ignored script text</script>
     <pre>  kept  spaces</pre></aside>
+</section>
+<section class="slide" id="emoji">
+  <p id="e-face">Launch day &#x1F680; is here &#x1F600;</p>
+  <p id="e-vs16">Made with &#x2764;&#xFE0F; and coffee</p>
+  <p id="e-keycap">Step &#x31;&#xFE0F;&#x20E3; first</p>
+  <p id="e-flag">Shipping to &#x1F1EF;&#x1F1F5;</p>
+  <p id="e-pseudo" class="star">Starred item</p>
+  <table><tr><td id="e-cell">Done &#x2705;</td></tr></table>
+  <p id="e-plain">&#xA9; 2026 Example&#x2122; &#x2194; &#x2713; no emoji here</p>
+  <style>.star::before { content: "\2B50  "; }</style>
 </section>
 </body>
 </html>
