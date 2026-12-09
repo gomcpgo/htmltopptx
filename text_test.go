@@ -28,8 +28,8 @@ func TestTextFixture(t *testing.T) {
 	if err := ooxml.Validate(buf.Bytes()); err != nil {
 		t.Fatalf("package invalid: %v", err)
 	}
-	if len(deck.Slides) != 2 {
-		t.Fatalf("got %d slides, want 2", len(deck.Slides))
+	if len(deck.Slides) != 3 {
+		t.Fatalf("got %d slides, want 3", len(deck.Slides))
 	}
 
 	// Tabs in <pre> stay tabs, and the paragraph carries CSS tab-size.
@@ -75,9 +75,29 @@ func TestTextFixture(t *testing.T) {
 
 	// Notes read the same whether they are hidden or shown.
 	const want = "First line\nsecond line\nafter a break\nA paragraph\nAnother paragraph\n  kept  spaces"
-	for i, s := range deck.Slides {
+	for i, s := range deck.Slides[:2] {
 		if s.Notes != want {
 			t.Errorf("slide %d notes = %q, want %q", i+1, s.Notes, want)
 		}
+	}
+
+	// Emoji get one W_EMOJI per element; text-presentation symbols do not.
+	emoji := map[string]int{}
+	for _, w := range res.Warnings {
+		if w.Code != "W_EMOJI" {
+			continue
+		}
+		if w.Slide != 3 {
+			t.Errorf("W_EMOJI on slide %d: %+v", w.Slide, w)
+		}
+		emoji[w.Element]++
+	}
+	for _, id := range []string{"p#e-face", "p#e-vs16", "p#e-keycap", "p#e-flag", "p#e-pseudo", "td#e-cell"} {
+		if emoji[id] != 1 {
+			t.Errorf("%s: %d W_EMOJI warnings, want 1 (all: %v)", id, emoji[id], emoji)
+		}
+	}
+	if len(emoji) != 6 {
+		t.Errorf("W_EMOJI on %d elements, want 6: %v", len(emoji), emoji)
 	}
 }

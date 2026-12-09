@@ -1,6 +1,43 @@
 {
  "platform": "windows",
- "warnings": [],
+ "warnings": [
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "p#e-face",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  },
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "p#e-vs16",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  },
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "p#e-keycap",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  },
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "p#e-flag",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  },
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "p#e-pseudo",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  },
+  {
+   "code": "W_EMOJI",
+   "slide": 3,
+   "element": "td#e-cell",
+   "message": "emoji are drawn in black and white by PowerPoint for Windows"
+  }
+ ],
  "scene": {
   "height": 720,
   "slides": [
@@ -432,6 +469,409 @@
      }
     ],
     "notes": "First line\nsecond line\nafter a break\nA paragraph\nAnother paragraph\n  kept  spaces",
+    "source": "testdata\\fixtures\\text.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 56
+      },
+      "id": "s3-ae737348-t",
+      "kind": "text",
+      "name": "e-face",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "Launch day 🚀 is here 😀",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 93
+      },
+      "id": "s3-b1737801-t",
+      "kind": "text",
+      "name": "e-vs16",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "Made with ❤️ and coffee",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 130
+      },
+      "id": "s3-b073766e-t",
+      "kind": "text",
+      "name": "e-keycap",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "Step 1️⃣ first",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 167
+      },
+      "id": "s3-b3737b27-t",
+      "kind": "text",
+      "name": "e-flag",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "Shipping to 🇯🇵",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 204
+      },
+      "id": "s3-b2737994-t",
+      "kind": "text",
+      "name": "e-pseudo",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "⭐ ",
+           "weight": 400
+          },
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "Starred item",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 23,
+       "w": 70.672,
+       "x": 40,
+       "y": 243
+      },
+      "id": "s3-c27d5cc1",
+      "kind": "table",
+      "name": "table",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "table": {
+       "cols": [
+        70.672
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "borders": [
+            null,
+            null,
+            null,
+            null
+           ],
+           "text": {
+            "anchor": "ctr",
+            "insets": [
+             1,
+             1,
+             1,
+             1
+            ],
+            "paras": [
+             {
+              "align": "l",
+              "ascentPx": 14,
+              "descentPx": 3,
+              "lineHeightPx": 18,
+              "runs": [
+               {
+                "color": {
+                 "a": 1,
+                 "b": 17,
+                 "g": 17,
+                 "r": 17
+                },
+                "family": "Arial",
+                "sizePx": 16,
+                "text": "Done ✅",
+                "weight": 400
+               }
+              ]
+             }
+            ],
+            "singleLine": false,
+            "wrap": true
+           }
+          }
+         ],
+         "h": 23
+        }
+       ]
+      }
+     },
+     {
+      "box": {
+       "h": 21,
+       "w": 1200,
+       "x": 40,
+       "y": 284
+      },
+      "id": "s3-b4737cba-t",
+      "kind": "text",
+      "name": "e-plain",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 14,
+         "descentPx": 3,
+         "lineHeightPx": 18,
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "family": "Arial",
+           "sizePx": 16,
+           "text": "© 2026 Example™ ↔ ✓ no emoji here",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
     "source": "testdata\\fixtures\\text.html"
    }
   ],

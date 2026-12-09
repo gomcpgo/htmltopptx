@@ -858,9 +858,15 @@
     st.lines[i] += (gap && st.lines[i] ? ' ' : '') + word;
   }
 
+  // Characters Chrome draws from a colour emoji font: emoji-presentation
+  // characters, pictographs followed by VS16, and keycap sequences. Plain ©,
+  // ™ or ↔ are text-presentation by default and do not count.
+  const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️|[#*0-9]️?⃣/u;
+
   function addText(st, tn, raw, t, el) {
     const ws = t._ws || 'normal';
     raw = transformText(raw, t._transform, el);
+    if (EMOJI.test(raw)) warn('W_EMOJI', el, 'emoji are drawn in black and white by PowerPoint for Windows');
     if (/^(pre|pre-wrap|break-spaces)$/.test(ws)) {
       st.exact = false;
       const parts = raw.replace(/\r\n?/g, '\n').split('\n');
