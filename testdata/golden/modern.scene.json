@@ -64,6 +64,9 @@
          "ascentPx": 13,
          "descentPx": 3,
          "lineHeightPx": 16,
+         "room": {
+          "shrinkPx": 360.844
+         },
          "runs": [
           {
            "caps": "all",
@@ -121,6 +124,10 @@
           "Growth that",
           "compounds"
          ],
+         "room": {
+          "growPx": 236.9,
+          "shrinkPx": 159.906
+         },
          "runs": [
           {
            "bold": true,
@@ -192,6 +199,10 @@
           "Revenue is up across every region, and retention has",
           "never been higher."
          ],
+         "room": {
+          "growPx": 49.213,
+          "shrinkPx": 6.375
+         },
          "runs": [
           {
            "color": {
@@ -306,6 +317,9 @@
            "ascentPx": 12,
            "descentPx": 3,
            "lineHeightPx": 15,
+           "room": {
+            "shrinkPx": 0
+           },
            "runs": [
             {
              "color": {
@@ -414,6 +428,9 @@
            "ascentPx": 36,
            "descentPx": 8,
            "lineHeightPx": 45,
+           "room": {
+            "shrinkPx": 26.578
+           },
            "runs": [
             {
              "bold": true,
@@ -466,6 +483,9 @@
            "ascentPx": 16,
            "descentPx": 4,
            "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 0
+           },
            "runs": [
             {
              "color": {
@@ -517,6 +537,9 @@
            "ascentPx": 12,
            "descentPx": 3,
            "lineHeightPx": 15,
+           "room": {
+            "shrinkPx": 48
+           },
            "runs": [
             {
              "color": {
@@ -625,6 +648,9 @@
            "ascentPx": 36,
            "descentPx": 8,
            "lineHeightPx": 45,
+           "room": {
+            "shrinkPx": 49.938
+           },
            "runs": [
             {
              "bold": true,
@@ -677,6 +703,9 @@
            "ascentPx": 16,
            "descentPx": 4,
            "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 21.938
+           },
            "runs": [
             {
              "color": {
@@ -728,6 +757,9 @@
            "ascentPx": 12,
            "descentPx": 3,
            "lineHeightPx": 15,
+           "room": {
+            "shrinkPx": 0
+           },
            "runs": [
             {
              "color": {
@@ -836,6 +868,9 @@
            "ascentPx": 36,
            "descentPx": 8,
            "lineHeightPx": 45,
+           "room": {
+            "shrinkPx": 41.063
+           },
            "runs": [
             {
              "bold": true,
@@ -888,6 +923,9 @@
            "ascentPx": 16,
            "descentPx": 4,
            "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 0
+           },
            "runs": [
             {
              "color": {
@@ -939,6 +977,9 @@
            "ascentPx": 12,
            "descentPx": 3,
            "lineHeightPx": 15,
+           "room": {
+            "shrinkPx": 52.516
+           },
            "runs": [
             {
              "color": {
@@ -1052,6 +1093,9 @@
          "ascentPx": 36,
          "descentPx": 8,
          "lineHeightPx": 45,
+         "room": {
+          "shrinkPx": 905.297
+         },
          "runs": [
           {
            "bold": true,
@@ -1180,6 +1224,9 @@
            "ascentPx": 13,
            "descentPx": 3,
            "lineHeightPx": 16,
+           "room": {
+            "shrinkPx": 265.453
+           },
            "runs": [
             {
              "bold": true,
@@ -1232,6 +1279,9 @@
            "ascentPx": 18,
            "descentPx": 4,
            "lineHeightPx": 23,
+           "room": {
+            "shrinkPx": 280.219
+           },
            "runs": [
             {
              "bold": true,
@@ -1288,6 +1338,10 @@
             "Chrome lays out the HTML exactly as a browser",
             "would."
            ],
+           "room": {
+            "growPx": 39.105,
+            "shrinkPx": 8.422
+           },
            "runs": [
             {
              "color": {
@@ -1445,6 +1499,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -1496,6 +1553,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -1647,6 +1707,9 @@
            "ascentPx": 13,
            "descentPx": 3,
            "lineHeightPx": 16,
+           "room": {
+            "shrinkPx": 263.141
+           },
            "runs": [
             {
              "bold": true,
@@ -1699,6 +1762,9 @@
            "ascentPx": 18,
            "descentPx": 4,
            "lineHeightPx": 23,
+           "room": {
+            "shrinkPx": 260.188
+           },
            "runs": [
             {
              "bold": true,
@@ -1790,6 +1856,10 @@
               "Geometry and computed styles are read for",
               "every element."
              ],
+             "room": {
+              "growPx": 7.683,
+              "shrinkPx": 33.172
+             },
              "runs": [
               {
                "color": {
@@ -1953,6 +2023,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -2004,6 +2077,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -2155,6 +2231,9 @@
            "ascentPx": 13,
            "descentPx": 3,
            "lineHeightPx": 16,
+           "room": {
+            "shrinkPx": 248.344
+           },
            "runs": [
             {
              "bold": true,
@@ -2207,6 +2286,9 @@
            "ascentPx": 18,
            "descentPx": 4,
            "lineHeightPx": 23,
+           "room": {
+            "shrinkPx": 278.359
+           },
            "runs": [
             {
              "bold": true,
@@ -2263,6 +2345,10 @@
             "Each element becomes a native DrawingML",
             "object."
            ],
+           "room": {
+            "growPx": 13.308,
+            "shrinkPx": 35.063
+           },
            "runs": [
             {
              "color": {
@@ -2390,6 +2476,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -2441,6 +2530,9 @@
              "ascentPx": 12,
              "descentPx": 3,
              "lineHeightPx": 15,
+             "room": {
+              "shrinkPx": 0
+             },
              "runs": [
               {
                "color": {
@@ -2605,6 +2697,9 @@
            "ascentPx": 14,
            "descentPx": 3,
            "lineHeightPx": 18,
+           "room": {
+            "shrinkPx": 224.844
+           },
            "runs": [
             {
              "color": {
@@ -2765,6 +2860,9 @@
            "ascentPx": 14,
            "descentPx": 3,
            "lineHeightPx": 18,
+           "room": {
+            "shrinkPx": 215.984
+           },
            "runs": [
             {
              "color": {
@@ -2925,6 +3023,9 @@
            "ascentPx": 14,
            "descentPx": 3,
            "lineHeightPx": 18,
+           "room": {
+            "shrinkPx": 238.203
+           },
            "runs": [
             {
              "color": {
@@ -3085,6 +3186,9 @@
            "ascentPx": 14,
            "descentPx": 3,
            "lineHeightPx": 18,
+           "room": {
+            "shrinkPx": 225.734
+           },
            "runs": [
             {
              "color": {
@@ -3210,6 +3314,9 @@
          "ascentPx": 11,
          "descentPx": 3,
          "lineHeightPx": 14,
+         "room": {
+          "shrinkPx": 0
+         },
          "runs": [
           {
            "color": {
@@ -3261,6 +3368,9 @@
          "ascentPx": 11,
          "descentPx": 3,
          "lineHeightPx": 14,
+         "room": {
+          "shrinkPx": 0
+         },
          "runs": [
           {
            "color": {

@@ -75,7 +75,7 @@ type Options struct {
 
 	// Mapping
 	TextWrap     TextWrap
-	WrapSlack    float64           // 0 = default 0.02; <0 disables
+	WrapSlack    float64           // most width a text box gains or loses, as a fraction (0 = default 0.02; <0 disables)
 	NoGroup      bool              // do not emit containers as groups
 	FontMap      map[string]string // CSS family[:weight] -> PPTX typeface
 	RasterScale  float64           // device pixel ratio for rasterized elements; default 2

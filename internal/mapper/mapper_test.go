@@ -360,6 +360,26 @@ func TestWrapModes(t *testing.T) {
 	x, _ = render(t, Options{K: 9525}, text(body("l", true, false)))
 	want(t, x, `<a:ext cx="1905000" cy="476250"/>`)
 
+	// Measured room: the text area goes to the middle of the range that keeps
+	// Chrome's breaks. Shrink 3, grow 1: 1px narrower, and the box stays put
+	// on the aligned side.
+	measured := func(align string, room *scene.Room) *scene.TextBody {
+		tb := body(align, true, false)
+		tb.Paras[0].Room = room
+		return tb
+	}
+	x, _ = render(t, o, text(measured("l", &scene.Room{ShrinkPx: 3, GrowPx: 1})))
+	want(t, x, `wrap="square"`, `<a:off x="952500" y="0"/><a:ext cx="1895475" cy="476250"/>`)
+	x, _ = render(t, o, text(measured("r", &scene.Room{ShrinkPx: 3, GrowPx: 1})))
+	want(t, x, `<a:off x="962025" y="0"/><a:ext cx="1895475" cy="476250"/>`)
+	x, _ = render(t, o, card(measured("l", &scene.Room{ShrinkPx: 3, GrowPx: 1})))
+	want(t, x, `<a:ext cx="1905000" cy="476250"/>`, `lIns="95250"`, `rIns="104775"`)
+	// Plenty of room: capped at WrapSlack. No soft wrap: WrapSlack.
+	x, _ = render(t, o, text(measured("l", &scene.Room{ShrinkPx: 20, GrowPx: 30})))
+	want(t, x, `<a:ext cx="1943100" cy="476250"/>`)
+	x, _ = render(t, o, text(measured("l", &scene.Room{ShrinkPx: 2})))
+	want(t, x, `<a:ext cx="1943100" cy="476250"/>`)
+
 	// Single-line text never wraps. A plain text box gets spare width (2% +
 	// 2px) for viewers that ignore wrap="none"; a decorated shape keeps its box.
 	x, _ = render(t, o, text(body("l", true, true)))
@@ -412,7 +432,8 @@ func TestPreserveLines(t *testing.T) {
 		{[]scene.Run{r("a b"), br, r("c d e")}, []string{"a b", "c d", "e"}, "a b|c d|e", true},
 		{[]scene.Run{r("a"), br, br, r("b c")}, []string{"a", "", "b", "c"}, "a||b|c", true},
 		{[]scene.Run{r("a b c")}, []string{"a b c"}, "a b c", true},
-		{[]scene.Run{r("abcdef")}, []string{"abc", "def"}, "", false}, // a broken word
+		{[]scene.Run{r("abcdef")}, []string{"abc", "def"}, "", false},                               // a broken word
+		{[]scene.Run{r("a well-known b")}, []string{"a well-", "known b"}, "a well-|known b", true}, // a break after a hyphen
 		{[]scene.Run{r("a b c")}, []string{"a b", "x"}, "", false},
 		{[]scene.Run{r("a b"), br, r("c")}, []string{"a", "b c"}, "", false}, // hard break inside a visual line
 	}
@@ -713,6 +734,29 @@ func TestWholeTextLinkGoesOnTheShape(t *testing.T) {
 	x, _ = render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "p", Box: scene.Rect{W: 200, H: 40},
 		Text: textBody(true, run("Read ", ""), run("more", url))})
 	want(t, x, `<p:cNvPr id="2" name="p"/>`, `<a:hlinkClick r:id="rIdL1"><a:extLst>`)
+}
+
+func TestWrapExtra(t *testing.T) {
+	para := func(room *scene.Room) scene.Para { return scene.Para{Room: room} }
+	cases := []struct {
+		paras []scene.Para
+		limit float64
+		want  float64
+	}{
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 3, GrowPx: 1})}, 4, -1},
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 1, GrowPx: 5})}, 4, 2},
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 0.5, GrowPx: 20})}, 4, 4},                                           // capped
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 20, GrowPx: 0.5})}, 4, -4},                                          // capped the other way
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 6, GrowPx: 2}), para(&scene.Room{ShrinkPx: 1, GrowPx: 9})}, 4, 0.5}, // tightest of each
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 6})}, 4, 4},                                                         // no soft wrap
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 3, GrowPx: 1}), para(nil)}, 4, 4},                                   // not measured
+		{[]scene.Para{para(&scene.Room{ShrinkPx: 3, GrowPx: 1})}, 0, 0},                                              // slack off
+	}
+	for i, c := range cases {
+		if got := wrapExtra(c.paras, c.limit); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("case %d: got %v, want %v", i, got, c.want)
+		}
+	}
 }
 
 func TestTabSizeBecomesDefaultTabStops(t *testing.T) {

@@ -212,6 +212,20 @@ type Para struct {
 	// recorded only for wrapped multi-line paragraphs and is used only with
 	// TextWrap=PreserveLines.
 	Lines []string `json:"lines,omitempty"`
+	// Room says how much the text width can change before Chrome's line
+	// breaks would change. nil when the lines could not be measured.
+	Room *Room `json:"room,omitempty"`
+}
+
+// Room is the margin a wrapped paragraph has around Chrome's line breaks,
+// in px of text width.
+type Room struct {
+	// ShrinkPx is the smallest free space at the end of a line: a narrower
+	// text area makes that line overflow onto the next.
+	ShrinkPx float64 `json:"shrinkPx"`
+	// GrowPx is the smallest extra width that would let a line take the
+	// first word of the line after it. 0 when no line ends in a soft wrap.
+	GrowPx float64 `json:"growPx,omitempty"`
 }
 
 // Bullet kinds.

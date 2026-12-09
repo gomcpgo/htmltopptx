@@ -63,6 +63,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 161.938
+         },
          "runs": [
           {
            "color": {
@@ -124,6 +127,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 135.922
+         },
          "runs": [
           {
            "color": {
@@ -194,6 +200,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 160.938
+         },
          "runs": [
           {
            "color": {
@@ -255,6 +264,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 165.953
+         },
          "runs": [
           {
            "color": {
@@ -316,6 +328,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 111.906
+         },
          "runs": [
           {
            "color": {
@@ -417,6 +432,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 147.922
+         },
          "runs": [
           {
            "color": {
@@ -518,6 +536,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 108.906
+         },
          "runs": [
           {
            "color": {
@@ -579,6 +600,9 @@
          "ascentPx": 16,
          "descentPx": 4,
          "lineHeightPx": 21,
+         "room": {
+          "shrinkPx": 160.953
+         },
          "runs": [
           {
            "color": {
@@ -639,6 +663,9 @@
          "ascentPx": 18,
          "descentPx": 4,
          "lineHeightPx": 23,
+         "room": {
+          "shrinkPx": 90.359
+         },
          "runs": [
           {
            "color": {
@@ -691,6 +718,9 @@
          "ascentPx": 18,
          "descentPx": 4,
          "lineHeightPx": 23,
+         "room": {
+          "shrinkPx": 1027.672
+         },
          "runs": [
           {
            "color": {

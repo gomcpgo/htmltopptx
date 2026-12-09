@@ -2648,7 +2648,7 @@
 <p:spPr>
 <a:xfrm>
 <a:off x="10106025" y="866775"/>
-<a:ext cx="1729359" cy="495300"/>
+<a:ext cx="1685887" cy="495300"/>
 </a:xfrm>
 <a:prstGeom prst="rect">
 <a:avLst/>
@@ -3036,7 +3036,7 @@
 </a:ln>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="square" lIns="80963" tIns="76200" rIns="46863" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="square" lIns="80963" tIns="76200" rIns="115062" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
