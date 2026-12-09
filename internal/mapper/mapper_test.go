@@ -722,3 +722,35 @@ func TestTabSizeBecomesDefaultTabStops(t *testing.T) {
 	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1, Text: tb})
 	want(t, x, `<a:pPr algn="l" defTabSz="914400">`, `<a:t>a&#9;b</a:t>`)
 }
+
+func TestFontFaces(t *testing.T) {
+	run := func(text, family, face string, weight int) scene.Run {
+		return scene.Run{Text: text, Family: family, Face: face, SizePx: 16, Weight: weight, Bold: weight >= 600, Color: black}
+	}
+	x, m := render(t, Options{K: 9525, FontMap: map[string]string{"segoe ui light": "Segoe UI Light Mapped"}},
+		scene.Node{Kind: scene.KindText, Name: "t", Box: scene.Rect{W: 300, H: 40}, Opacity: 1, Text: textBody(true,
+			run("black", "Arial", "Arial Black", 900),              // a face of its own: bold off
+			run("semibold", "Segoe UI", "Segoe UI Semibold", 600),  // likewise
+			run("light", "Segoe UI", "Segoe UI Light", 300),        // the FontMap applies to the face
+			run("same", "Times New Roman", "Times New Roman", 900), // Chrome drew the bold face
+			run("thin", "Arial", "Arial", 300),                     // Chrome drew the regular face
+			run("guess", "Bahnschrift", "", 300),                   // unknown: approximated, warned
+			run("guess2", "Bahnschrift", "", 600),                  // another weight: warned again
+		)})
+	want(t, x,
+		`<a:rPr sz="1200" b="0" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:latin typeface="Arial Black"/></a:rPr><a:t>black</a:t>`,
+		`b="0" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:latin typeface="Segoe UI Semibold"/></a:rPr><a:t>semibold</a:t>`,
+		`<a:latin typeface="Segoe UI Light Mapped"/></a:rPr><a:t>light</a:t>`,
+		`b="1" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:latin typeface="Times New Roman"/></a:rPr><a:t>same</a:t>`,
+		`b="0" dirty="0"><a:solidFill><a:srgbClr val="000000"/></a:solidFill><a:latin typeface="Arial"/></a:rPr><a:t>thin</a:t>`,
+	)
+	var got []string
+	for _, w := range m.Warnings() {
+		if w.Code == "W_FONT_WEIGHT" {
+			got = append(got, w.Message[:strings.Index(w.Message, ";")])
+		}
+	}
+	if len(got) != 2 || !strings.Contains(got[0], "Bahnschrift\" is used at weight 300") || !strings.Contains(got[1], "weight 600") {
+		t.Errorf("W_FONT_WEIGHT warnings = %q, want one each for Bahnschrift 300 and 600", got)
+	}
+}

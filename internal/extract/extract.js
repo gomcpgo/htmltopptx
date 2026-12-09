@@ -590,33 +590,60 @@
     }
     return false;
   }
+  // resolveFamily works out the font of a run. Web fonts keep their CSS
+  // name. Every other family is resolved by Chrome itself: an off-page probe
+  // per (family list, weight, style, stretch), and the Go side asks which
+  // platform font drew it. That turns aliases into the real font (Helvetica
+  // is Arial on Windows) and generic families into a name.
+  //  - family: the font at the regular or bold weight, the two faces
+  //    PowerPoint picks by itself from the b attribute.
+  //  - face: for any other weight or a font-stretch, a second probe. When
+  //    Chrome drew a face that is a family of its own (Arial Black, Segoe UI
+  //    Semibold, Calibri Light), the Go side writes that name.
+  const fontProbes = new Map();
+  function fontProbe(cs, weight, stretch, generic, named, ref) {
+    const key = [cs.fontFamily, weight, cs.fontStyle, stretch].join('|');
+    let id = fontProbes.get(key);
+    if (id) return id;
+    id = OUT.probes.length + 1;
+    const span = document.createElement('span');
+    span.setAttribute('data-h2p-probe', String(id));
+    span.style.fontFamily = cs.fontFamily;
+    span.style.fontWeight = String(weight);
+    span.style.fontStyle = cs.fontStyle;
+    span.style.fontStretch = stretch;
+    span.textContent = 'The quick brown fox 0123456789';
+    document.body.appendChild(span);
+    const p = { id, generic, named, css: key };
+    if (ref) { p.kind = 'face'; p.ref = ref; }
+    OUT.probes.push(p);
+    fontProbes.set(key, id);
+    return id;
+  }
   function resolveFamily(cs) {
-    const key = cs.fontFamily;
+    const weight = parseInt(cs.fontWeight, 10) || 400;
+    const stretch = cs.fontStretch || '100%';
+    const key = [cs.fontFamily, weight, cs.fontStyle, stretch].join('|');
     let f = famCache.get(key);
     if (f) return f;
     if (!webFamilies) {
       webFamilies = new Set();
       for (const face of document.fonts) if (face.status === 'loaded') webFamilies.add(unquote(face.family).toLowerCase());
     }
-    const list = splitTop(key, ',').map(unquote);
+    const list = splitTop(cs.fontFamily, ',').map(unquote);
+    let named = '';
     for (const name of list) {
       const lower = name.toLowerCase();
       if (GENERIC.has(lower)) break;
       if (webFamilies.has(lower)) { f = { family: name, web: true }; break; }
-      if (installed(name)) { f = { family: name, web: false }; break; }
+      if (installed(name)) { named = name; break; }
     }
     if (!f) {
-      // Resolved by a generic family or the browser default: the Go side asks
-      // Chrome which platform font it actually used for this probe.
-      const id = OUT.probes.length + 1;
-      const span = document.createElement('span');
-      span.setAttribute('data-h2p-probe', String(id));
-      span.style.fontFamily = key;
-      span.textContent = 'The quick brown fox 0123456789';
-      document.body.appendChild(span);
       const generic = list.map((n) => n.toLowerCase()).find((n) => GENERIC.has(n)) || '';
-      OUT.probes.push({ id, generic, css: key });
+      const ref = weight >= 600 ? 700 : 400;
+      const id = fontProbe(cs, ref, '100%', generic, named, 0);
       f = { family: '@probe:' + id, web: false };
+      if (weight !== ref || !/^(100%|normal)$/.test(stretch)) f.face = '@probe:' + fontProbe(cs, weight, stretch, generic, named, id);
     }
     famCache.set(key, f);
     return f;
@@ -707,6 +734,7 @@
     const t = {
       family: fam.family,
       webFont: fam.web,
+      face: fam.face,
       sizePx: px(cs.fontSize) * L,
       weight,
       bold: weight >= 600,

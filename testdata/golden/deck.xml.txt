@@ -565,7 +565,7 @@
 <a:solidFill>
 <a:srgbClr val="92400E"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>New</a:t>
 </a:r>
@@ -607,7 +607,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Editable slides from HTML</a:t>
 </a:r>
@@ -651,7 +651,7 @@
 <a:alpha val="80000"/>
 </a:srgbClr>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Text stays text, boxes stay shapes. </a:t>
 </a:r>
@@ -660,7 +660,7 @@
 <a:solidFill>
 <a:srgbClr val="FDE68A"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 <a:hlinkClick r:id="rId2">
 <a:extLst>
 <a:ext uri="{A12FA001-AC4F-418D-AE19-62706E023703}">
@@ -779,7 +779,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>          </a:t>
 </a:r>
@@ -788,7 +788,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t> &amp; shapes</a:t>
 </a:r>
@@ -844,7 +844,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Cards</a:t>
 </a:r>
@@ -957,7 +957,7 @@
 <a:solidFill>
 <a:srgbClr val="1E3A8A"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Fast</a:t>
 </a:r>
@@ -999,7 +999,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Uses headless Chrome as the layout engine, so what you see is what you get.</a:t>
 </a:r>
@@ -1089,7 +1089,7 @@
 <a:solidFill>
 <a:srgbClr val="1E3A8A"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Native</a:t>
 </a:r>
@@ -1131,7 +1131,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Every element is rebuilt as a </a:t>
 </a:r>
@@ -1140,7 +1140,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>DrawingML</a:t>
 </a:r>
@@ -1149,7 +1149,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t> object with </a:t>
 </a:r>
@@ -1158,7 +1158,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>runs</a:t>
 </a:r>
@@ -1167,7 +1167,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>, </a:t>
 </a:r>
@@ -1176,7 +1176,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>underline</a:t>
 </a:r>
@@ -1185,7 +1185,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t> and H</a:t>
 </a:r>
@@ -1194,7 +1194,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>2</a:t>
 </a:r>
@@ -1203,7 +1203,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>O.</a:t>
 </a:r>
@@ -1319,7 +1319,7 @@
 <a:solidFill>
 <a:srgbClr val="1E3A8A"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Accent</a:t>
 </a:r>
@@ -1361,7 +1361,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Per-side border becomes thin rectangles.</a:t>
 </a:r>
@@ -1408,7 +1408,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Get started</a:t>
 </a:r>
@@ -1452,7 +1452,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Rotated</a:t>
 </a:r>
@@ -1526,7 +1526,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Lists</a:t>
 </a:r>
@@ -1569,7 +1569,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>First bullet</a:t>
 </a:r>
@@ -1586,7 +1586,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Second bullet with </a:t>
 </a:r>
@@ -1595,7 +1595,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>bold</a:t>
 </a:r>
@@ -1612,7 +1612,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Nested item</a:t>
 </a:r>
@@ -1629,7 +1629,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Another nested item</a:t>
 </a:r>
@@ -1646,7 +1646,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Third bullet</a:t>
 </a:r>
@@ -1689,7 +1689,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Numbered three</a:t>
 </a:r>
@@ -1706,7 +1706,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Numbered four</a:t>
 </a:r>
@@ -1762,7 +1762,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Pseudo dot item</a:t>
 </a:r>
@@ -1827,7 +1827,7 @@
 <a:solidFill>
 <a:srgbClr val="7C3AED"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>“</a:t>
 </a:r>
@@ -1836,7 +1836,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Quoted text</a:t>
 </a:r>
@@ -1878,7 +1878,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>This paragraph is long enough that it has to wrap onto several lines inside its narrow box.</a:t>
 </a:r>
@@ -1952,7 +1952,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Table</a:t>
 </a:r>
@@ -1997,7 +1997,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Region</a:t>
 </a:r>
@@ -2048,7 +2048,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Q1</a:t>
 </a:r>
@@ -2099,7 +2099,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Q2</a:t>
 </a:r>
@@ -2150,7 +2150,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Total</a:t>
 </a:r>
@@ -2203,7 +2203,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>North</a:t>
 </a:r>
@@ -2254,7 +2254,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>120</a:t>
 </a:r>
@@ -2305,7 +2305,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>140</a:t>
 </a:r>
@@ -2356,7 +2356,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>260</a:t>
 </a:r>
@@ -2409,7 +2409,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>South</a:t>
 </a:r>
@@ -2458,7 +2458,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>merged 210</a:t>
 </a:r>
@@ -2529,7 +2529,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>210</a:t>
 </a:r>
@@ -2580,7 +2580,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>East &amp; West</a:t>
 </a:r>
@@ -2631,7 +2631,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>90</a:t>
 </a:r>
@@ -2682,7 +2682,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>95</a:t>
 </a:r>
@@ -2733,7 +2733,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>185</a:t>
 </a:r>
@@ -2808,7 +2808,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>70</a:t>
 </a:r>
@@ -2857,7 +2857,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>75</a:t>
 </a:r>
@@ -2906,7 +2906,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>145</a:t>
 </a:r>
@@ -3012,7 +3012,7 @@
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Images &amp; rasters</a:t>
 </a:r>
@@ -3222,7 +3222,7 @@
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Image fill</a:t>
 </a:r>
@@ -3282,12 +3282,12 @@
 </a:clrScheme>
 <a:fontScheme name="htmltopptx">
 <a:majorFont>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 <a:ea typeface=""/>
 <a:cs typeface=""/>
 </a:majorFont>
 <a:minorFont>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 <a:ea typeface=""/>
 <a:cs typeface=""/>
 </a:minorFont>
@@ -3395,12 +3395,12 @@
 </a:clrScheme>
 <a:fontScheme name="htmltopptx">
 <a:majorFont>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 <a:ea typeface=""/>
 <a:cs typeface=""/>
 </a:majorFont>
 <a:minorFont>
-<a:latin typeface="Helvetica"/>
+<a:latin typeface="Arial"/>
 <a:ea typeface=""/>
 <a:cs typeface=""/>
 </a:minorFont>

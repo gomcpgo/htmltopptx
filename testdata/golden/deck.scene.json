@@ -146,7 +146,7 @@
             "g": 64,
             "r": 146
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "letterSpacingPx": 1,
            "sizePx": 16,
            "text": "New",
@@ -199,7 +199,7 @@
             "g": 255,
             "r": 255
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 56,
            "text": "Editable slides from HTML",
            "weight": 700
@@ -250,7 +250,7 @@
             "g": 255,
             "r": 255
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Text stays text, boxes stay shapes. ",
            "weight": 400
@@ -262,7 +262,7 @@
             "g": 230,
             "r": 253
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "link": "https://example.com/docs",
            "sizePx": 22,
            "text": "Read the docs",
@@ -367,7 +367,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 36,
              "text": "          ",
              "weight": 700
@@ -380,7 +380,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 36,
              "text": " \u0026 shapes",
              "weight": 700
@@ -440,7 +440,7 @@
                 "g": 41,
                 "r": 31
                },
-               "family": "Helvetica",
+               "family": "Arial",
                "sizePx": 36,
                "text": "Cards",
                "weight": 700
@@ -599,7 +599,7 @@
               "g": 58,
               "r": 30
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 24,
              "text": "Fast",
              "weight": 700
@@ -655,7 +655,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "Uses headless Chrome as the layout engine, so what you see is what you get.",
              "weight": 400
@@ -775,7 +775,7 @@
               "g": 58,
               "r": 30
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 24,
              "text": "Native",
              "weight": 700
@@ -831,7 +831,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "Every element is rebuilt as a ",
              "weight": 400
@@ -844,7 +844,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "DrawingML",
              "weight": 700
@@ -856,7 +856,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": " object with ",
              "weight": 400
@@ -868,7 +868,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "italic": true,
              "sizePx": 17,
              "text": "runs",
@@ -881,7 +881,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": ", ",
              "weight": 400
@@ -893,7 +893,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "underline",
              "underline": true,
@@ -906,7 +906,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": " and H",
              "weight": 400
@@ -919,7 +919,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "2",
              "weight": 400
@@ -931,7 +931,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "O.",
              "weight": 400
@@ -1080,7 +1080,7 @@
               "g": 58,
               "r": 30
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 24,
              "text": "Accent",
              "weight": 700
@@ -1135,7 +1135,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 17,
              "text": "Per-side border becomes thin rectangles.",
              "weight": 400
@@ -1208,7 +1208,8 @@
             "g": 255,
             "r": 255
            },
-           "family": "Helvetica",
+           "face": "Arial",
+           "family": "Arial",
            "sizePx": 20,
            "text": "Get started",
            "weight": 600
@@ -1269,7 +1270,7 @@
             "g": 255,
             "r": 255
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 20,
            "text": "Rotated",
            "weight": 400
@@ -1335,7 +1336,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 36,
            "text": "Lists",
            "weight": 700
@@ -1392,7 +1393,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "First bullet",
            "weight": 400
@@ -1418,7 +1419,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Second bullet with ",
            "weight": 400
@@ -1431,7 +1432,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "bold",
            "weight": 700
@@ -1458,7 +1459,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Nested item",
            "weight": 400
@@ -1485,7 +1486,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Another nested item",
            "weight": 400
@@ -1511,7 +1512,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Third bullet",
            "weight": 400
@@ -1569,7 +1570,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Numbered three",
            "weight": 400
@@ -1596,7 +1597,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Numbered four",
            "weight": 400
@@ -1656,7 +1657,7 @@
               "g": 41,
               "r": 31
              },
-             "family": "Helvetica",
+             "family": "Arial",
              "sizePx": 22,
              "text": "Pseudo dot item",
              "weight": 400
@@ -1747,7 +1748,7 @@
             "g": 58,
             "r": 124
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 48,
            "text": "“",
            "weight": 400
@@ -1759,7 +1760,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "Quoted text",
            "weight": 400
@@ -1815,7 +1816,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 22,
            "text": "This paragraph is long enough that it has to wrap onto several lines inside its narrow box.",
            "weight": 400
@@ -1881,7 +1882,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 36,
            "text": "Table",
            "weight": 700
@@ -1995,7 +1996,7 @@
                  "g": 255,
                  "r": 255
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "Region",
                 "weight": 700
@@ -2082,7 +2083,7 @@
                  "g": 255,
                  "r": 255
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "Q1",
                 "weight": 700
@@ -2169,7 +2170,7 @@
                  "g": 255,
                  "r": 255
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "Q2",
                 "weight": 700
@@ -2256,7 +2257,7 @@
                  "g": 255,
                  "r": 255
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "Total",
                 "weight": 700
@@ -2347,7 +2348,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "North",
                 "weight": 400
@@ -2433,7 +2434,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "120",
                 "weight": 400
@@ -2519,7 +2520,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "140",
                 "weight": 400
@@ -2606,7 +2607,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "260",
                 "weight": 700
@@ -2688,7 +2689,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "South",
                 "weight": 400
@@ -2766,7 +2767,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "merged 210",
                 "weight": 400
@@ -2852,7 +2853,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "210",
                 "weight": 400
@@ -2944,7 +2945,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "East \u0026 West",
                 "weight": 400
@@ -3030,7 +3031,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "90",
                 "weight": 400
@@ -3116,7 +3117,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "95",
                 "weight": 400
@@ -3202,7 +3203,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "185",
                 "weight": 400
@@ -3293,7 +3294,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "70",
                 "weight": 400
@@ -3370,7 +3371,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "75",
                 "weight": 400
@@ -3447,7 +3448,7 @@
                  "g": 41,
                  "r": 31
                 },
-                "family": "Helvetica",
+                "family": "Arial",
                 "sizePx": 18,
                 "text": "145",
                 "weight": 400
@@ -3519,7 +3520,7 @@
             "g": 41,
             "r": 31
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 36,
            "text": "Images \u0026 rasters",
            "weight": 700
@@ -3812,7 +3813,7 @@
             "g": 255,
             "r": 255
            },
-           "family": "Helvetica",
+           "family": "Arial",
            "sizePx": 20,
            "text": "Image fill",
            "weight": 400

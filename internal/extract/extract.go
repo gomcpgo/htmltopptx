@@ -132,8 +132,11 @@ type jsRaster struct {
 
 type jsProbe struct {
 	ID      int    `json:"id"`
-	Generic string `json:"generic"`
-	Kind    string `json:"kind"` // "" family, "ea" or "cs" script fallback
+	CSS     string `json:"css"`     // what was probed, for the debug log
+	Generic string `json:"generic"` // the generic family in the list, if any
+	Named   string `json:"named"`   // the first installed family in the list, if any
+	Kind    string `json:"kind"`    // "" family, "face" weight or stretch, "ea" or "cs" script fallback
+	Ref     int    `json:"ref"`     // for "face": the probe of the regular or bold face
 }
 
 type jsOut struct {
@@ -685,6 +688,8 @@ func (t *tab) resolve(ctx context.Context) error {
 	return nil
 }
 
+// probeFonts asks Chrome which platform font drew each probe the page
+// script made and returns the names by probe key ("@probe:N").
 func (t *tab) probeFonts(ctx context.Context) map[string]string {
 	out := map[string]string{}
 	if len(t.js.Probes) == 0 {
@@ -698,46 +703,87 @@ func (t *tab) probeFonts(ctx context.Context) map[string]string {
 	ok := t.call(ctx, "DOM.enable", nil, nil) == nil &&
 		t.call(ctx, "CSS.enable", nil, nil) == nil &&
 		t.call(ctx, "DOM.getDocument", m{"depth": 0}, &doc) == nil
+	seen := map[int]platformFont{}
 	for _, p := range t.js.Probes {
-		name := ""
+		var pf platformFont
 		if ok {
-			var q struct {
-				NodeID int `json:"nodeId"`
-			}
-			sel := `[data-h2p-probe="` + strconv.Itoa(p.ID) + `"]`
-			if t.call(ctx, "DOM.querySelector", m{"nodeId": doc.Root.NodeID, "selector": sel}, &q) == nil && q.NodeID != 0 {
-				var pf struct {
-					Fonts []struct {
-						FamilyName string  `json:"familyName"`
-						GlyphCount float64 `json:"glyphCount"`
-					} `json:"fonts"`
-				}
-				if t.call(ctx, "CSS.getPlatformFontsForNode", m{"nodeId": q.NodeID}, &pf) == nil {
-					best := -1.0
-					for _, f := range pf.Fonts {
-						if f.GlyphCount > best {
-							best, name = f.GlyphCount, f.FamilyName
-						}
-					}
-				}
-			}
+			pf = t.platformFont(ctx, doc.Root.NodeID, p.ID)
 		}
-		if p.Kind != "" {
+		seen[p.ID] = pf
+		key := "@probe:" + strconv.Itoa(p.ID)
+		t.log.Debug("font probe", "css", p.CSS, "kind", p.Kind, "family", pf.Family, "postscript", pf.PostScript)
+		switch p.Kind {
+		case "":
+			name := pf.Family
+			if !usableFontName(name) && p.Named != "" {
+				name = p.Named
+			}
+			out[key] = platformFontName(name, p.Generic)
+		case "face":
+			// The face Chrome drew at the run's weight, against the regular or
+			// bold face PowerPoint will pick (the ref probe).
+			ref := seen[p.Ref]
+			switch {
+			case !usableFontName(pf.Family) || !usableFontName(ref.Family):
+				// Unknown: the mapper approximates the weight and warns.
+			case !strings.EqualFold(pf.Family, ref.Family):
+				out[key] = pf.Family // a family of its own: Arial Black, Segoe UI Light
+			case pf.PostScript != "" && pf.PostScript == ref.PostScript:
+				out[key] = out["@probe:"+strconv.Itoa(p.Ref)] // the face PowerPoint picks too
+			}
+		default:
 			// A script fallback with no usable name is left to the viewer.
-			if name != "" && !strings.HasPrefix(name, ".") {
-				out["@probe:"+strconv.Itoa(p.ID)] = name
+			if usableFontName(pf.Family) {
+				out[key] = pf.Family
 			}
-			continue
 		}
-		out["@probe:"+strconv.Itoa(p.ID)] = platformFontName(name, p.Generic)
 	}
 	return out
 }
 
+// platformFont is the font Chrome drew most of a probe's glyphs with.
+type platformFont struct {
+	Family     string // the platform family name: "Arial Black", "Segoe UI Semibold"
+	PostScript string // "Arial-Black", "SegoeUI-Semibold"
+}
+
+func (t *tab) platformFont(ctx context.Context, root, id int) platformFont {
+	var q struct {
+		NodeID int `json:"nodeId"`
+	}
+	sel := `[data-h2p-probe="` + strconv.Itoa(id) + `"]`
+	if t.call(ctx, "DOM.querySelector", m{"nodeId": root, "selector": sel}, &q) != nil || q.NodeID == 0 {
+		return platformFont{}
+	}
+	var pf struct {
+		Fonts []struct {
+			FamilyName     string  `json:"familyName"`
+			PostScriptName string  `json:"postScriptName"`
+			GlyphCount     float64 `json:"glyphCount"`
+		} `json:"fonts"`
+	}
+	var best platformFont
+	if t.call(ctx, "CSS.getPlatformFontsForNode", m{"nodeId": q.NodeID}, &pf) == nil {
+		most := -1.0
+		for _, f := range pf.Fonts {
+			if f.GlyphCount > most {
+				most, best = f.GlyphCount, platformFont{f.FamilyName, f.PostScriptName}
+			}
+		}
+	}
+	return best
+}
+
+// usableFontName reports whether a platform font name can be written as a
+// typeface. Hidden system fonts (".SF NS") have no usable name.
+func usableFontName(name string) bool {
+	return name != "" && !strings.HasPrefix(name, ".") && !strings.EqualFold(name, "system-ui")
+}
+
 // platformFontName turns the font Chrome reports into a typeface name that
-// PowerPoint can use. Hidden system fonts (".SF NS") have no usable name.
+// PowerPoint can use, falling back on a common font for the generic family.
 func platformFontName(name, generic string) string {
-	if name != "" && !strings.HasPrefix(name, ".") && !strings.EqualFold(name, "system-ui") {
+	if usableFontName(name) {
 		return name
 	}
 	switch generic {
@@ -957,6 +1003,7 @@ func fixText(tb *scene.TextBody, fonts map[string]string) {
 			if name, ok := fonts[runs[r].Family]; ok {
 				runs[r].Family = name
 			}
+			runs[r].Face = fonts[runs[r].Face]         // "" when unresolved
 			runs[r].EAFamily = fonts[runs[r].EAFamily] // "" when unresolved
 			runs[r].CSFamily = fonts[runs[r].CSFamily]
 		}

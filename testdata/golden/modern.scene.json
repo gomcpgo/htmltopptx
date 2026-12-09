@@ -130,6 +130,7 @@
             "g": 244,
             "r": 243
            },
+           "face": "Arial Black",
            "family": "Arial",
            "sizePx": 60,
            "text": "Growth that ",
@@ -143,6 +144,7 @@
             "g": 140,
             "r": 129
            },
+           "face": "Arial Black",
            "family": "Arial",
            "sizePx": 60,
            "text": "compounds",

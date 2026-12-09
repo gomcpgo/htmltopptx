@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Font names resolved through Chrome: aliases and weights other than regular
+  and bold. fonts_test.go looks the elements up by id; its exact names are
+  checked on Windows only, where these fonts ship with the system.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  p { font-size: 28px; margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <p id="f-helvetica" style="font-family: Helvetica">Helvetica is an alias on Windows</p>
+  <p id="f-courier" style="font-family: Courier">Courier is an alias on Windows</p>
+  <p id="f-arial-900" style="font-weight: 900">Arial at weight 900</p>
+  <p id="f-arial-300" style="font-weight: 300">Arial at weight 300</p>
+  <p id="f-segoe-300" style="font-family: 'Segoe UI'; font-weight: 300">Segoe UI at weight 300</p>
+  <p id="f-segoe-600" style="font-family: 'Segoe UI'; font-weight: 600">Segoe UI at weight 600</p>
+  <p id="f-segoe-700" style="font-family: 'Segoe UI'; font-weight: 700">Segoe UI at weight 700</p>
+  <p id="f-serif" style="font-family: serif">The generic serif family</p>
+</section>
+</body>
+</html>

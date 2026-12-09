@@ -374,20 +374,20 @@
 </a:lnSpc>
 </a:pPr>
 <a:r>
-<a:rPr sz="4500" b="1" dirty="0">
+<a:rPr sz="4500" b="0" dirty="0">
 <a:solidFill>
 <a:srgbClr val="F3F4F6"/>
 </a:solidFill>
-<a:latin typeface="Arial"/>
+<a:latin typeface="Arial Black"/>
 </a:rPr>
 <a:t>Growth that </a:t>
 </a:r>
 <a:r>
-<a:rPr sz="4500" b="1" dirty="0">
+<a:rPr sz="4500" b="0" dirty="0">
 <a:solidFill>
 <a:srgbClr val="818CF8"/>
 </a:solidFill>
-<a:latin typeface="Arial"/>
+<a:latin typeface="Arial Black"/>
 </a:rPr>
 <a:t>compounds</a:t>
 </a:r>
