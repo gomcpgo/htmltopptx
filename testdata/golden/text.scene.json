@@ -516,6 +516,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 1011.969
+         },
          "runs": [
           {
            "color": {
@@ -567,6 +570,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 1021.781
+         },
          "runs": [
           {
            "color": {
@@ -618,6 +624,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 1110.453
+         },
          "runs": [
           {
            "color": {
@@ -669,6 +678,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 1103.328
+         },
          "runs": [
           {
            "color": {
@@ -797,6 +809,9 @@
               "ascentPx": 14,
               "descentPx": 3,
               "lineHeightPx": 18,
+              "room": {
+               "shrinkPx": 0
+              },
               "runs": [
                {
                 "color": {
@@ -854,6 +869,9 @@
          "ascentPx": 14,
          "descentPx": 3,
          "lineHeightPx": 18,
+         "room": {
+          "shrinkPx": 927.203
+         },
          "runs": [
           {
            "color": {
