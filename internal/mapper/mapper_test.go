@@ -169,9 +169,14 @@ func TestGradient(t *testing.T) {
 		Kind: scene.FillLinear, Angle: 135,
 		Stops: []scene.Stop{{Pos: 1, Color: scene.RGBA{B: 255, A: 0.5}}, {Pos: 0, Color: red}},
 	}})
-	want(t, x, `<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:srgbClr val="FF0000"/></a:gs>`+
+	// The ends are the CSS stops; stops sampled in between (GradientStops)
+	// keep PowerPoint's ramp on Chrome's.
+	want(t, x, `<a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:srgbClr val="FF0000"/></a:gs>`,
 		`<a:gs pos="100000"><a:srgbClr val="0000FF"><a:alpha val="50000"/></a:srgbClr></a:gs></a:gsLst>`+
-		`<a:lin ang="2700000" scaled="0"/></a:gradFill>`)
+			`<a:lin ang="2700000" scaled="0"/></a:gradFill>`)
+	if n := strings.Count(x, "<a:gs "); n < 10 {
+		t.Errorf("got %d stops, want the ramp sampled", n)
+	}
 }
 
 func TestPerSideBorders(t *testing.T) {

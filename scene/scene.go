@@ -277,6 +277,15 @@ type Run struct {
 	Link            string  `json:"link,omitempty"`
 	Shadow          *Shadow `json:"shadow,omitempty"` // text-shadow
 	Break           bool    `json:"break,omitempty"`  // <br>; becomes a:br
+	// Fill is a linear gradient drawn inside the glyphs (CSS
+	// background-clip: text). Color stays a solid stand-in for it. The
+	// gradient is laid out on FillBox, the box the page sizes it to. LineBox
+	// is the line the run sits on: from the start of its first character to
+	// the end of its last (trailing spaces excluded), one line height tall.
+	// All three are set together or not at all.
+	Fill    *Fill `json:"fill,omitempty"`
+	FillBox *Rect `json:"fillBox,omitempty"`
+	LineBox *Rect `json:"lineBox,omitempty"`
 }
 
 // Table is a native table. The grid is rectangular: every row has len(Cols)

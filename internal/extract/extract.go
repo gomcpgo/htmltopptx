@@ -165,7 +165,7 @@ type tab struct {
 	out      *Output
 	shots    map[string]string // raster key -> media key ("" = failed)
 	fetched  map[string]string // url -> media key ("" = unusable)
-	bgReset  bool
+	canvas   string            // page background override in effect: "", "clear" or "white"
 	triggers []string
 }
 
@@ -905,9 +905,17 @@ func (t *tab) shot(ctx context.Context, key string) string {
 	if !ok || r.Clip.Width < 0.5 || r.Clip.Height < 0.5 {
 		return ""
 	}
-	if !t.bgReset {
-		t.call(ctx, "Emulation.setDefaultBackgroundColorOverride", m{"color": m{"r": 0, "g": 0, "b": 0, "a": 0}}, nil)
-		t.bgReset = true
+	// Most rasters are cut out of the page on a transparent canvas. Blend
+	// modes and backdrop filters are captured with what is behind them
+	// (mode under*), and that includes the canvas, white as in the page.
+	canvas, alpha := "clear", 0.0
+	if strings.HasPrefix(r.Mode, "under") {
+		canvas, alpha = "white", 1
+	}
+	if t.canvas != canvas {
+		c := 255 * int(alpha)
+		t.call(ctx, "Emulation.setDefaultBackgroundColorOverride", m{"color": m{"r": c, "g": c, "b": c, "a": alpha}}, nil)
+		t.canvas = canvas
 	}
 	scale := t.o.RasterScale
 	if big := max(r.Clip.Width, r.Clip.Height) * scale; big > 8192 {

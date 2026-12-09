@@ -384,9 +384,44 @@
 </a:r>
 <a:r>
 <a:rPr sz="4500" b="0" dirty="0">
-<a:solidFill>
+<a:gradFill rotWithShape="1">
+<a:gsLst>
+<a:gs pos="0">
 <a:srgbClr val="818CF8"/>
-</a:solidFill>
+</a:gs>
+<a:gs pos="10000">
+<a:srgbClr val="8D89F1"/>
+</a:gs>
+<a:gs pos="20000">
+<a:srgbClr val="9887EB"/>
+</a:gs>
+<a:gs pos="30000">
+<a:srgbClr val="A484E4"/>
+</a:gs>
+<a:gs pos="40000">
+<a:srgbClr val="AF82DE"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="BB7FD7"/>
+</a:gs>
+<a:gs pos="60000">
+<a:srgbClr val="C67CD0"/>
+</a:gs>
+<a:gs pos="70000">
+<a:srgbClr val="D27ACA"/>
+</a:gs>
+<a:gs pos="80000">
+<a:srgbClr val="DD77C3"/>
+</a:gs>
+<a:gs pos="90000">
+<a:srgbClr val="E975BD"/>
+</a:gs>
+<a:gs pos="100000">
+<a:srgbClr val="F472B6"/>
+</a:gs>
+</a:gsLst>
+<a:lin ang="0" scaled="0"/>
+</a:gradFill>
 <a:latin typeface="Arial Black"/>
 </a:rPr>
 <a:t>compounds</a:t>
@@ -1217,6 +1252,39 @@
 <a:gs pos="0">
 <a:srgbClr val="6366F1"/>
 </a:gs>
+<a:gs pos="8333">
+<a:srgbClr val="6E64EA"/>
+</a:gs>
+<a:gs pos="16667">
+<a:srgbClr val="7A61E2"/>
+</a:gs>
+<a:gs pos="25000">
+<a:srgbClr val="855FDB"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="915CD4"/>
+</a:gs>
+<a:gs pos="41667">
+<a:srgbClr val="9C5ACC"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="A857C5"/>
+</a:gs>
+<a:gs pos="58333">
+<a:srgbClr val="B355BE"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="BE52B6"/>
+</a:gs>
+<a:gs pos="75000">
+<a:srgbClr val="CA50AF"/>
+</a:gs>
+<a:gs pos="83333">
+<a:srgbClr val="D54DA8"/>
+</a:gs>
+<a:gs pos="91667">
+<a:srgbClr val="E14BA0"/>
+</a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="EC4899"/>
 </a:gs>
@@ -1545,6 +1613,39 @@
 <a:gsLst>
 <a:gs pos="0">
 <a:srgbClr val="6366F1"/>
+</a:gs>
+<a:gs pos="8333">
+<a:srgbClr val="6E64EA"/>
+</a:gs>
+<a:gs pos="16667">
+<a:srgbClr val="7A61E2"/>
+</a:gs>
+<a:gs pos="25000">
+<a:srgbClr val="855FDB"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="915CD4"/>
+</a:gs>
+<a:gs pos="41667">
+<a:srgbClr val="9C5ACC"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="A857C5"/>
+</a:gs>
+<a:gs pos="58333">
+<a:srgbClr val="B355BE"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="BE52B6"/>
+</a:gs>
+<a:gs pos="75000">
+<a:srgbClr val="CA50AF"/>
+</a:gs>
+<a:gs pos="83333">
+<a:srgbClr val="D54DA8"/>
+</a:gs>
+<a:gs pos="91667">
+<a:srgbClr val="E14BA0"/>
 </a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="EC4899"/>
@@ -1910,6 +2011,39 @@
 <a:gsLst>
 <a:gs pos="0">
 <a:srgbClr val="6366F1"/>
+</a:gs>
+<a:gs pos="8333">
+<a:srgbClr val="6E64EA"/>
+</a:gs>
+<a:gs pos="16667">
+<a:srgbClr val="7A61E2"/>
+</a:gs>
+<a:gs pos="25000">
+<a:srgbClr val="855FDB"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="915CD4"/>
+</a:gs>
+<a:gs pos="41667">
+<a:srgbClr val="9C5ACC"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="A857C5"/>
+</a:gs>
+<a:gs pos="58333">
+<a:srgbClr val="B355BE"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="BE52B6"/>
+</a:gs>
+<a:gs pos="75000">
+<a:srgbClr val="CA50AF"/>
+</a:gs>
+<a:gs pos="83333">
+<a:srgbClr val="D54DA8"/>
+</a:gs>
+<a:gs pos="91667">
+<a:srgbClr val="E14BA0"/>
 </a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="EC4899"/>

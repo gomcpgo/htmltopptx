@@ -503,6 +503,30 @@
 <a:gs pos="0">
 <a:srgbClr val="1E3A8A"/>
 </a:gs>
+<a:gs pos="11111">
+<a:srgbClr val="283A95"/>
+</a:gs>
+<a:gs pos="22222">
+<a:srgbClr val="333AA0"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="3D3AAB"/>
+</a:gs>
+<a:gs pos="44444">
+<a:srgbClr val="483AB6"/>
+</a:gs>
+<a:gs pos="55556">
+<a:srgbClr val="523AC1"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="5D3ACC"/>
+</a:gs>
+<a:gs pos="77778">
+<a:srgbClr val="673AD7"/>
+</a:gs>
+<a:gs pos="88889">
+<a:srgbClr val="723AE2"/>
+</a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="7C3AED"/>
 </a:gs>

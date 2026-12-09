@@ -466,6 +466,57 @@
 <a:gs pos="0">
 <a:srgbClr val="EF4444"/>
 </a:gs>
+<a:gs pos="5556">
+<a:srgbClr val="E44B45"/>
+</a:gs>
+<a:gs pos="11111">
+<a:srgbClr val="D85247"/>
+</a:gs>
+<a:gs pos="16667">
+<a:srgbClr val="CD5A48"/>
+</a:gs>
+<a:gs pos="22222">
+<a:srgbClr val="C1614A"/>
+</a:gs>
+<a:gs pos="27778">
+<a:srgbClr val="B6684B"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="AB6F4D"/>
+</a:gs>
+<a:gs pos="38889">
+<a:srgbClr val="9F764E"/>
+</a:gs>
+<a:gs pos="44444">
+<a:srgbClr val="947D50"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="898551"/>
+</a:gs>
+<a:gs pos="55556">
+<a:srgbClr val="7D8C52"/>
+</a:gs>
+<a:gs pos="61111">
+<a:srgbClr val="729354"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="669A55"/>
+</a:gs>
+<a:gs pos="72222">
+<a:srgbClr val="5BA157"/>
+</a:gs>
+<a:gs pos="77778">
+<a:srgbClr val="50A858"/>
+</a:gs>
+<a:gs pos="83333">
+<a:srgbClr val="44B05A"/>
+</a:gs>
+<a:gs pos="88889">
+<a:srgbClr val="39B75B"/>
+</a:gs>
+<a:gs pos="94444">
+<a:srgbClr val="2DBE5D"/>
+</a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="22C55E"/>
 </a:gs>
@@ -2274,6 +2325,39 @@
 <a:gs pos="0">
 <a:srgbClr val="6366F1"/>
 </a:gs>
+<a:gs pos="8333">
+<a:srgbClr val="6E64EA"/>
+</a:gs>
+<a:gs pos="16667">
+<a:srgbClr val="7A61E2"/>
+</a:gs>
+<a:gs pos="25000">
+<a:srgbClr val="855FDB"/>
+</a:gs>
+<a:gs pos="33333">
+<a:srgbClr val="915CD4"/>
+</a:gs>
+<a:gs pos="41667">
+<a:srgbClr val="9C5ACC"/>
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="A857C5"/>
+</a:gs>
+<a:gs pos="58333">
+<a:srgbClr val="B355BE"/>
+</a:gs>
+<a:gs pos="66667">
+<a:srgbClr val="BE52B6"/>
+</a:gs>
+<a:gs pos="75000">
+<a:srgbClr val="CA50AF"/>
+</a:gs>
+<a:gs pos="83333">
+<a:srgbClr val="D54DA8"/>
+</a:gs>
+<a:gs pos="91667">
+<a:srgbClr val="E14BA0"/>
+</a:gs>
 <a:gs pos="100000">
 <a:srgbClr val="EC4899"/>
 </a:gs>
@@ -2490,7 +2574,9 @@
 <a:gd name="adj" fmla="val 7233"/>
 </a:avLst>
 </a:prstGeom>
-<a:noFill/>
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
 <a:ln w="9525">
 <a:solidFill>
 <a:srgbClr val="999999"/>
@@ -2790,24 +2876,25 @@
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
-<a:off x="2419350" y="2228850"/>
-<a:ext cx="747560" cy="342900"/>
+<a:off x="2414588" y="2224088"/>
+<a:ext cx="757085" cy="352425"/>
 </a:xfrm>
-<a:prstGeom prst="rect">
-<a:avLst/>
+<a:prstGeom prst="roundRect">
+<a:avLst>
+<a:gd name="adj" fmla="val 5405"/>
+</a:avLst>
 </a:prstGeom>
 <a:solidFill>
-<a:srgbClr val="F0F0F0"/>
+<a:srgbClr val="EFEFEF"/>
 </a:solidFill>
-<a:ln w="19050">
+<a:ln w="9525">
 <a:solidFill>
-<a:srgbClr val="000000"/>
+<a:srgbClr val="767676"/>
 </a:solidFill>
-<a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="161925" tIns="80963" rIns="161925" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="161108" tIns="80146" rIns="161108" bIns="89671" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
@@ -2830,6 +2917,20 @@
 </p:txBody>
 </p:sp>
 </p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="23" name="nt-opacity"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="4267200" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="4267200" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="21" name="nt-opacity"/>
@@ -2858,8 +2959,28 @@
 <a:miter lim="800000"/>
 </a:ln>
 </p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="22" name="nt-opacity"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="4267200" y="2133600"/>
+<a:ext cx="1767840" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="80963" tIns="76200" rIns="80963" bIns="85725" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="85725" tIns="80963" rIns="85725" bIns="90488" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
@@ -2872,9 +2993,7 @@
 <a:r>
 <a:rPr sz="1200" b="0" dirty="0">
 <a:solidFill>
-<a:srgbClr val="FFFFFF">
-<a:alpha val="50000"/>
-</a:srgbClr>
+<a:srgbClr val="FFFFFF"/>
 </a:solidFill>
 <a:latin typeface="Arial"/>
 </a:rPr>
@@ -2883,9 +3002,10 @@
 </a:p>
 </p:txBody>
 </p:sp>
+</p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="24" name="c"/>
+<p:cNvPr id="26" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -2899,7 +3019,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="22" name="c"/>
+<p:cNvPr id="24" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -2922,7 +3042,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="23" name="nt-png"/>
+<p:cNvPr id="25" name="nt-png"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -2947,7 +3067,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="27" name="c"/>
+<p:cNvPr id="29" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -2961,7 +3081,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="25" name="c"/>
+<p:cNvPr id="27" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -2984,7 +3104,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="26" name="nt-svg"/>
+<p:cNvPr id="28" name="nt-svg"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -3015,7 +3135,7 @@
 </p:grpSp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="28" name="nt-hidden-overflow"/>
+<p:cNvPr id="30" name="nt-hidden-overflow"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>

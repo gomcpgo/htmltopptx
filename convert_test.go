@@ -555,8 +555,12 @@ func TestModernCSSFixture(t *testing.T) {
 	if err := ooxml.Validate(buf.Bytes()); err != nil {
 		t.Fatalf("package invalid: %v", err)
 	}
-	if res.Rasterized != 1 || !hasWarning(res, "W_TEXT_GRADIENT") {
-		t.Errorf("want only the radial-gradient blob rasterized and a gradient-text warning: %+v", res)
+	if res.Rasterized != 1 || hasWarning(res, "W_TEXT_GRADIENT") {
+		t.Errorf("want only the radial-gradient blob rasterized and no gradient-text warning: %+v", res)
+	}
+	// Gradient text keeps its gradient (background-clip: text).
+	if r := findRun(&deck.Slides[0], "compounds"); r == nil || r.Fill == nil || r.Fill.Kind != scene.FillLinear || r.FillBox == nil || r.LineBox == nil {
+		t.Errorf("gradient text run = %+v", r)
 	}
 	// oklch() background is converted to sRGB.
 	if bg := deck.Slides[0].Background; bg == nil || bg.Kind != scene.FillSolid || bg.Color.A != 1 || bg.Color.B < bg.Color.R {

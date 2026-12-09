@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Compositing and effects: gradient text, opacity over a background,
+  box-shadow on a box without one, default buttons, and blend modes captured
+  with what is behind them. effects_test.go looks the elements up by id.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #111; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 40px; }
+  .grad { background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card { position: absolute; width: 260px; height: 150px; padding: 12px; font-size: 18px; }
+  .box { width: 200px; height: 90px; padding: 10px; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: gradient text. -->
+<section class="slide">
+  <h1 id="g-word" style="font-size: 48px; margin: 0 0 30px">Growth that <span id="g-word-span" class="grad">compounds</span> daily</h1>
+  <h2 id="g-block" class="grad" style="font-size: 44px; width: 520px; margin: 0 0 30px; background-image: linear-gradient(135deg, #0ea5e9, #22c55e 60%, #eab308)">A gradient heading that wraps onto two lines</h2>
+  <p id="g-inline" style="font-size: 32px; width: 560px; margin: 0 0 30px">Some plain words then <span id="g-inline-span" class="grad">an inline gradient broken across</span> two lines.</p>
+  <p id="g-tiled" style="font-size: 32px; margin: 0"><span id="g-tiled-span" class="grad" style="background-size: 50% 100%">tiled gradient</span></p>
+</section>
+
+<!-- Slide 2: opacity and shadows. -->
+<section class="slide">
+  <div class="card" style="left: 40px; top: 40px; background: #e0f2fe">
+    <div id="op-own" class="box" style="opacity: .5; background: #111; color: #fff">own fill</div>
+  </div>
+  <div class="card" style="left: 340px; top: 40px; background: #e0f2fe; opacity: .6">
+    <div id="op-parent" class="box" style="color: #000">parent fill</div>
+  </div>
+  <div class="card" style="left: 640px; top: 40px">
+    <div id="op-nofill" class="box" style="opacity: .5; color: #000">no fill</div>
+  </div>
+  <div class="card" style="left: 940px; top: 40px; background: linear-gradient(#fde68a, #f97316)">
+    <div id="op-grad" class="box" style="opacity: .5; background: #111; color: #fff">over gradient</div>
+  </div>
+  <div class="card" style="left: 40px; top: 300px; background: #fef3c7">
+    <div id="sh-solid" class="box" style="box-shadow: 0 8px 24px rgba(0,0,0,.35); border-radius: 12px">shadow</div>
+  </div>
+  <div class="card" style="left: 340px; top: 300px; background: linear-gradient(90deg, #a5b4fc, #f9a8d4)">
+    <div id="sh-grad" class="box" style="box-shadow: 0 8px 24px rgba(0,0,0,.35)">shadow on gradient</div>
+  </div>
+</section>
+
+<!-- Slide 3: buttons and blend modes. -->
+<section class="slide">
+  <button id="btn-native">button</button>
+  <button id="btn-padded" style="font-size: 16px; padding: 8px 16px; margin-left: 20px">padded button</button>
+  <button id="btn-disabled" disabled style="margin-left: 20px">disabled</button>
+  <button id="btn-author-bg" style="background: #3b82f6; color: #fff; margin-left: 20px">author background</button>
+  <button id="btn-radius" style="border-radius: 12px; margin-left: 20px">author radius</button>
+  <button id="btn-none" style="appearance: none; margin-left: 20px">appearance none</button>
+  <div style="position: absolute; left: 40px; top: 200px; width: 300px; height: 200px; background: #f59e0b">
+    <div id="fx-blend" style="position: absolute; left: 50px; top: 50px; width: 200px; height: 100px; mix-blend-mode: multiply; background: #3b82f6"></div>
+    <div id="blend-front" style="position: absolute; left: 200px; top: 60px; width: 80px; height: 40px; background: #dc2626"></div>
+  </div>
+</section>
+
+</body>
+</html>

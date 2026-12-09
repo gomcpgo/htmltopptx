@@ -396,12 +396,61 @@
 
   const DASH = { solid: 'solid', dashed: 'dash', dotted: 'dot', double: 'double' };
 
+  // Chrome draws a <button> the author did not style with its own look, not
+  // with the computed style (which says 2px outset in the system button
+  // colours). Measured in Chrome: a 1px #767676 border, an #efefef fill
+  // and corners rounded by 2.5px; disabled, a #d0d0d0 border and an #eeeeee
+  // fill; in a dark colour scheme, one colour for both (the computed
+  // background).
+  const NATIVE_PROPS = ['backgroundColor', 'backgroundImage', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'];
+  for (const s of ['Top', 'Right', 'Bottom', 'Left']) for (const p of ['Width', 'Style', 'Color']) NATIVE_PROPS.push('border' + s + p);
+  const nativeRefs = new Map();
+  // nativeButton returns the look Chrome draws a button with, or null when
+  // the author styled it. Any author background, border or radius (or
+  // appearance: none) turns the native look off, so the button's style is
+  // compared with a probe button whose author styles are reverted. The probe
+  // is added and removed in one synchronous step.
+  function nativeButton(el, cs) {
+    if (!cs.appearance || cs.appearance === 'none') return null;
+    const disabled = el.matches(':disabled');
+    const key = cs.colorScheme + '|' + disabled;
+    let ref = nativeRefs.get(key);
+    if (!ref) {
+      const wrap = document.createElement('div');
+      wrap.setAttribute('data-h2p-probe', '0');
+      wrap.style.colorScheme = cs.colorScheme;
+      const b = document.createElement('button');
+      b.style.cssText = 'all: revert';
+      b.disabled = disabled;
+      wrap.appendChild(b);
+      document.documentElement.appendChild(wrap);
+      const pcs = getComputedStyle(b);
+      ref = {};
+      for (const p of NATIVE_PROPS) ref[p] = pcs[p];
+      wrap.remove();
+      nativeRefs.set(key, ref);
+    }
+    for (const p of NATIVE_PROPS) if (cs[p] !== ref[p]) return null;
+    const bg = parseColor(cs.backgroundColor);
+    if (bg.r + bg.g + bg.b < 3 * 128) return { fill: bg, border: bg }; // dark colour scheme
+    if (disabled) return { fill: { r: 238, g: 238, b: 238, a: 1 }, border: { r: 208, g: 208, b: 208, a: 1 } };
+    return { fill: { r: 239, g: 239, b: 239, a: 1 }, border: { r: 118, g: 118, b: 118, a: 1 } };
+  }
+
   // decoration reads fill, border, radius and shadow from a computed style.
   // el/which are used for warnings only.
   function decoration(el, cs, box, L, opts) {
     const d = { fill: null, border: null, radius: [0, 0, 0, 0], shape: '', shadow: null, raster: '', visible: false };
+    const native = opts && opts.native;
+    if (native) {
+      // A native button (nativeButton): its own look, plus any box-shadow.
+      d.fill = { kind: 'solid', color: native.fill };
+      d.border = { width: L, color: native.border, dash: 'solid' };
+      const r = Math.min(2.5 * L, box.w / 2, box.h / 2);
+      d.radius = [r, r, r, r];
+    }
     const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
-    const skipFill = (opts && opts.skipFill) || clipText;
+    const skipFill = (opts && opts.skipFill) || clipText || native;
 
     // background
     if (!skipFill) {
@@ -432,7 +481,7 @@
     // borders: top, right, bottom, left
     const sides = [];
     let any = false;
-    for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
+    for (const s of native ? [] : ['Top', 'Right', 'Bottom', 'Left']) {
       const style = cs['border' + s + 'Style'];
       const width = px(cs['border' + s + 'Width']) * L;
       const color = parseColor(cs['border' + s + 'Color']);
@@ -452,9 +501,11 @@
     }
 
     // radius
-    const rr = radii(cs, box.w, box.h, L);
-    d.radius = rr.r;
-    if (rr.ellipse) d.shape = 'ellipse';
+    if (!native) {
+      const rr = radii(cs, box.w, box.h, L);
+      d.radius = rr.r;
+      if (rr.ellipse) d.shape = 'ellipse';
+    }
 
     // shadow
     const shadows = parseShadows(cs.boxShadow);
@@ -509,6 +560,102 @@
     if (changed && c.ellipse && hit.every(Boolean)) node.shape = 'ellipse';
   }
 
+  // ---------------------------------------------------------------- compositing
+
+  const WHITE = { r: 255, g: 255, b: 255, a: 1 };
+  const CLEAR = { r: 0, g: 0, b: 0, a: 0 };
+
+  // layersOf lists el and its ancestors up to the slide root, innermost
+  // first: each one's background colour, whether it has a background image
+  // (something that is not a plain colour), and its own opacity. Elements
+  // stacked behind el that are not its ancestors are not seen.
+  function layersOf(el) {
+    const root = H.state.roots[G.i];
+    const out = [];
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      const top = e === root || e === document.documentElement;
+      const clip = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+      out.push({
+        bg: clip ? CLEAR : parseColor(cs.backgroundColor),
+        img: !clip && cs.backgroundImage !== 'none',
+        op: top ? 1 : +cs.opacity,
+      });
+      if (top) break;
+    }
+    return out;
+  }
+
+  // seenColour returns what Chrome shows for colour c painted above the
+  // innermost layer's background: c over each background in turn, each
+  // element's opacity applied to everything inside it, and the page's white
+  // canvas at the end. null when a background image would show through.
+  function seenColour(c, layers) {
+    let x = c;
+    for (const l of layers) {
+      if (x.a < 0.999) {
+        if (l.img) return null;
+        x = over(x, l.bg);
+      }
+      if (l.op < 1) x = { r: x.r, g: x.g, b: x.b, a: x.a * l.op };
+    }
+    return x.a < 0.999 ? over(x, WHITE) : x;
+  }
+
+  // flattenOpacity fixes text inside an element with opacity that is drawn
+  // over a background within the same element (#20). Chrome paints the text
+  // over that background and then fades the two together; PowerPoint fades
+  // the text and the background separately, so the background shows through
+  // the text. When everything behind is a plain colour, the text gets the
+  // colour Chrome shows, fully opaque, and the caller draws it as its own
+  // node at opacity 1. Returns true when it did that; warns when it cannot.
+  const flatNodes = new WeakSet();
+  function flattenOpacity(el, paras, op) {
+    if (!(op < 0.999)) return false;
+    const layers = layersOf(el);
+    let filled = false, mixed = false;
+    for (const l of layers) {
+      filled = filled || l.bg.a > 0.003 || l.img;
+      if (l.op < 1 && filled) { mixed = true; break; }
+    }
+    if (!mixed) return false;
+    const colours = [];
+    for (const p of paras) {
+      if (p.bullet && p.bullet.color) colours.push(p.bullet.color);
+      for (const r of p.runs) {
+        if (r.break) continue;
+        colours.push(r.color);
+        if (r.highlight) colours.push(r.highlight);
+        if (r.fill) for (const s of r.fill.stops) colours.push(s.color);
+      }
+    }
+    const seen = colours.map((c) => seenColour(c, layers));
+    if (seen.some((c) => !c)) {
+      warn('W_GROUP_OPACITY', el, 'opacity is applied to the text and to the background under it separately');
+      return false;
+    }
+    let i = 0;
+    const next = (c) => { const s = seen[i++]; c.r = s.r; c.g = s.g; c.b = s.b; c.a = 1; };
+    for (const p of paras) {
+      if (p.bullet && p.bullet.color) {
+        p.bullet.color = { ...p.bullet.color };
+        next(p.bullet.color);
+      }
+      for (const r of p.runs) {
+        if (r.break) continue;
+        r.color = { ...r.color };
+        next(r.color);
+        if (r.highlight) { r.highlight = { ...r.highlight }; next(r.highlight); }
+        if (r.fill) {
+          r.fill = { ...r.fill, stops: r.fill.stops.map((s) => ({ pos: s.pos, color: { ...s.color } })) };
+          for (const s of r.fill.stops) next(s.color);
+        }
+        if (r.shadow) r.shadow = { ...r.shadow, color: { ...r.shadow.color, a: r.shadow.color.a * op } };
+      }
+    }
+    return true;
+  }
+
   // ---------------------------------------------------------------- rasters
 
   function shadowPad(cs, L) {
@@ -548,7 +695,10 @@
   function rasterNode(el, mode, reason, code, ctx, rect, pad, suffix) {
     const reg = registerRaster(el, mode, rect || el.getBoundingClientRect(), pad || 0);
     if (!reg) return null;
-    warn(code, el, 'rasterized: ' + reason);
+    // A picture taken with what is behind the element covers those parts
+    // of the slide too: they stay as shapes underneath, but what shows is
+    // flattened into the picture.
+    warn(code, el, (mode.startsWith('under') ? 'rasterized with what is behind it: ' : 'rasterized: ') + reason);
     const n = baseNode(el, 'raster', reg.box, { opacity: 1 }, suffix || '-r');
     n.rasterId = reg.key;
     n.rasterReason = reason;
@@ -567,6 +717,15 @@
     if (mask && mask !== 'none') return 'mask';
     if (cs.clipPath && cs.clipPath !== 'none') return 'clip-path';
     return '';
+  }
+  // underMode returns the screenshot mode for an effect raster: blend modes
+  // and backdrop filters work on what is behind the element, so they are
+  // captured with it ('under'); everything else is captured alone (alone).
+  function underMode(cs, alone) {
+    const bf = cs.backdropFilter || cs.webkitBackdropFilter;
+    const blend = cs.mixBlendMode && cs.mixBlendMode !== 'normal';
+    if (!blend && !(bf && bf !== 'none')) return alone;
+    return alone === 'tree' ? 'under' : 'under-' + alone;
   }
 
   // ---------------------------------------------------------------- fonts
@@ -757,15 +916,63 @@
     return t;
   }
 
-  function gradientTextColor(cs, el) {
-    // background-clip:text with a gradient: use a representative stop.
-    const layers = splitTop(cs.backgroundImage || '', ',');
+  // textGradient reads a background-clip: text gradient on el. It returns
+  // {color, el, cs, layer}: color is the middle stop, a stand-in for viewers
+  // without gradient text; layer is set when the gradient can be drawn
+  // natively (one linear-gradient layer that covers its box once), and is
+  // laid out per line by gradientFill. null when there is no gradient.
+  function textGradient(cs, el) {
+    const layers = splitTop(cs.backgroundImage || '', ',').filter((l) => l !== 'none');
     const g = layers.length ? parseLinear(layers[0], 100, 100) : null;
-    if (g) {
-      warn('W_TEXT_GRADIENT', el, 'gradient text is drawn in a single color');
-      return g.stops[Math.floor((g.stops.length - 1) / 2)].color;
+    if (!g) return null;
+    const plain = layers.length === 1 && /^(auto|auto auto|100% 100%)$/.test(cs.backgroundSize) &&
+      splitTop(cs.backgroundPosition, ' ').every((v) => /%$/.test(v));
+    return { color: g.stops[Math.floor((g.stops.length - 1) / 2)].color, el, cs, layer: plain ? layers[0] : null };
+  }
+
+  // gradientFill gives a run its gradient (scene Run.Fill, FillBox,
+  // LineBox) from the line it sits on in Chrome: the extent of that line's
+  // words and one line height around them. The gradient's own box is the
+  // element's background area; an inline element broken over several lines
+  // lays its background out as if the pieces stood side by side, as Chrome
+  // does by default. Returns false when the run cannot be placed.
+  function gradientFill(r, g, st, para) {
+    const line = g.layer && st.track && r._line !== undefined ? st.li[r._line] : null;
+    if (!line || !line.p.length) return false;
+    let l = Infinity, rt = -Infinity, top = Infinity, bottom = -Infinity;
+    for (const w of line.p) {
+      l = Math.min(l, w.l); rt = Math.max(rt, w.r);
+      top = Math.min(top, w.t); bottom = Math.max(bottom, w.b);
     }
-    return null;
+    const lh = para.lineHeightPx ? para.lineHeightPx / G.s : bottom - top;
+    const mid = (top + bottom) / 2;
+    const k = st.ctx.ts, cs = g.cs;
+    const edge = (s) => {
+      const b = px(cs['border' + s + 'Width']);
+      return (cs.backgroundOrigin === 'border-box' ? 0 : cs.backgroundOrigin === 'content-box' ? b + px(cs['padding' + s]) : b) * k;
+    };
+    let area;
+    if (cs.display === 'inline') {
+      const frags = Array.from(g.el.getClientRects()).filter((q) => q.width > 0);
+      const at = frags.findIndex((q) => q.top < mid && q.bottom > mid);
+      if (at < 0) return false;
+      let before = 0, total = 0;
+      frags.forEach((q, i) => { total += q.width; if (i < at) before += q.width; });
+      const q = frags[at];
+      area = { left: q.left - before, top: q.top, right: q.left - before + total, bottom: q.bottom };
+    } else {
+      const q = g.el.getBoundingClientRect();
+      area = { left: q.left + edge('Left'), top: q.top + edge('Top'), right: q.right - edge('Right'), bottom: q.bottom - edge('Bottom') };
+    }
+    const fillBox = rectBox({ left: area.left, top: area.top, width: area.right - area.left, height: area.bottom - area.top });
+    const fill = parseLinear(g.layer, fillBox.w, fillBox.h);
+    if (!fill || fillBox.w <= 0 || fillBox.h <= 0) return false;
+    const bg = parseColor(cs.backgroundColor);
+    if (bg.a > 0) for (const s of fill.stops) s.color = over(s.color, bg);
+    r.fill = fill;
+    r.fillBox = fillBox;
+    r.lineBox = rectBox({ left: l, top: mid - lh / 2, width: rt - l, height: lh });
+    return true;
   }
 
   function runStyle(pe, st) {
@@ -780,8 +987,8 @@
       if (dl.includes('underline')) t.underline = true;
       if (dl.includes('line-through')) t.strike = true;
       if ((pcs.backgroundClip === 'text' || pcs.webkitBackgroundClip === 'text') && !t._grad) {
-        const gc = gradientTextColor(pcs, p);
-        if (gc) { t.color = gc; t._grad = true; }
+        const g = textGradient(pcs, p);
+        if (g) { t.color = g.color; t._grad = g; }
       }
       if (p === st.container) break;
       if (!base) {
@@ -821,13 +1028,17 @@
     return text;
   }
 
-  function pushRun(st, t, text) {
+  // pushRun appends text in style t. line, when given, is the visual line
+  // the text is on: runs on different lines are kept apart (gradient text
+  // is laid out per line).
+  function pushRun(st, t, text, line) {
     const last = st.runs[st.runs.length - 1];
-    if (last && !last.break && last._t === t) {
+    if (last && !last.break && last._t === t && last._line === line) {
       last.text += text;
       return;
     }
     const run = { text, _t: t };
+    if (line !== undefined) run._line = line;
     for (const k in t) if (k[0] !== '_') run[k] = t[k];
     st.runs.push(run);
   }
@@ -864,7 +1075,7 @@
         // lines (a hyphen, no spaces at all) or split by bidi reordering.
         R.setEnd(tn, idx + word.length);
         const rs = Array.from(R.getClientRects()).filter((q) => q.width > 0);
-        if (rs.length === 1) st.li[st.li.length - 1].p.push({ l: rs[0].left, r: rs[0].right, gap, brk: gap || !!hyph });
+        if (rs.length === 1) st.li[st.li.length - 1].p.push({ l: rs[0].left, r: rs[0].right, t: rs[0].top, b: rs[0].bottom, gap, brk: gap || !!hyph });
         else st.roomBad = true;
       } else st.roomBad = true;
     } else st.roomBad = true;
@@ -897,12 +1108,16 @@
       let text = seg.replace(/[ \t\n\r\f]+/g, ' ');
       if (text !== '') {
         if (st.atStart || st.lastSpace) text = text.replace(/^ /, '');
+        // Gradient text is pushed word by word after tracking, so each run
+        // stays on one line.
+        const split = !!t._grad && st.track;
         if (text !== '') {
-          pushRun(st, t, text);
+          if (!split) pushRun(st, t, text);
           st.atStart = false;
           st.lastSpace = text.endsWith(' ');
         }
         const re = /[^ \t\n\r\f]+/g;
+        const wordLines = [];
         let m, end = 0;
         while ((m = re.exec(seg))) {
           const gap = st.gap || m.index > end;
@@ -911,12 +1126,21 @@
           let at = 0;
           for (const part of m[0].match(/[^-]*-+|[^-]+/g)) {
             trackWord(st, tn, offset + m.index + at, part, at === 0 && gap, at > 0);
+            if (at === 0) wordLines.push(st.lines.length - 1); // the line the word starts on
             at += part.length;
           }
           st.gap = false;
           end = m.index + m[0].length;
         }
         if (end < seg.length) st.gap = true;
+        if (split && text !== '') {
+          // The collapsed text has the same words, one space apart: each
+          // piece is a word and the space after it.
+          const starts = [];
+          for (const w of text.matchAll(/[^ ]+/g)) starts.push(w.index);
+          if (starts.length !== wordLines.length || !starts.length) pushRun(st, t, text, wordLines.length ? wordLines[0] : st.lines.length - 1);
+          else starts.forEach((s, k) => pushRun(st, t, text.slice(k ? s : 0, k + 1 < starts.length ? starts[k + 1] : text.length), wordLines[k]));
+        }
       }
       offset += seg.length + 1;
     });
@@ -1165,7 +1389,13 @@
     }
     const tall = tallLine(st.runs, para, L);
     scriptFonts(st.runs);
-    for (const r of st.runs) delete r._t;
+    for (const r of st.runs) {
+      const g = r._t && r._t._grad;
+      if (g && !r.break && r.text.trim() !== '' && !gradientFill(r, g, st, para)) {
+        warn('W_TEXT_GRADIENT', g.el, 'gradient text is drawn in a single color');
+      }
+    }
+    for (const r of st.runs) { delete r._t; delete r._line; }
     para.runs = st.runs;
 
     // Geometry of the sequence.
@@ -1426,6 +1656,10 @@
     const node = baseNode(el, 'text', { x: box.x, y: Y(v.top), w: box.w, h: (v.bottom - v.top) * G.s }, ctx, '-t');
     node.text = { insets: [0, 0, 0, 0], anchor: 't', wrap: !/^(nowrap|pre)$/.test(cs.whiteSpace), singleLine: false, paras: st.out.map((o) => o.para) };
     if (st.out.length === 1 && st.lineCount <= 1) node.text.singleLine = true;
+    if (flattenOpacity(el, node.text.paras, ctx.opacity)) {
+      node.opacity = 1;
+      flatNodes.add(node);
+    }
     return node;
   }
 
@@ -1798,7 +2032,7 @@
     const aabb = { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
     const effect = effectReason(pcs) || (!tr.ok ? 'transform' : '');
     if (effect) {
-      const n = rasterNode(el, which, effect, 'W_RASTER_EFFECT', pctx, aabb, shadowPad(pcs, L), '-p' + which[0]);
+      const n = rasterNode(el, underMode(pcs, which), effect, 'W_RASTER_EFFECT', pctx, aabb, shadowPad(pcs, L), '-p' + which[0]);
       return n ? [unit(n, z)] : [];
     }
     const box = quadBox(q);
@@ -1918,7 +2152,7 @@
       const effect = effectReason(cs) || (!tr.ok ? 'transform' : '');
       if (effect) {
         if (hidden) return [];
-        const n = rasterNode(el, 'tree', effect, 'W_RASTER_EFFECT', ctx, null, shadowPad(cs, L0));
+        const n = rasterNode(el, underMode(cs, 'tree'), effect, 'W_RASTER_EFFECT', ctx, null, shadowPad(cs, L0));
         return n ? [unit(n, z)] : [];
       }
       if (RASTER_TAGS.has(tag)) {
@@ -1978,8 +2212,17 @@
     const own = [];
     let shape = null;
     if (!hidden) {
-      const d = decoration(el, cs, box, L, { skipFill: isRoot || G.skipFill === el });
+      const d = decoration(el, cs, box, L, { skipFill: isRoot || G.skipFill === el, native: tag === 'button' && nativeButton(el, cs) });
       if (isRoot) { d.visible = false; d.raster = ''; } // the root's fill is the slide background
+      else if (d.shadow && !d.fill && !d.raster) {
+        // PowerPoint casts no box shadow from a shape without a fill (it
+        // shadows the text and the outline instead). Fill the box with the
+        // colour behind it when that is a plain colour; otherwise capture
+        // the decoration as a picture.
+        const behind = nctx.opacity >= 0.999 ? seenColour(CLEAR, layersOf(el).slice(1)) : null;
+        if (behind) d.fill = { kind: 'solid', color: behind };
+        else d.raster = 'box-shadow on a box without a background';
+      }
       if (d.raster) {
         const n = rasterNode(el, 'deco', d.raster, 'W_RASTER_DECORATION', nctx, null, shadowPad(cs, L), '-d');
         if (n) { n.opacity = 1; own.push(n); }
@@ -2048,6 +2291,10 @@
         }
         const single = res.lineCount <= 1 && !para.runs.some((r) => r.break);
         const body = { insets: [0, 0, 0, 0], anchor: 't', wrap: wraps, singleLine: single, paras: [para] };
+        // Text faded together with a background under it gets its own
+        // opaque node (flattenOpacity).
+        const flat = flattenOpacity(el, body.paras, nctx.opacity);
+        const fade = (n) => { if (flat) { n.opacity = 1; flatNodes.add(n); } return n; };
         let node;
         if (merged) {
           body.insets = insets.slice();
@@ -2065,14 +2312,14 @@
               }
             } else if (b) para.bullet = { kind: 'none' };
           }
-          if (shape && !behind.length) {
+          if (shape && !behind.length && !flat) {
             node = shape;
             node.text = body;
           } else {
             // With inline boxes the text cannot share the element's shape:
             // the order must be decoration, inline boxes, text.
             own.push(...behind);
-            node = baseNode(el, 'text', box, nctx, '-t');
+            node = fade(baseNode(el, 'text', box, nctx, '-t'));
             node.text = body;
             own.push(node);
           }
@@ -2089,12 +2336,12 @@
           const nb = flexy || item.anon
             ? rectBox(res.rect)
             : { x: box.x + insets[0], y: Y(res.rect.top), w: Math.max(1, box.w - insets[0] - insets[2]), h: res.rect.height * G.s };
-          node = baseNode(el, 'text', nb, nctx, '-t' + seqs.indexOf(item));
+          node = fade(baseNode(el, 'text', nb, nctx, '-t' + seqs.indexOf(item)));
           node.text = body;
           for (const n of behind) kids.push(unit(n, [1, 0]));
           kids.push(unit(node, [1, 0]));
         } else {
-          node = baseNode(el, 'text', box, nctx, '-t' + seqs.indexOf(item));
+          node = fade(baseNode(el, 'text', box, nctx, '-t' + seqs.indexOf(item)));
           body.insets = insets.slice();
           node.text = body;
           for (const n of behind) kids.push(unit(n, [1, 0]));
@@ -2106,7 +2353,8 @@
 
     kids = sortUnits(kids);
     if (!isRoot && +cs.opacity < 1 && kids.length + own.length > 1) {
-      const boxes = kids.map((k) => k.node.box).concat(own.map((n) => n.box));
+      // Text already flattened to its final colours does not take part.
+      const boxes = kids.map((k) => k.node).concat(own).filter((n) => !flatNodes.has(n)).map((n) => n.box);
       let overlap = false;
       for (let i = 0; i < boxes.length && !overlap; i++) {
         for (let j = i + 1; j < boxes.length; j++) {

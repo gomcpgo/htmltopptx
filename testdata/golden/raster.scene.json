@@ -11,13 +11,13 @@
    "code": "W_RASTER_EFFECT",
    "slide": 1,
    "element": "div#fx-backdrop",
-   "message": "rasterized: backdrop-filter"
+   "message": "rasterized with what is behind it: backdrop-filter"
   },
   {
    "code": "W_RASTER_EFFECT",
    "slide": 1,
    "element": "div#fx-blend",
-   "message": "rasterized: mix-blend-mode"
+   "message": "rasterized with what is behind it: mix-blend-mode"
   },
   {
    "code": "W_RASTER_EFFECT",
@@ -156,12 +156,6 @@
    "slide": 2,
    "element": "div#ps-filter",
    "message": "rasterized: filter"
-  },
-  {
-   "code": "W_BORDER_STYLE",
-   "slide": 3,
-   "element": "button#nt-button",
-   "message": "border-style outset is drawn as a solid line"
   },
   {
    "code": "W_IMAGE_REENCODED",
@@ -468,7 +462,7 @@
          0,
          0
         ],
-        "rasterId": "e3:tree",
+        "rasterId": "e3:under",
         "rasterReason": "backdrop-filter"
        }
       ],
@@ -561,7 +555,7 @@
          0,
          0
         ],
-        "rasterId": "e4:tree",
+        "rasterId": "e4:under",
         "rasterReason": "mix-blend-mode"
        }
       ],
@@ -3152,6 +3146,15 @@
        "x": 652,
        "y": 40
       },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 255,
+        "g": 255,
+        "r": 255
+       },
+       "kind": "solid"
+      },
       "id": "s3-a8a8e995",
       "kind": "shape",
       "name": "nt-shadow",
@@ -3531,12 +3534,12 @@
         "border": {
          "color": {
           "a": 1,
-          "b": 0,
-          "g": 0,
-          "r": 0
+          "b": 118,
+          "g": 118,
+          "r": 118
          },
          "dash": "solid",
-         "width": 2
+         "width": 1
         },
         "box": {
          "h": 38,
@@ -3547,9 +3550,9 @@
         "fill": {
          "color": {
           "a": 1,
-          "b": 240,
-          "g": 240,
-          "r": 240
+          "b": 239,
+          "g": 239,
+          "r": 239
          },
          "kind": "solid"
         },
@@ -3558,10 +3561,10 @@
         "name": "nt-button",
         "opacity": 1,
         "radius": [
-         0,
-         0,
-         0,
-         0
+         2.5,
+         2.5,
+         2.5,
+         2.5
         ],
         "text": {
          "anchor": "t",
@@ -3613,77 +3616,115 @@
       ]
      },
      {
-      "border": {
-       "color": {
-        "a": 1,
-        "b": 153,
-        "g": 153,
-        "r": 153
-       },
-       "dash": "solid",
-       "width": 1
-      },
       "box": {
        "h": 160,
        "w": 180,
        "x": 448,
        "y": 224
       },
-      "fill": {
-       "color": {
-        "a": 1,
-        "b": 17,
-        "g": 17,
-        "r": 17
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 224
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 17,
+          "g": 17,
+          "r": 17
+         },
+         "kind": "solid"
+        },
+        "id": "s3-aba8ee4e",
+        "kind": "shape",
+        "name": "nt-opacity",
+        "opacity": 0.5,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
        },
-       "kind": "solid"
-      },
-      "id": "s3-aba8ee4e",
-      "kind": "shape",
+       {
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 448,
+         "y": 224
+        },
+        "id": "s3-aba8ee4e-t",
+        "kind": "text",
+        "name": "nt-opacity",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          9,
+          9,
+          9,
+          9
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 14,
+           "descentPx": 3,
+           "lineHeightPx": 18,
+           "room": {
+            "shrinkPx": 111.297
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 255,
+              "r": 255
+             },
+             "family": "Arial",
+             "sizePx": 16,
+             "text": "opacity",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s3-aba8ee4e-g",
+      "kind": "group",
       "name": "nt-opacity",
-      "opacity": 0.5,
+      "opacity": 1,
       "radius": [
        0,
        0,
        0,
        0
-      ],
-      "text": {
-       "anchor": "t",
-       "insets": [
-        9,
-        9,
-        9,
-        9
-       ],
-       "paras": [
-        {
-         "align": "l",
-         "ascentPx": 14,
-         "descentPx": 3,
-         "lineHeightPx": 18,
-         "room": {
-          "shrinkPx": 111.297
-         },
-         "runs": [
-          {
-           "color": {
-            "a": 1,
-            "b": 255,
-            "g": 255,
-            "r": 255
-           },
-           "family": "Arial",
-           "sizePx": 16,
-           "text": "opacity",
-           "weight": 400
-          }
-         ]
-        }
-       ],
-       "singleLine": true,
-       "wrap": true
-      }
+      ]
      },
      {
       "box": {

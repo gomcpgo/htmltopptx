@@ -6,12 +6,6 @@
    "slide": 1,
    "element": "body \u003e div.slide:nth-child(1) \u003e div.blob",
    "message": "rasterized: radial-gradient"
-  },
-  {
-   "code": "W_TEXT_GRADIENT",
-   "slide": 1,
-   "element": "div \u003e h1.headline \u003e span.grad",
-   "message": "gradient text is drawn in a single color"
   }
  ],
  "scene": {
@@ -153,6 +147,48 @@
            },
            "face": "Arial Black",
            "family": "Arial",
+           "fill": {
+            "angle": 90,
+            "color": {
+             "a": 0,
+             "b": 0,
+             "g": 0,
+             "r": 0
+            },
+            "kind": "linear",
+            "stops": [
+             {
+              "color": {
+               "a": 1,
+               "b": 248,
+               "g": 140,
+               "r": 129
+              },
+              "pos": 0
+             },
+             {
+              "color": {
+               "a": 1,
+               "b": 182,
+               "g": 114,
+               "r": 244
+              },
+              "pos": 1
+             }
+            ]
+           },
+           "fillBox": {
+            "h": 85,
+            "w": 376.797,
+            "x": 64,
+            "y": 297.5
+           },
+           "lineBox": {
+            "h": 63,
+            "w": 376.797,
+            "x": 64,
+            "y": 308.5
+           },
            "sizePx": 60,
            "text": "compounds",
            "weight": 800
