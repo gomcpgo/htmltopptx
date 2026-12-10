@@ -346,8 +346,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="3" name="headline"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -361,29 +365,44 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="square" lIns="0" tIns="73819" rIns="0" bIns="0" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="square" lIns="0" tIns="73819" rIns="0" bIns="0" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="4725"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="4500" b="0" dirty="0">
+<a:rPr sz="4500" b="0" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="F3F4F6"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial Black"/>
 </a:rPr>
 <a:t>Growth that </a:t>
 </a:r>
 <a:r>
-<a:rPr sz="4500" b="0" dirty="0">
+<a:rPr sz="4500" b="0" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:gradFill rotWithShape="1">
 <a:gsLst>
 <a:gs pos="0">
@@ -422,6 +441,7 @@
 </a:gsLst>
 <a:lin ang="0" scaled="0"/>
 </a:gradFill>
+<a:effectLst/>
 <a:latin typeface="Arial Black"/>
 </a:rPr>
 <a:t>compounds</a:t>
@@ -1146,8 +1166,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="2" name="h2"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -1161,23 +1185,35 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="3375"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="3000" b="1" dirty="0">
+<a:rPr sz="3000" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="0F172A"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>How it works</a:t>

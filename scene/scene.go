@@ -102,8 +102,14 @@ type Node struct {
 	// RasterReason says why a KindRaster node was rasterized.
 	RasterReason string `json:"rasterReason,omitempty"`
 	Link         string `json:"link,omitempty"`
-	Children     []Node `json:"children,omitempty"` // only for KindGroup
+	// Role is RoleTitle for the slide's title (at most one node per slide,
+	// with text). It is written as the slide's title placeholder.
+	Role     string `json:"role,omitempty"`
+	Children []Node `json:"children,omitempty"` // only for KindGroup
 }
+
+// RoleTitle marks the node that becomes the slide's title placeholder.
+const RoleTitle = "title"
 
 // Fill kinds.
 const (

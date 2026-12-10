@@ -2323,6 +2323,10 @@
             node.text = body;
             own.push(node);
           }
+          if (el === G.title && !G.titled) {
+            node.role = 'title';
+            G.titled = true;
+          }
           if (flexy && res.rect && !box.rot) adjustFlexText(node, body, res.rect, single);
           else if (flexy) {
             // rotated: line boxes are not axis-aligned, go by the CSS intent
@@ -2383,6 +2387,26 @@
 
   // ---------------------------------------------------------------- slides
 
+  // titleElement picks the element whose text becomes the slide's title
+  // placeholder: one marked data-pptx-title, else the first visible h1, else
+  // the first visible h2. data-pptx-title="none" on the slide root turns the
+  // title off; on a heading it leaves that heading out.
+  function titleElement(root) {
+    const off = (el) => el.getAttribute('data-pptx-title') === 'none';
+    const usable = (el) => !el.closest('[data-h2p-skip]') && !!el.textContent.trim() &&
+      el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+    if (off(root)) return null;
+    for (const el of root.querySelectorAll('[data-pptx-title]')) {
+      if (!off(el) && usable(el)) return el;
+    }
+    for (const tag of ['h1', 'h2']) {
+      for (const el of root.querySelectorAll(tag)) {
+        if (!off(el) && usable(el)) return el;
+      }
+    }
+    return null;
+  }
+
   function extractSlide(root, i) {
     const page = H.state.mode === 'page';
     const W = O.width, Hh = O.height;
@@ -2430,7 +2454,11 @@
         if (reg) d.fill.image.fallback = '@el:' + reg.key;
       }
     }
+    G.title = titleElement(root);
     for (const u of walk(root, ctx, true)) slide.nodes.push(u.node);
+    if (G.title && G.title.hasAttribute('data-pptx-title') && !G.titled) {
+      warn('W_TITLE', G.title, 'the element marked data-pptx-title is not one native text block (rasterized, or holding block children), so the slide has no title placeholder');
+    }
     return slide;
   }
 

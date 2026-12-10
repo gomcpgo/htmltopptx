@@ -39,6 +39,8 @@ Give each slide the class `slide` and the slide size (1280×720 CSS px by defaul
 
 If nothing matches the slide selector, the whole page becomes one slide.
 
+Each slide's first visible `<h1>` (or, with none, its first `<h2>`) becomes the slide's title placeholder, so PowerPoint's outline, slide list and accessibility checker see a title. It keeps the look and position it has in the page; a template's title style is not applied. To choose the title yourself, add `data-pptx-title` to the element. `data-pptx-title="none"` on a heading leaves that heading out, and on the slide element gives the slide no title. The title must be one text block that is not rasterized; if a marked element isn't, you get a `W_TITLE` warning.
+
 ## Library
 
 ```go
@@ -71,7 +73,8 @@ A `Converter` owns one Chrome process and is safe for concurrent use, so keep it
 | `<table>` with `colspan` / `rowspan` | Native tables |
 | `transform: rotate()` and uniform `scale()` | Rotation and size |
 | `::before` / `::after` | Shapes or text |
-| Containers | Groups |
+| Containers | Groups (except around the slide title, which PowerPoint only recognizes outside a group) |
+| The first `<h1>` or `<h2>`, or `data-pptx-title` | The slide's title placeholder |
 
 Rasterized per element, with a warning: `filter`, `backdrop-filter`, `mask`, `clip-path`, blend modes, skew and 3D transforms, radial and conic gradients, multiple backgrounds, inset shadows, `<canvas>`, `<video>`, `<iframe>`, form controls, and content cut by `overflow: hidden`.
 
