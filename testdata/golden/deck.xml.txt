@@ -599,8 +599,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="3" name="h1"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -614,23 +618,35 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="6667" rIns="0" bIns="0" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="6667" rIns="0" bIns="0" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="4620"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="4200" b="1" dirty="0">
+<a:rPr sz="4200" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="FFFFFF"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Editable slides from HTML</a:t>
@@ -754,25 +770,15 @@
 <a:chExt cx="0" cy="0"/>
 </a:xfrm>
 </p:grpSpPr>
-<p:grpSp>
-<p:nvGrpSpPr>
-<p:cNvPr id="6" name="h2"/>
-<p:cNvGrpSpPr/>
-<p:nvPr/>
-</p:nvGrpSpPr>
-<p:grpSpPr>
-<a:xfrm>
-<a:off x="762000" y="571500"/>
-<a:ext cx="10668000" cy="457200"/>
-<a:chOff x="762000" y="571500"/>
-<a:chExt cx="10668000" cy="457200"/>
-</a:xfrm>
-</p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="2" name="h2"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -786,32 +792,48 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="3150"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="2700" b="1" dirty="0">
+<a:rPr sz="2700" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>          </a:t>
 </a:r>
 <a:r>
-<a:rPr sz="2700" b="1" dirty="0">
+<a:rPr sz="2700" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t> &amp; shapes</a:t>
@@ -898,10 +920,9 @@
 </p:spPr>
 </p:sp>
 </p:grpSp>
-</p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="10" name="card"/>
+<p:cNvPr id="9" name="card"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -915,7 +936,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="7" name="card"/>
+<p:cNvPr id="6" name="card"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -948,7 +969,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="8" name="h3"/>
+<p:cNvPr id="7" name="h3"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -990,7 +1011,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="9" name="p"/>
+<p:cNvPr id="8" name="p"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1033,7 +1054,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="14" name="card"/>
+<p:cNvPr id="13" name="card"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1047,7 +1068,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="11" name="card"/>
+<p:cNvPr id="10" name="card"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1080,7 +1101,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="12" name="h3"/>
+<p:cNvPr id="11" name="h3"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1122,7 +1143,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="13" name="p"/>
+<p:cNvPr id="12" name="p"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1237,7 +1258,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="20" name="card"/>
+<p:cNvPr id="19" name="card"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1251,7 +1272,7 @@
 </p:grpSpPr>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="17" name="card"/>
+<p:cNvPr id="16" name="card"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1265,7 +1286,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="15" name="card"/>
+<p:cNvPr id="14" name="card"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1287,7 +1308,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="16" name="card border-left"/>
+<p:cNvPr id="15" name="card border-left"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1310,7 +1331,7 @@
 </p:grpSp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="18" name="h3"/>
+<p:cNvPr id="17" name="h3"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1352,7 +1373,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="19" name="p"/>
+<p:cNvPr id="18" name="p"/>
 <p:cNvSpPr txBox="1"/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1395,7 +1416,7 @@
 </p:grpSp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="21" name="btn"/>
+<p:cNvPr id="20" name="btn"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1441,7 +1462,7 @@
 </p:sp>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="22" name="rot"/>
+<p:cNvPr id="21" name="rot"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1518,8 +1539,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="2" name="h2"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -1533,23 +1558,35 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="3150"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="2700" b="1" dirty="0">
+<a:rPr sz="2700" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Lists</a:t>
@@ -1944,8 +1981,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="2" name="h2"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -1959,23 +2000,35 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="3150"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="2700" b="1" dirty="0">
+<a:rPr sz="2700" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Table</a:t>
@@ -3004,8 +3057,12 @@
 <p:sp>
 <p:nvSpPr>
 <p:cNvPr id="2" name="h2"/>
-<p:cNvSpPr txBox="1"/>
-<p:nvPr/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
 </p:nvSpPr>
 <p:spPr>
 <a:xfrm>
@@ -3019,23 +3076,35 @@
 <a:ln>
 <a:noFill/>
 </a:ln>
+<a:effectLst/>
 </p:spPr>
 <p:txBody>
-<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow" rot="0" vert="horz" numCol="1" anchorCtr="0" upright="0">
 <a:noAutofit/>
 </a:bodyPr>
 <a:lstStyle/>
 <a:p>
-<a:pPr algn="l">
+<a:pPr marL="0" indent="0" algn="l" rtl="0">
 <a:lnSpc>
 <a:spcPts val="3150"/>
 </a:lnSpc>
+<a:spcBef>
+<a:spcPts val="0"/>
+</a:spcBef>
+<a:spcAft>
+<a:spcPts val="0"/>
+</a:spcAft>
+<a:buNone/>
 </a:pPr>
 <a:r>
-<a:rPr sz="2700" b="1" dirty="0">
+<a:rPr sz="2700" b="1" i="0" u="none" strike="noStrike" cap="none" spc="0" baseline="0" kern="1200" dirty="0">
+<a:ln>
+<a:noFill/>
+</a:ln>
 <a:solidFill>
 <a:srgbClr val="1F2937"/>
 </a:solidFill>
+<a:effectLst/>
 <a:latin typeface="Arial"/>
 </a:rPr>
 <a:t>Images &amp; rasters</a:t>

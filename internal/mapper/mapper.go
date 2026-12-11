@@ -33,6 +33,9 @@ type Options struct {
 	NoGroup bool
 	// FontMap maps "family" or "family:weight" to a PPTX typeface.
 	FontMap map[string]string
+	// TitleKern is the kern written on title runs (hundredths of a point):
+	// the kerning plain text boxes get from the deck's default text style.
+	TitleKern int64
 }
 
 // Context lets the mapper register the media and hyperlinks a slide uses.
@@ -126,6 +129,11 @@ type slideState struct {
 	ctx    Context
 	idx    int
 	nextID int
+	// titled is set once the slide's title placeholder has been written.
+	titled bool
+	// explicit is set while the title's text is written: every text
+	// property is spelled out, so none comes from the template's title style.
+	explicit bool
 }
 
 func (st *slideState) id() string {
@@ -237,15 +245,19 @@ func (st *slideState) node(b *ooxml.Builder, n *scene.Node) int {
 	return 0
 }
 
-// group wraps whatever body writes in a p:grpSp, unless grouping is off or
-// fewer than two elements were written.
+// group wraps whatever body writes in a p:grpSp, unless grouping is off,
+// fewer than two elements were written, or they include the title
+// placeholder: PowerPoint does not take a placeholder inside a group as the
+// slide's title. Group children use slide coordinates, so writing them
+// without the group changes nothing on the slide.
 func (st *slideState) group(b *ooxml.Builder, name string, body func(*ooxml.Builder) (int, scene.Rect)) int {
 	var cb ooxml.Builder
+	titled := st.titled
 	count, box := body(&cb)
 	if count == 0 {
 		return 0
 	}
-	if count == 1 || st.m.opts.NoGroup {
+	if count == 1 || st.m.opts.NoGroup || st.titled != titled {
 		b.Raw(cb.String())
 		return count
 	}
@@ -836,7 +848,7 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 		// colour behind them, or rasterizes the decoration, so this only
 		// meets hand-made scenes.)
 		deco, txt := *n, *n
-		deco.Text, deco.Link = nil, ""
+		deco.Text, deco.Link, deco.Role = nil, "", ""
 		txt.Kind, txt.Fill, txt.Border, txt.Shadow = scene.KindText, nil, nil, nil
 		txt.Radius, txt.Shape = [4]float64{}, ""
 		return st.group(b, nodeName(n), func(cb *ooxml.Builder) (int, scene.Rect) {
@@ -895,14 +907,22 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 				lay.paras = withoutLinks(lay.paras)
 			}
 		}
+		// The slide's title is a title placeholder. The layout and master
+		// placeholders it inherits from carry the template's title style,
+		// so everything they could set is written out (st.explicit).
+		title := lay != nil && n.Role == scene.RoleTitle && !st.titled
 		cb.Open("p:sp").Open("p:nvSpPr")
 		st.cNvPr(cb, nodeName(n), "", link)
-		if decorated {
-			cb.Raw("<p:cNvSpPr/>")
-		} else {
-			cb.Raw(`<p:cNvSpPr txBox="1"/>`)
+		switch {
+		case title:
+			cb.Raw(`<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="title"/></p:nvPr>`)
+			st.titled = true
+		case decorated:
+			cb.Raw("<p:cNvSpPr/><p:nvPr/>")
+		default:
+			cb.Raw(`<p:cNvSpPr txBox="1"/><p:nvPr/>`)
 		}
-		cb.Raw("<p:nvPr/>").Close("p:nvSpPr")
+		cb.Close("p:nvSpPr")
 		cb.Open("p:spPr")
 		st.xfrm(cb, "a:xfrm", box, n.Rotate)
 		st.geometry(cb, g, full)
@@ -914,9 +934,14 @@ func (st *slideState) shape(b *ooxml.Builder, n *scene.Node) int {
 			cb.Raw("<a:ln><a:noFill/></a:ln>")
 		}
 		st.effects(cb, shadow, op)
+		if title && (shadow == nil || shadow.Color.A <= 0) {
+			cb.Raw("<a:effectLst/>")
+		}
 		cb.Close("p:spPr")
 		if lay != nil {
+			st.explicit = title
 			st.textBody(cb, "p:txBody", lay, op)
+			st.explicit = false
 		}
 		cb.Close("p:sp")
 	}

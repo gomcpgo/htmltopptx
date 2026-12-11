@@ -1,0 +1,1331 @@
+{
+ "platform": "windows",
+ "warnings": [
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 9,
+   "element": "h1#t-skewed",
+   "message": "rasterized: transform"
+  },
+  {
+   "code": "W_TITLE",
+   "slide": 9,
+   "element": "h1#t-skewed",
+   "message": "the element marked data-pptx-title is not one native text block (rasterized, or holding block children), so the slide has no title placeholder"
+  }
+ ],
+ "scene": {
+  "height": 720,
+  "media": {
+   "m1": {
+    "type": "png"
+   }
+  },
+  "slides": [
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 55,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s1-9f68ad3b-t",
+      "kind": "text",
+      "name": "t-plain",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 743.797
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Quarterly review",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1120,
+       "x": 80,
+       "y": 139
+      },
+      "id": "s1-3df88427-t",
+      "kind": "text",
+      "name": "t-plain-sub",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 552.703
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 105,
+            "g": 85,
+            "r": 71
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "Revenue, costs and what comes next",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 196
+      },
+      "id": "s1-74f07e64-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 801.109
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text under the headings.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 260
+      },
+      "id": "s2-1c5a27da-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 863.828
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text below the bar.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 1280,
+       "x": 0,
+       "y": 0
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 1280,
+         "x": 0,
+         "y": 0
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 234,
+          "r": 219
+         },
+         "kind": "solid"
+        },
+        "id": "s2-0e19442c",
+        "kind": "shape",
+        "name": "t-bar-wrap",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 55,
+         "w": 1120,
+         "x": 80,
+         "y": 44
+        },
+        "id": "s2-b4294acf-t",
+        "kind": "text",
+        "name": "t-bar",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "role": "title",
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 43,
+           "descentPx": 10,
+           "lineHeightPx": 55,
+           "room": {
+            "shrinkPx": 746.594
+           },
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 59,
+              "g": 41,
+              "r": 30
+             },
+             "family": "Arial",
+             "sizePx": 48,
+             "text": "Heading in a bar",
+             "weight": 700
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       },
+       {
+        "box": {
+         "h": 29,
+         "w": 56.031,
+         "x": 1163.969,
+         "y": 56
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 11,
+          "g": 158,
+          "r": 245
+         },
+         "kind": "solid"
+        },
+        "id": "s2-7a027e25",
+        "kind": "shape",
+        "name": "chip",
+        "opacity": 1,
+        "radius": [
+         6,
+         6,
+         6,
+         6
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          10,
+          4,
+          10,
+          4
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 0
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 59,
+              "g": 41,
+              "r": 30
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "draft",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s2-0e19442c-g",
+      "kind": "group",
+      "name": "t-bar-wrap",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 23,
+       "w": 1120,
+       "x": 80,
+       "y": 139
+      },
+      "id": "s3-58317cf2-t",
+      "kind": "text",
+      "name": "h3",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 18,
+         "descentPx": 4,
+         "lineHeightPx": 23,
+         "room": {
+          "shrinkPx": 1031.078
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 20,
+           "text": "Section 3",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "border": {
+       "color": {
+        "a": 0,
+        "b": 0,
+        "g": 0,
+        "r": 0
+       },
+       "sides": [
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        },
+        {
+         "color": {
+          "a": 1,
+          "b": 235,
+          "g": 99,
+          "r": 37
+         },
+         "dash": "solid",
+         "width": 3
+        },
+        {
+         "color": {
+          "a": 0,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "dash": "solid",
+         "width": 0
+        }
+       ]
+      },
+      "box": {
+       "h": 48,
+       "w": 1120,
+       "x": 80,
+       "y": 174
+      },
+      "id": "s3-4dab895e",
+      "kind": "shape",
+      "name": "t-h2",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        11
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 760.828
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "Only an h2 on this slide",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 242
+      },
+      "id": "s3-b3737b27-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 1013.266
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "border": {
+       "color": {
+        "a": 1,
+        "b": 6,
+        "g": 119,
+        "r": 217
+       },
+       "dash": "solid",
+       "width": 2
+      },
+      "box": {
+       "h": 146,
+       "w": 620,
+       "x": 80,
+       "y": 60
+      },
+      "fill": {
+       "color": {
+        "a": 1,
+        "b": 199,
+        "g": 243,
+        "r": 254
+       },
+       "kind": "solid"
+      },
+      "id": "s4-d6ed181e",
+      "kind": "shape",
+      "name": "t-styled",
+      "opacity": 1,
+      "radius": [
+       16,
+       16,
+       16,
+       16
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        26,
+        18,
+        26,
+        18
+       ],
+       "paras": [
+        {
+         "align": "ctr",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "lines": [
+          "A styled title with",
+          "small caps and a link"
+         ],
+         "room": {
+          "growPx": 5.164,
+          "shrinkPx": 45.328
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "letterSpacingPx": 1,
+           "sizePx": 48,
+           "text": "A ",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "italic": true,
+           "letterSpacingPx": 1,
+           "sizePx": 48,
+           "text": "styled",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "letterSpacingPx": 1,
+           "sizePx": 48,
+           "text": " title with ",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "caps": "small",
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "letterSpacingPx": 1,
+           "sizePx": 48,
+           "text": "small caps",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "letterSpacingPx": 1,
+           "sizePx": 48,
+           "text": " and ",
+           "weight": 700
+          },
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 238,
+            "g": 0,
+            "r": 0
+           },
+           "family": "Arial",
+           "letterSpacingPx": 1,
+           "link": "https://example.com/",
+           "sizePx": 48,
+           "text": "a link",
+           "underline": true,
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 230
+      },
+      "id": "s4-b7ccc94c-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 1013.266
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 45,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s5-de279b0e-t",
+      "kind": "text",
+      "name": "t-marked",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 36,
+         "descentPx": 8,
+         "lineHeightPx": 45,
+         "room": {
+          "shrinkPx": 770.984
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 40,
+           "text": "Marked as the title",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1120,
+       "x": 80,
+       "y": 121
+      },
+      "id": "s5-6dca68ba-t",
+      "kind": "text",
+      "name": "t-marked-h1",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 746.672
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "An h1 that is not the title",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 55,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s6-c8881a20-t",
+      "kind": "text",
+      "name": "t-skip-h1",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 577.484
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "A kicker styled as an h1",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1120,
+       "x": 80,
+       "y": 139
+      },
+      "id": "s6-8aac25bc-t",
+      "kind": "text",
+      "name": "t-skip-h2",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 931.5
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 105,
+            "g": 85,
+            "r": 71
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "The real title",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 55,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s7-35b3f069-t",
+      "kind": "text",
+      "name": "h1",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 377.797
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "A heading, but the slide opts out",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s8-5d7fa6a9-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 867.813
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "A slide with no heading.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "notes": "Heading in the notes\nNotes text.",
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 55,
+       "w": 609.698,
+       "x": 75.151,
+       "y": 60
+      },
+      "id": "s9-0f024923-r",
+      "image": {
+       "alt": "Rasterized: transform",
+       "crop": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "inset": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "media": "m1"
+      },
+      "kind": "raster",
+      "name": "t-skewed",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "rasterId": "e1:tree",
+      "rasterReason": "transform"
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   }
+  ],
+  "width": 1280
+ }
+}

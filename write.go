@@ -78,6 +78,7 @@ func writeDeck(deck *scene.Deck, w io.Writer, opts WriteOptions) (warnings []War
 		NoGroup:         opts.NoGroup,
 		NoBaselineShift: opts.NoBaselineShift,
 		FontMap:         opts.FontMap,
+		TitleKern:       pres.TextKern(),
 	}
 	switch {
 	case opts.WrapSlack == 0:

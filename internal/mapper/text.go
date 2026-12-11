@@ -277,9 +277,14 @@ func PreserveLines(runs []scene.Run, lines []string) ([]scene.Run, bool) {
 func (st *slideState) textBody(b *ooxml.Builder, tag string, lay *bodyLayout, op float64) {
 	e := func(v float64) string { return itoa(st.m.emu(math.Max(0, v))) }
 	b.Open(tag)
-	b.Open("a:bodyPr", "wrap", lay.wrap,
+	attrs := []string{"wrap", lay.wrap,
 		"lIns", e(lay.insets[0]), "tIns", e(lay.insets[1]), "rIns", e(lay.insets[2]), "bIns", e(lay.insets[3]),
-		"anchor", lay.anchor, "rtlCol", "0", "vertOverflow", "overflow", "horzOverflow", "overflow")
+		"anchor", lay.anchor, "rtlCol", "0", "vertOverflow", "overflow", "horzOverflow", "overflow"}
+	if st.explicit {
+		// A template's title may be vertical, rotated or in columns.
+		attrs = append(attrs, "rot", "0", "vert", "horz", "numCol", "1", "anchorCtr", "0", "upright", "0")
+	}
+	b.Open("a:bodyPr", attrs...)
 	b.Raw("<a:noAutofit/>").Close("a:bodyPr").Raw("<a:lstStyle/>")
 	if len(lay.paras) == 0 {
 		b.Raw("<a:p/>")
@@ -296,7 +301,7 @@ func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
 
 	var attrs []string
 	marL := math.Max(0, p.MarginLeftPx)
-	if marL > 0 || p.IndentPx != 0 {
+	if marL > 0 || p.IndentPx != 0 || st.explicit {
 		attrs = append(attrs, "marL", itoa(m.emu(marL)))
 		indent := math.Max(p.IndentPx, -marL)
 		attrs = append(attrs, "indent", itoa(m.emu(indent)))
@@ -312,20 +317,32 @@ func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
 	}
 	if p.RTL {
 		attrs = append(attrs, "rtl", "1")
+	} else if st.explicit {
+		attrs = append(attrs, "rtl", "0")
 	}
 	if p.TabSizePx > 0 {
 		attrs = append(attrs, "defTabSz", itoa(m.emu(p.TabSizePx)))
 	}
 	b.Open("a:pPr", attrs...)
 	spc := func(tag string, px float64) {
-		if px > 0 {
+		switch {
+		case px > 0:
 			v := min(m.centi(px), 158400)
 			b.Open(tag).Empty("a:spcPts", "val", itoa(v)).Close(tag)
+		case !st.explicit:
+		case tag == "a:lnSpc":
+			// Title styles often tighten the lines (90%).
+			b.Raw(`<a:lnSpc><a:spcPct val="100000"/></a:lnSpc>`)
+		default:
+			b.Open(tag).Empty("a:spcPts", "val", "0").Close(tag)
 		}
 	}
 	spc("a:lnSpc", p.LineHeightPx)
 	spc("a:spcBef", p.SpaceBefore)
 	spc("a:spcAft", p.SpaceAfter)
+	if p.Bullet == nil && st.explicit {
+		b.Raw("<a:buNone/>")
+	}
 	st.bullet(b, p.Bullet, op)
 	b.Close("a:pPr")
 
@@ -480,32 +497,55 @@ func (st *slideState) runProps(b *ooxml.Builder, r *scene.Run, text string, op f
 	} else {
 		attrs = append(attrs, "b", "0")
 	}
+	// In a title (st.explicit) the defaults are written too: title styles
+	// set capitals, letter spacing, outlines and shadows.
+	x := st.explicit
 	if r.Italic {
 		attrs = append(attrs, "i", "1")
+	} else if x {
+		attrs = append(attrs, "i", "0")
 	}
 	if r.Underline {
 		attrs = append(attrs, "u", "sng")
+	} else if x {
+		attrs = append(attrs, "u", "none")
 	}
 	if r.Strike {
 		attrs = append(attrs, "strike", "sngStrike")
+	} else if x {
+		attrs = append(attrs, "strike", "noStrike")
 	}
-	switch r.Caps {
-	case "all", "small":
+	switch {
+	case r.Caps == "all" || r.Caps == "small":
 		attrs = append(attrs, "cap", r.Caps)
+	case x:
+		attrs = append(attrs, "cap", "none")
 	}
 	if r.LetterSpacingPx != 0 {
 		attrs = append(attrs, "spc", itoa(max(-400000, min(m.centi(r.LetterSpacingPx), 400000))))
+	} else if x {
+		attrs = append(attrs, "spc", "0")
 	}
 	if r.Baseline != 0 {
 		attrs = append(attrs, "baseline", strconv.Itoa(r.Baseline*1000))
+	} else if x {
+		attrs = append(attrs, "baseline", "0")
+	}
+	if x {
+		attrs = append(attrs, "kern", itoa(m.opts.TitleKern))
 	}
 	attrs = append(attrs, "dirty", "0")
 	b.Open("a:rPr", attrs...)
+	if x {
+		b.Raw("<a:ln><a:noFill/></a:ln>")
+	}
 	textFill(b, r, op)
 	if r.Shadow != nil && r.Shadow.Color.A > 0 {
 		b.Open("a:effectLst")
 		st.outerShadow(b, r.Shadow, op)
 		b.Close("a:effectLst")
+	} else if x {
+		b.Raw("<a:effectLst/>")
 	}
 	if r.Highlight != nil && r.Highlight.A > 0 {
 		b.Open("a:highlight").Empty("a:srgbClr", "val", hex(*r.Highlight)).Close("a:highlight")

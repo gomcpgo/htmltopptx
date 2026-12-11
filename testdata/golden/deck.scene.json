@@ -179,6 +179,7 @@
        0,
        0
       ],
+      "role": "title",
       "text": {
        "anchor": "t",
        "insets": [
@@ -353,6 +354,7 @@
          0,
          0
         ],
+        "role": "title",
         "text": {
          "anchor": "t",
          "insets": [
@@ -1349,6 +1351,7 @@
        0,
        0
       ],
+      "role": "title",
       "text": {
        "anchor": "t",
        "insets": [
@@ -1926,6 +1929,7 @@
        0,
        0
       ],
+      "role": "title",
       "text": {
        "anchor": "t",
        "insets": [
@@ -3621,6 +3625,7 @@
        0,
        0
       ],
+      "role": "title",
       "text": {
        "anchor": "t",
        "insets": [

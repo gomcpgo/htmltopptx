@@ -316,3 +316,26 @@ func TestValidateCatchesProblems(t *testing.T) {
 		t.Errorf("clean package rejected: %v", err)
 	}
 }
+
+func TestTextKern(t *testing.T) {
+	d, err := NewDeck(NewBase(12192000, 6858000, "Arial"), "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if k := d.TextKern(); k != 1200 {
+		t.Errorf("base deck: kern %d, want 1200", k)
+	}
+	for _, c := range []struct {
+		style string
+		want  int64
+	}{
+		{`<a:defPPr><a:defRPr lang="en-US" kern="1000"/></a:defPPr><a:lvl1pPr marL="0"><a:defRPr sz="1800" kern="1400"/></a:lvl1pPr>`, 1400},
+		{`<a:defPPr><a:defRPr kern="1000"/></a:defPPr><a:lvl1pPr marL="0"><a:defRPr sz="1800"/></a:lvl1pPr><a:lvl2pPr><a:defRPr kern="900"/></a:lvl2pPr>`, 1000},
+		{`<a:lvl1pPr marL="0"><a:defRPr sz="1800"/></a:lvl1pPr><a:lvl2pPr><a:defRPr kern="900"/></a:lvl2pPr>`, 0},
+	} {
+		d.presXML = `<p:presentation><p:defaultTextStyle>` + c.style + `</p:defaultTextStyle></p:presentation>`
+		if k := d.TextKern(); k != c.want {
+			t.Errorf("%s: kern %d, want %d", c.style, k, c.want)
+		}
+	}
+}

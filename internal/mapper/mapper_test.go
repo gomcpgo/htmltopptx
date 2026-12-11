@@ -803,3 +803,42 @@ func TestFontFaces(t *testing.T) {
 		t.Errorf("W_FONT_WEIGHT warnings = %q, want one each for Bahnschrift 300 and 600", got)
 	}
 }
+
+func TestTitlePlaceholder(t *testing.T) {
+	run := scene.Run{Text: "Title", Family: "Arial", SizePx: 40, Weight: 700, Color: black}
+	title := scene.Node{Name: "h1", Kind: scene.KindText, Opacity: 1, Box: scene.Rect{X: 10, Y: 10, W: 400, H: 60},
+		Role: scene.RoleTitle, Text: textBody(true, run)}
+	body := scene.Node{Name: "p", Kind: scene.KindText, Opacity: 1, Box: scene.Rect{X: 10, Y: 100, W: 400, H: 30},
+		Text: textBody(true, scene.Run{Text: "Body", Family: "Arial", SizePx: 20, Color: black})}
+	bar := scene.Node{Name: "bar", Kind: scene.KindShape, Opacity: 1, Box: scene.Rect{W: 600, H: 80}, Fill: solidFill(red)}
+	group := scene.Node{Name: "header", Kind: scene.KindGroup, Opacity: 1, Children: []scene.Node{bar, title}}
+
+	x, _ := render(t, Options{K: 9525, TitleKern: 1200}, group, body)
+	// One title placeholder, and the group around it is left out:
+	// PowerPoint does not take a placeholder in a group as the title.
+	if n := strings.Count(x, `<p:ph type="title"/>`); n != 1 {
+		t.Fatalf("%d title placeholders\n%s", n, x)
+	}
+	wantNot(t, x, "<p:grpSp>")
+	// Everything a template's title style could set is written out.
+	start := strings.Index(x, `name="h1"`)
+	end := start + strings.Index(x[start:], "</p:sp>")
+	tx := x[start:end]
+	want(t, tx, `<a:spLocks noGrp="1"/>`, `<a:effectLst/></p:spPr>`, `vert="horz"`, `rot="0"`, `numCol="1"`,
+		`marL="0" indent="0"`, `rtl="0"`, `<a:spcBef><a:spcPts val="0"/></a:spcBef>`, `<a:buNone/>`,
+		`i="0"`, `u="none"`, `strike="noStrike"`, `cap="none"`, `spc="0"`, `baseline="0"`, `kern="1200"`,
+		`<a:ln><a:noFill/></a:ln><a:solidFill>`, `<a:effectLst/><a:latin`,
+		`<a:lnSpc><a:spcPct val="100000"/></a:lnSpc>`) // unset line spacing: 100%, not the title style's
+	// Other text is written as before.
+	rest := x[end:]
+	wantNot(t, rest, `cap="none"`, `u="none"`, `kern=`, `vert="horz"`, `<a:buNone/>`, `<p:ph`)
+
+	// Only one title per slide; a grouped slide without a title keeps its group.
+	second := title
+	second.Name = "h1b"
+	x, _ = render(t, Options{K: 9525}, title, second, scene.Node{Name: "g", Kind: scene.KindGroup, Opacity: 1, Children: []scene.Node{bar, body}})
+	if n := strings.Count(x, `<p:ph type="title"/>`); n != 1 {
+		t.Errorf("%d title placeholders, want 1", n)
+	}
+	want(t, x, "<p:grpSp>")
+}

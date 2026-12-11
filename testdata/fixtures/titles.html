@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Slide titles: which element becomes the title placeholder of each slide.
+  titles_test.go lists the element expected as each slide's title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #1e293b; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: #fff; padding: 60px 80px; }
+  h1 { font-size: 48px; margin: 0 0 24px; }
+  h2 { font-size: 32px; margin: 0 0 20px; color: #475569; }
+  p { font-size: 24px; margin: 0 0 16px; }
+  .bar { position: absolute; left: 0; top: 0; right: 0; height: 150px; background: #dbeafe; padding: 44px 80px; }
+  .chip { position: absolute; right: 60px; top: 56px; font-size: 18px; background: #f59e0b; padding: 4px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: the first h1, not the h2 under it. -->
+<section class="slide">
+  <h1 id="t-plain">Quarterly review</h1>
+  <h2 id="t-plain-sub">Revenue, costs and what comes next</h2>
+  <p>Body text under the headings.</p>
+</section>
+
+<!-- Slide 2: an h1 inside a decorated bar. The bar and the heading would
+     form a group; the title placeholder must not end up inside one. -->
+<section class="slide">
+  <div class="bar" id="t-bar-wrap"><h1 id="t-bar" style="margin: 0">Heading in a bar</h1><span class="chip">draft</span></div>
+  <p style="margin-top: 200px">Body text below the bar.</p>
+</section>
+
+<!-- Slide 3: no h1; a hidden h1 and an h3 come before the h2. The h2 has a
+     single-side border, which is drawn as a separate shape. -->
+<section class="slide">
+  <h1 style="visibility: hidden">Hidden heading</h1>
+  <h3 style="font-size: 20px; margin: 0 0 12px">Section 3</h3>
+  <h2 id="t-h2" style="color: #1e293b; border-bottom: 3px solid #2563eb; padding-bottom: 8px">Only an h2 on this slide</h2>
+  <p>Body text.</p>
+</section>
+
+<!-- Slide 4: a styled title: a filled, rounded, outlined box, centred over
+     two lines, with italic, small caps, letter spacing and a link. -->
+<section class="slide">
+  <h1 id="t-styled" style="width: 620px; text-align: center; background: #fef3c7; border: 2px solid #d97706; border-radius: 16px; padding: 16px 24px; letter-spacing: 1px; line-height: normal">
+    A <em>styled</em> title with <span style="font-variant: small-caps">small caps</span> and <a href="https://example.com/">a link</a>
+  </h1>
+  <p>Body text.</p>
+</section>
+
+<!-- Slide 5: data-pptx-title picks an element that is not a heading. -->
+<section class="slide">
+  <p id="t-marked" data-pptx-title style="font-size: 40px; font-weight: bold">Marked as the title</p>
+  <h1 id="t-marked-h1" style="font-size: 32px">An h1 that is not the title</h1>
+</section>
+
+<!-- Slide 6: data-pptx-title="none" on a heading leaves it out. -->
+<section class="slide">
+  <h1 id="t-skip-h1" data-pptx-title="none">A kicker styled as an h1</h1>
+  <h2 id="t-skip-h2">The real title</h2>
+</section>
+
+<!-- Slide 7: data-pptx-title="none" on the slide: no title. -->
+<section class="slide" data-pptx-title="none">
+  <h1>A heading, but the slide opts out</h1>
+</section>
+
+<!-- Slide 8: no heading at all; a heading in the speaker notes doesn't
+     count. -->
+<section class="slide">
+  <p>A slide with no heading.</p>
+  <aside class="notes"><h1>Heading in the notes</h1>Notes text.</aside>
+</section>
+
+<!-- Slide 9: the marked element is rasterized (skew), so there is no
+     title and a W_TITLE warning. -->
+<section class="slide">
+  <h1 id="t-skewed" data-pptx-title style="transform: skewX(-10deg); width: 600px">Skewed title</h1>
+</section>
+
+</body>
+</html>

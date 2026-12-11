@@ -54,18 +54,22 @@ type Slide struct {
 }
 
 var (
-	reSldIDLst    = regexp.MustCompile(`(?s)<p:sldIdLst\s*/>|<p:sldIdLst\b[^>]*>.*?</p:sldIdLst>`)
-	reCustShowLst = regexp.MustCompile(`(?s)<p:custShowLst\s*/>|<p:custShowLst\b[^>]*>.*?</p:custShowLst>`)
-	reSectionExt  = regexp.MustCompile(`(?s)<p:ext\s+uri="\{521415D9-36F7-43E2-AB2F-B90AF26B5E84\}"\s*>.*?</p:ext>`)
-	reEmptyExtLst = regexp.MustCompile(`<p:extLst\s*>\s*</p:extLst>`)
-	reSldSz       = regexp.MustCompile(`<p:sldSz\b[^>]*>`)
-	reNotesSz     = regexp.MustCompile(`<p:notesSz\b[^>]*/>`)
-	reAttrCx      = regexp.MustCompile(`\bcx="(\d+)"`)
-	reAttrCy      = regexp.MustCompile(`\bcy="(\d+)"`)
-	reLayoutType  = regexp.MustCompile(`<p:sldLayout\b[^>]*\btype="([^"]*)"`)
-	reCSldName    = regexp.MustCompile(`<p:cSld\b[^>]*\bname="([^"]*)"`)
-	rePresRoot    = regexp.MustCompile(`<p:presentation\b[^>]*>`)
-	reEmbedTTAttr = regexp.MustCompile(`\sembedTrueTypeFonts\s*=\s*("[^"]*"|'[^']*')`)
+	reSldIDLst     = regexp.MustCompile(`(?s)<p:sldIdLst\s*/>|<p:sldIdLst\b[^>]*>.*?</p:sldIdLst>`)
+	reCustShowLst  = regexp.MustCompile(`(?s)<p:custShowLst\s*/>|<p:custShowLst\b[^>]*>.*?</p:custShowLst>`)
+	reSectionExt   = regexp.MustCompile(`(?s)<p:ext\s+uri="\{521415D9-36F7-43E2-AB2F-B90AF26B5E84\}"\s*>.*?</p:ext>`)
+	reEmptyExtLst  = regexp.MustCompile(`<p:extLst\s*>\s*</p:extLst>`)
+	reSldSz        = regexp.MustCompile(`<p:sldSz\b[^>]*>`)
+	reNotesSz      = regexp.MustCompile(`<p:notesSz\b[^>]*/>`)
+	reAttrCx       = regexp.MustCompile(`\bcx="(\d+)"`)
+	reAttrCy       = regexp.MustCompile(`\bcy="(\d+)"`)
+	reLayoutType   = regexp.MustCompile(`<p:sldLayout\b[^>]*\btype="([^"]*)"`)
+	reCSldName     = regexp.MustCompile(`<p:cSld\b[^>]*\bname="([^"]*)"`)
+	rePresRoot     = regexp.MustCompile(`<p:presentation\b[^>]*>`)
+	reEmbedTTAttr  = regexp.MustCompile(`\sembedTrueTypeFonts\s*=\s*("[^"]*"|'[^']*')`)
+	reDefTextStyle = regexp.MustCompile(`(?s)<p:defaultTextStyle\b.*?</p:defaultTextStyle>`)
+	reLvl1pPr      = regexp.MustCompile(`(?s)<a:lvl1pPr\b[^>]*>.*?</a:lvl1pPr>`)
+	reDefPPr       = regexp.MustCompile(`(?s)<a:defPPr\b[^>]*>.*?</a:defPPr>`)
+	reDefRPrKern   = regexp.MustCompile(`<a:defRPr\b[^>]*\bkern="(\d+)"`)
 )
 
 // NewDeck prepares base for slide injection. Existing slides are dropped.
@@ -173,6 +177,22 @@ func (d *Deck) chooseLayout(want string) error {
 	}
 	d.layoutPath = all[0].path
 	return nil
+}
+
+// TextKern returns the smallest font size, in hundredths of a point, that
+// plain text boxes are kerned at: the kern of the first level of the
+// presentation's default text style (0 = not kerned). A title placeholder
+// takes its kerning from the title style instead, so the mapper writes this
+// value on title runs to make them kern like the rest of the slide.
+func (d *Deck) TextKern() int64 {
+	style := reDefTextStyle.FindString(d.presXML)
+	for _, re := range []*regexp.Regexp{reLvl1pPr, reDefPPr} {
+		if m := reDefRPrKern.FindStringSubmatch(re.FindString(style)); m != nil {
+			v, _ := strconv.ParseInt(m[1], 10, 64)
+			return v
+		}
+	}
+	return 0
 }
 
 // SlideSize returns the slide size in EMU.
