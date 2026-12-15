@@ -18,7 +18,16 @@ import (
 const fixtureTitles = "testdata/fixtures/titles.html"
 
 // titleWant is the element expected as each slide's title ("" = none).
-var titleWant = []string{"t-plain", "t-bar", "t-h2", "t-styled", "t-marked", "t-skip-h2", "", "", ""}
+var titleWant = []string{"t-plain", "t-bar", "t-h2", "t-styled", "t-marked", "t-skip-h2", "", "", "",
+	"t-split", "t-cell-h2", "t-mixed", "", "t-marked-fallback", "t-split-box"}
+
+// titleParas is the number of paragraphs expected in a title that was joined
+// from several blocks.
+var titleParas = map[string]int{"t-split": 2, "t-mixed": 3, "t-split-box": 2}
+
+// titleWarned lists the slides (1-based) that get a W_TITLE warning, with
+// the element it names.
+var titleWarned = map[int]string{9: "t-skewed", 13: "t-cell-only", 14: "t-marked-split"}
 
 // titleNodes returns the nodes of a slide marked as its title.
 func titleNodes(s *scene.Slide) []*scene.Node {
@@ -73,14 +82,24 @@ func TestTitlesFixture(t *testing.T) {
 			t.Errorf("slide %d: want title %q, got %q", i+1, want, got[0].Name)
 		case want != "" && got[0].Text == nil:
 			t.Errorf("slide %d: title %q has no text", i+1, got[0].Name)
+		case titleParas[want] != 0 && len(got[0].Text.Paras) != titleParas[want]:
+			t.Errorf("slide %d: title %q has %d paragraphs, want %d", i+1, want, len(got[0].Text.Paras), titleParas[want])
 		}
 	}
-	if w := warningFor(res, "W_TITLE", "t-skewed"); w == nil || w.Slide != 9 {
-		t.Errorf("want W_TITLE for the rasterized marked element on slide 9, got %+v", res.Warnings)
+	for slide, el := range titleWarned {
+		if w := warningFor(res, "W_TITLE", el); w == nil || w.Slide != slide {
+			t.Errorf("want W_TITLE for %s on slide %d, got %+v", el, slide, w)
+		}
 	}
 	for _, w := range res.Warnings {
-		if w.Code == "W_TITLE" && w.Slide != 9 {
+		if w.Code == "W_TITLE" && titleWarned[w.Slide] == "" {
 			t.Errorf("unexpected %+v", w)
+		}
+	}
+	// The joined kicker line keeps its gap to the heading line under it.
+	if got := titleNodes(&deck.Slides[14]); len(got) == 1 && len(got[0].Text.Paras) == 2 {
+		if sb := got[0].Text.Paras[1].SpaceBefore; sb < 11 || sb > 13 {
+			t.Errorf("slide 15: second title paragraph has spaceBefore %.2f, want about 12", sb)
 		}
 	}
 

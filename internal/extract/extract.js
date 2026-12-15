@@ -1663,6 +1663,51 @@
     return node;
   }
 
+  // tryFlow makes one text box, one paragraph per block, of an element whose
+  // text is split over stacked blocks (<h1><span style="display:block">…).
+  // Every block child must span the element's content box with no padding
+  // or border of its own, so the paragraphs keep Chrome's line breaks; any
+  // decoration, inline box or positioned child gives null.
+  function tryFlow(el, cs, ctx, box, insets, wraps) {
+    if (normAng(ctx.ang) !== 0 || box.rot) return null;
+    if (/flex|grid/.test(cs.display) && (cs.display.includes('grid') || !/column/.test(cs.flexDirection))) return null;
+    const er = el.getBoundingClientRect();
+    const left = er.left + (px(cs.paddingLeft) + px(cs.borderLeftWidth)) * ctx.ts;
+    const right = er.right - (px(cs.paddingRight) + px(cs.borderRightWidth)) * ctx.ts;
+    const check = (p) => {
+      for (const ch of p.children) {
+        const ccs = getComputedStyle(ch);
+        if (ccs.display === 'none' || ccs.display === 'inline' || ccs.display === 'contents') continue;
+        if (ccs.display.startsWith('inline-') || REPLACED.has(ch.localName)) continue; // flowParas rejects these
+        const r = ch.getBoundingClientRect();
+        if (Math.abs(r.left - left) > 1 || Math.abs(r.right - right) > 1) return false;
+        for (const s of ['Left', 'Right']) {
+          if (px(ccs['padding' + s]) || px(ccs['border' + s + 'Width'])) return false;
+        }
+        if (!check(ch)) return false;
+      }
+      return true;
+    };
+    if (!check(el)) return null;
+    const st = { out: [], ok: true, strict: true, lost: false, lineCount: 0 };
+    flowParas(el, ctx, st, 0);
+    if (!st.ok || st.out.length < 2) return null;
+    let prev = null;
+    for (const o of st.out) {
+      if (!o.rect || (prev && o.rect.top < prev.bottom - 1)) return null; // not stacked
+      prev = o.rect;
+    }
+    const v = finishFlow(st);
+    if (!v) return null;
+    const node = baseNode(el, 'text', { x: box.x + insets[0], y: Y(v.top), w: Math.max(1, box.w - insets[0] - insets[2]), h: (v.bottom - v.top) * G.s }, ctx, '-t');
+    node.text = { insets: [0, 0, 0, 0], anchor: 't', wrap: wraps, singleLine: false, paras: st.out.map((o) => o.para) };
+    if (flattenOpacity(el, node.text.paras, ctx.opacity)) {
+      node.opacity = 1;
+      flatNodes.add(node);
+    }
+    return node;
+  }
+
   // ---------------------------------------------------------------- tables
 
   function sideOf(cs, s, L) {
@@ -2253,6 +2298,17 @@
     const wraps = !/^(nowrap|pre)$/.test(cs.whiteSpace);
     let kids = [];
 
+    // A title candidate whose text is split over stacked blocks becomes one
+    // text box, so that it can be the slide's title.
+    if (!merged && !hidden && !isRoot && G.cands.has(el)) {
+      const flow = tryFlow(el, cs, nctx, box, insets, wraps);
+      if (flow) {
+        G.hits.set(el, flow);
+        own.push(flow);
+        return [unit(own.length > 1 ? group(el, own, nctx) : own[0], z)];
+      }
+    }
+
     // Inline boxes (code chips, badges drawn behind their text) are pushed by
     // the caller, which knows where the text node goes: they must paint
     // before it.
@@ -2323,10 +2379,7 @@
             node.text = body;
             own.push(node);
           }
-          if (el === G.title && !G.titled) {
-            node.role = 'title';
-            G.titled = true;
-          }
+          if (G.cands.has(el) && !G.hits.has(el)) G.hits.set(el, node);
           if (flexy && res.rect && !box.rot) adjustFlexText(node, body, res.rect, single);
           else if (flexy) {
             // rotated: line boxes are not axis-aligned, go by the CSS intent
@@ -2387,24 +2440,39 @@
 
   // ---------------------------------------------------------------- slides
 
-  // titleElement picks the element whose text becomes the slide's title
-  // placeholder: one marked data-pptx-title, else the first visible h1, else
-  // the first visible h2. data-pptx-title="none" on the slide root turns the
-  // title off; on a heading it leaves that heading out.
-  function titleElement(root) {
+  // titleCandidates lists, in order of preference, the elements whose text
+  // may become the slide's title placeholder: those marked data-pptx-title,
+  // then the visible h1s, then the visible h2s. The first one that becomes
+  // one native text box wins (pickTitle). data-pptx-title="none" on the
+  // slide root turns the title off; on a heading it leaves that heading out.
+  function titleCandidates(root) {
     const off = (el) => el.getAttribute('data-pptx-title') === 'none';
-    const usable = (el) => !el.closest('[data-h2p-skip]') && !!el.textContent.trim() &&
+    const usable = (el) => !off(el) && !el.closest('[data-h2p-skip]') && !!el.textContent.trim() &&
       el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-    if (off(root)) return null;
-    for (const el of root.querySelectorAll('[data-pptx-title]')) {
-      if (!off(el) && usable(el)) return el;
+    if (off(root)) return [];
+    const out = [], seen = new Set();
+    const add = (el, marked) => {
+      if (!seen.has(el) && usable(el)) { seen.add(el); out.push({ el, marked }); }
+    };
+    for (const el of root.querySelectorAll('[data-pptx-title]')) add(el, true);
+    for (const tag of ['h1', 'h2']) for (const el of root.querySelectorAll(tag)) add(el, false);
+    return out;
+  }
+
+  // pickTitle gives the title role to the text box of the first candidate
+  // that walk() turned into one (G.hits), and warns when a marked element or
+  // every heading could not be used.
+  function pickTitle(cands) {
+    const pick = cands.find((c) => G.hits.has(c.el));
+    if (pick) G.hits.get(pick.el).role = 'title';
+    const why = 'is not one native text box (rasterized, in a table, or split into parts that cannot be joined)';
+    const marked = cands.find((c) => c.marked);
+    if (marked && !(pick && pick.marked)) {
+      warn('W_TITLE', marked.el, `the element marked data-pptx-title ${why}, so ` +
+        (pick ? `the title is taken from ${H.cssPath(pick.el)} instead` : 'the slide has no title placeholder'));
+    } else if (!pick && cands.length) {
+      warn('W_TITLE', cands[0].el, `the slide's heading ${why}, so the slide has no title placeholder`);
     }
-    for (const tag of ['h1', 'h2']) {
-      for (const el of root.querySelectorAll(tag)) {
-        if (!off(el) && usable(el)) return el;
-      }
-    }
-    return null;
   }
 
   function extractSlide(root, i) {
@@ -2454,11 +2522,11 @@
         if (reg) d.fill.image.fallback = '@el:' + reg.key;
       }
     }
-    G.title = titleElement(root);
+    const cands = titleCandidates(root);
+    G.cands = new Set(cands.map((c) => c.el));
+    G.hits = new Map();
     for (const u of walk(root, ctx, true)) slide.nodes.push(u.node);
-    if (G.title && G.title.hasAttribute('data-pptx-title') && !G.titled) {
-      warn('W_TITLE', G.title, 'the element marked data-pptx-title is not one native text block (rasterized, or holding block children), so the slide has no title placeholder');
-    }
+    pickTitle(cands);
     return slide;
   }
 
