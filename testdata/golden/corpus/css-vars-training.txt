@@ -1,0 +1,13 @@
+platform windows
+slides 5
+slide 1: group=1 shape=2 text=5 titles=1 notes=true
+slide 2: group=1 shape=2 text=9 titles=1 notes=true
+slide 3: group=3 shape=6 text=6 titles=1 notes=false
+slide 4: group=3 shape=4 text=8 titles=1 notes=false
+slide 5: group=2 shape=3 text=4 titles=0 notes=false
+rasterized 0
+warning W_PSEUDO_CONTENT slide 0 section.slide:nth-child(2) > ol.steps > li:nth-child(1)
+warning W_PSEUDO_CONTENT slide 0 section.slide:nth-child(2) > ol.steps > li:nth-child(2)
+warning W_PSEUDO_CONTENT slide 0 section.slide:nth-child(2) > ol.steps > li:nth-child(3)
+warning W_PSEUDO_CONTENT slide 0 section.slide:nth-child(2) > ol.steps > li:nth-child(4)
+warning W_PSEUDO_CONTENT slide 0 section.slide:nth-child(2) > ol.steps > li:nth-child(5)

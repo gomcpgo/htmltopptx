@@ -1,0 +1,6 @@
+platform windows
+slides 1
+slide 1: shape=3 text=2 titles=1 notes=false
+rasterized 0
+warning W_SLIDE_HIDDEN slide 0 body > div.presentation > div.slide:nth-child(2)
+warning W_SLIDE_HIDDEN slide 0 body > div.presentation > div.slide:nth-child(3)

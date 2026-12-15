@@ -74,7 +74,9 @@
 === ppt/media/image29.png (binary)
 === ppt/media/image3.png (binary)
 === ppt/media/image30.png (binary)
-=== ppt/media/image31.svg (binary)
+=== ppt/media/image31.png (binary)
+=== ppt/media/image32.png (binary)
+=== ppt/media/image33.svg (binary)
 === ppt/media/image4.png (binary)
 === ppt/media/image5.png (binary)
 === ppt/media/image6.png (binary)
@@ -336,14 +338,16 @@
 <Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image26.png"/>
 <Relationship Id="rId11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image27.png"/>
 <Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image28.png"/>
+<Relationship Id="rId13" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image29.png"/>
+<Relationship Id="rId14" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image30.png"/>
 </Relationships>
 === ppt/slides/_rels/slide3.xml.rels
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
 <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
-<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image29.png"/>
-<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image30.png"/>
-<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image31.svg"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image31.png"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image32.png"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image33.svg"/>
 </Relationships>
 === ppt/slides/slide1.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -2273,6 +2277,192 @@
 </p:spPr>
 </p:pic>
 </p:grpSp>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="33" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="8153400" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="8153400" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="31" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="8158163" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="32" name="el-video" descr="Rasterized: &lt;video&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId13"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="8239125" y="2219325"/>
+<a:ext cx="1524000" cy="857250"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="36" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="10096500" y="2133600"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="10096500" y="2133600"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="34" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="10101263" y="2138363"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="35" name="el-object" descr="Rasterized: &lt;object&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId14"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="10182225" y="2219325"/>
+<a:ext cx="952500" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
+</p:grpSp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="39" name="c"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="381000" y="3886200"/>
+<a:ext cx="1714500" cy="1524000"/>
+<a:chOff x="381000" y="3886200"/>
+<a:chExt cx="1714500" cy="1524000"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="37" name="c"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="385763" y="3890963"/>
+<a:ext cx="1704975" cy="1514475"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+</a:ln>
+</p:spPr>
+</p:sp>
+<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="38" name="el-embed" descr="Rasterized: &lt;embed&gt;"/>
+<p:cNvPicPr>
+<a:picLocks noChangeAspect="1"/>
+</p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId14"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="466725" y="3971925"/>
+<a:ext cx="952500" cy="952500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+</p:pic>
 </p:grpSp>
 </p:spTree>
 </p:cSld>

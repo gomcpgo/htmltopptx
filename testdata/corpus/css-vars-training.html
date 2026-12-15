@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Smoke deck in the style of LLM-generated slides: a <style> block with CSS
+  custom properties and component classes, numbered steps, two columns, a
+  blockquote, a code sample, ::before decorations and speaker notes.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Coding Basics</title>
+<style>
+  :root {
+    --primary: #7c3aed;
+    --primary-light: #ede9fe;
+    --accent: #f97316;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --bg: #ffffff;
+    --radius: 14px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+    --mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font); color: var(--text); background: #ddd; }
+  .slide { width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden; padding: 64px 88px; margin-bottom: 24px; }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: linear-gradient(var(--primary), var(--accent)); }
+  .eyebrow { color: var(--primary); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; margin-bottom: 12px; }
+  h1 { font-size: 64px; line-height: 1.1; }
+  h2 { font-size: 42px; margin-bottom: 36px; }
+  .lead { font-size: 24px; color: var(--muted); margin-top: 20px; max-width: 760px; line-height: 1.5; }
+  .footer { position: absolute; bottom: 28px; left: 88px; right: 88px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); border-top: 1px solid #e5e7eb; padding-top: 12px; }
+  .steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 22px; }
+  .steps li { counter-increment: step; display: flex; gap: 22px; align-items: flex-start; font-size: 22px; line-height: 1.45; }
+  .steps li::before { content: counter(step); flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card { background: var(--primary-light); border-radius: var(--radius); padding: 28px 32px; }
+  .card h3 { font-size: 24px; margin-bottom: 14px; color: var(--primary); }
+  .card ul { padding-left: 22px; font-size: 19px; line-height: 1.6; }
+  .card.bad { background: #fff1f2; }
+  .card.bad h3 { color: #e11d48; }
+  pre { font-family: var(--mono); font-size: 17px; line-height: 1.55; background: #1e1e2e; color: #cdd6f4; padding: 24px 28px; border-radius: var(--radius); white-space: pre; }
+  pre .k { color: #cba6f7; } pre .s { color: #a6e3a1; } pre .c { color: #7f849c; font-style: italic; }
+  blockquote { font-size: 34px; line-height: 1.35; font-style: italic; border-left: 8px solid var(--accent); padding: 8px 0 8px 36px; margin-top: 40px; }
+  cite { display: block; font-size: 20px; color: var(--muted); font-style: normal; margin-top: 18px; }
+  .notes { display: none; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div style="margin-top: 150px;">
+    <div class="eyebrow">Developer Training · Module 3</div>
+    <h1>Secure Coding Basics</h1>
+    <p class="lead">Five habits that prevent most of the vulnerabilities we see in code review.</p>
+  </div>
+  <div class="footer"><span>Engineering Enablement</span><span>1</span></div>
+  <aside class="notes">Welcome everyone.
+Ask who has fixed a security bug in the last month.</aside>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">The habits</div>
+  <h2>Five things to do every time</h2>
+  <ol class="steps">
+    <li>Validate every input at the trust boundary, not deep inside the code.</li>
+    <li>Use parameterised queries — never build SQL with string concatenation.</li>
+    <li>Encode output for the context it lands in (HTML, URL, JavaScript).</li>
+    <li>Keep secrets out of source control; load them from the environment.</li>
+    <li>Update dependencies weekly and read the changelog for security fixes.</li>
+  </ol>
+  <div class="footer"><span>Engineering Enablement</span><span>2</span></div>
+  <aside class="notes">Spend most time on 2 and 3.</aside>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Example</div>
+  <h2>SQL injection, before and after</h2>
+  <div class="cols">
+    <div>
+      <div class="card bad" style="margin-bottom: 18px;"><h3>✗ Vulnerable</h3></div>
+<pre><span class="c">// user input goes straight into SQL</span>
+q := <span class="s">"SELECT * FROM users WHERE name = '"</span> + name + <span class="s">"'"</span>
+rows, err := db.Query(q)</pre>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom: 18px;"><h3>✓ Safe</h3></div>
+<pre><span class="c">// the driver sends the value separately</span>
+q := <span class="s">"SELECT * FROM users WHERE name = $1"</span>
+rows, err := db.<span class="k">Query</span>(q, name)</pre>
+    </div>
+  </div>
+  <div class="footer"><span>Engineering Enablement</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Checklist</div>
+  <h2>Code review: what to look for</h2>
+  <div class="cols">
+    <div class="card"><h3>Always check</h3><ul><li>Inputs validated and bounded</li><li>Queries parameterised</li><li>Errors don't leak internals</li><li>Authorization on every handler</li></ul></div>
+    <div class="card bad"><h3>Red flags</h3><ul><li><code style="font-family: var(--mono)">eval</code> or dynamic imports</li><li>Disabled TLS verification</li><li>Secrets in config files</li><li>Catch-all exception handlers</li></ul></div>
+  </div>
+  <div class="footer"><span>Engineering Enablement</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <blockquote style="margin-top: 140px;">Security is not a product, but a process.<cite>— Bruce Schneier</cite></blockquote>
+  <div class="footer"><span>Engineering Enablement</span><span>5</span></div>
+</section>
+
+</body>
+</html>

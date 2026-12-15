@@ -260,7 +260,27 @@
     el.setAttribute('data-h2p-show', mode);
     return true;
   };
+  // H.wake scrolls an element that holds a nested document (iframe, object,
+  // embed) into the viewport. Chrome does not paint a nested document that
+  // is out of view (other slides, below the first viewport), and
+  // captureBeyondViewport does not change that: the picture would be empty.
+  // The caller waits for a paint (page timers may be off with JavaScript
+  // disabled). H.unshow scrolls back. Returns false when nothing moved.
+  H.wake = function (id) {
+    const el = document.querySelector('[data-h2p-id="' + id + '"]');
+    const FRAMES = 'iframe, object, embed';
+    if (!el || (!el.matches(FRAMES) && !el.querySelector(FRAMES))) return false;
+    const r = el.getBoundingClientRect();
+    if (r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth) return false;
+    if (!H.scrolled) H.scrolled = [scrollX, scrollY];
+    window.scrollTo(scrollX + r.left, scrollY + r.top);
+    return true;
+  };
   H.unshow = function () {
+    if (H.scrolled) {
+      window.scrollTo(H.scrolled[0], H.scrolled[1]);
+      H.scrolled = null;
+    }
     document.documentElement.removeAttribute('data-h2p-shot');
     for (const el of document.querySelectorAll('[data-h2p-show]')) el.removeAttribute('data-h2p-show');
     document.documentElement.removeAttribute('data-h2p-under');

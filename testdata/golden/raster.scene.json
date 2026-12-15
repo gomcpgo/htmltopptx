@@ -158,6 +158,24 @@
    "message": "rasterized: filter"
   },
   {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 2,
+   "element": "video#el-video",
+   "message": "rasterized: \u003cvideo\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 2,
+   "element": "object#el-object",
+   "message": "rasterized: \u003cobject\u003e"
+  },
+  {
+   "code": "W_RASTER_ELEMENT",
+   "slide": 2,
+   "element": "embed#el-embed",
+   "message": "rasterized: \u003cembed\u003e"
+  },
+  {
    "code": "W_IMAGE_REENCODED",
    "slide": 2,
    "element": "im-webp",
@@ -246,6 +264,12 @@
     "type": "png"
    },
    "m31": {
+    "type": "png"
+   },
+   "m32": {
+    "type": "png"
+   },
+   "m33": {
     "type": "svg"
    },
    "m4": {
@@ -2802,6 +2826,258 @@
        0,
        0
       ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 856,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 856,
+         "y": 224
+        },
+        "id": "s2-97137af0",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 160,
+         "x": 865,
+         "y": 233
+        },
+        "id": "s2-7eced071-r",
+        "image": {
+         "alt": "Rasterized: \u003cvideo\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m29"
+        },
+        "kind": "raster",
+        "name": "el-video",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e29:tree",
+        "rasterReason": "\u003cvideo\u003e"
+       }
+      ],
+      "id": "s2-97137af0-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 1060,
+       "y": 224
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 1060,
+         "y": 224
+        },
+        "id": "s2-9a137fa9",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 100,
+         "x": 1069,
+         "y": 233
+        },
+        "id": "s2-76b50688-r",
+        "image": {
+         "alt": "Rasterized: \u003cobject\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m30"
+        },
+        "kind": "raster",
+        "name": "el-object",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e30:tree",
+        "rasterReason": "\u003cobject\u003e"
+       }
+      ],
+      "id": "s2-9a137fa9-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 160,
+       "w": 180,
+       "x": 40,
+       "y": 408
+      },
+      "children": [
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 160,
+         "w": 180,
+         "x": 40,
+         "y": 408
+        },
+        "id": "s2-99137e16",
+        "kind": "shape",
+        "name": "c",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 100,
+         "w": 100,
+         "x": 49,
+         "y": 417
+        },
+        "id": "s2-780dfdf9-r",
+        "image": {
+         "alt": "Rasterized: \u003cembed\u003e",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m30"
+        },
+        "kind": "raster",
+        "name": "el-embed",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e31:tree",
+        "rasterReason": "\u003cembed\u003e"
+       }
+      ],
+      "id": "s2-99137e16-g",
+      "kind": "group",
+      "name": "c",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
      }
     ],
     "source": "testdata\\fixtures\\raster.html"
@@ -3468,7 +3744,7 @@
           0,
           0
          ],
-         "media": "m29",
+         "media": "m31",
          "src": "photo.png"
         },
         "kind": "image",
@@ -3480,7 +3756,7 @@
          0,
          0
         ],
-        "rasterId": "e29:tree"
+        "rasterId": "e32:tree"
        }
       ],
       "id": "s3-a5a8e4dc-g",
@@ -3783,7 +4059,7 @@
           0,
           0
          ],
-         "media": "m29",
+         "media": "m31",
          "src": "photo.png"
         },
         "kind": "image",
@@ -3795,7 +4071,7 @@
          0,
          0
         ],
-        "rasterId": "e30:tree"
+        "rasterId": "e33:tree"
        }
       ],
       "id": "s3-28db05f2-g",
@@ -3860,14 +4136,14 @@
           0,
           0
          ],
-         "fallback": "m30",
+         "fallback": "m32",
          "inset": [
           0,
           0,
           0,
           0
          ],
-         "media": "m31",
+         "media": "m33",
          "src": "icon.svg"
         },
         "kind": "svg",
@@ -3879,7 +4155,7 @@
          0,
          0
         ],
-        "rasterId": "e31:tree"
+        "rasterId": "e34:tree"
        }
       ],
       "id": "s3-29db0785-g",

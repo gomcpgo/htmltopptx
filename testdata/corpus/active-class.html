@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Smoke deck in the style of LLM-generated slides: a one-page presentation
+  app. Slides fill the viewport (100vw x 100vh), only the one with class
+  "active" is displayed, and buttons and a counter sit on top.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote Work Policy</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; background: #0b132b; }
+  .presentation { width: 100vw; height: 100vh; position: relative; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 5vh 8vw; text-align: center; }
+  .slide.active { display: flex; animation: fadeIn .5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .slide:nth-child(odd) { background: linear-gradient(160deg, #1c2541, #3a506b); color: #fff; }
+  .slide:nth-child(even) { background: #f5f7fb; color: #1c2541; }
+  .slide h1 { font-size: 4.5vw; margin-bottom: 2vh; }
+  .slide h2 { font-size: 3.2vw; margin-bottom: 4vh; }
+  .slide p { font-size: 1.8vw; line-height: 1.6; max-width: 60vw; opacity: .9; }
+  .pill-row { display: flex; gap: 1.5vw; margin-top: 4vh; flex-wrap: wrap; justify-content: center; }
+  .pill { padding: 1vh 1.6vw; border-radius: 999px; background: #5bc0be; color: #0b132b; font-weight: 600; font-size: 1.4vw; }
+  .cards { display: flex; gap: 2vw; }
+  .cards > div { background: #fff; border-radius: 1vw; padding: 3vh 2vw; width: 22vw; box-shadow: 0 1vh 3vh rgba(28,37,65,.12); text-align: left; }
+  .cards h3 { font-size: 1.7vw; margin-bottom: 1.5vh; color: #3a506b; }
+  .cards p { font-size: 1.2vw; }
+  .nav { position: fixed; bottom: 3vh; right: 3vw; display: flex; gap: 1vw; z-index: 100; }
+  .nav button { width: 3.2vw; height: 3.2vw; border-radius: 50%; border: none; background: rgba(255,255,255,.85); font-size: 1.4vw; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .counter { position: fixed; bottom: 3.6vh; left: 3vw; color: #5bc0be; font-size: 1.2vw; z-index: 100; }
+</style>
+</head>
+<body>
+<div class="presentation">
+  <div class="slide active">
+    <h1>Remote Work Policy 2027</h1>
+    <p>What changes, what stays the same, and how to make hybrid work for your team.</p>
+    <div class="pill-row"><span class="pill">Flexible hours</span><span class="pill">Two office days</span><span class="pill">Home-office budget</span></div>
+  </div>
+  <div class="slide">
+    <h2>What's changing</h2>
+    <div class="cards">
+      <div><h3>🏢 Office days</h3><p>Teams pick two shared office days each week, starting February 1.</p></div>
+      <div><h3>💻 Equipment</h3><p>A one-time $800 home-office budget, refreshed every three years.</p></div>
+      <div><h3>🌍 Work abroad</h3><p>Up to 30 days a year from another country, with manager approval.</p></div>
+    </div>
+  </div>
+  <div class="slide">
+    <h2>Questions?</h2>
+    <p>Read the full policy on the intranet or ask in #people-team.</p>
+  </div>
+</div>
+<div class="nav"><button onclick="go(-1)">‹</button><button onclick="go(1)">›</button></div>
+<div class="counter" id="counter">1 / 3</div>
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  function go(d) {
+    slides[current].classList.remove('active');
+    current = (current + d + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+</script>
+</body>
+</html>
