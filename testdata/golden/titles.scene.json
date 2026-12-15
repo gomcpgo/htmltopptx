@@ -11,7 +11,19 @@
    "code": "W_TITLE",
    "slide": 9,
    "element": "h1#t-skewed",
-   "message": "the element marked data-pptx-title is not one native text block (rasterized, or holding block children), so the slide has no title placeholder"
+   "message": "the element marked data-pptx-title is not one native text box (rasterized, in a table, or split into parts that cannot be joined), so the slide has no title placeholder"
+  },
+  {
+   "code": "W_TITLE",
+   "slide": 13,
+   "element": "h1#t-cell-only",
+   "message": "the slide's heading is not one native text box (rasterized, in a table, or split into parts that cannot be joined), so the slide has no title placeholder"
+  },
+  {
+   "code": "W_TITLE",
+   "slide": 14,
+   "element": "div#t-marked-split",
+   "message": "the element marked data-pptx-title is not one native text box (rasterized, in a table, or split into parts that cannot be joined), so the title is taken from h1#t-marked-fallback instead"
   }
  ],
  "scene": {
@@ -1321,6 +1333,935 @@
       ],
       "rasterId": "e1:tree",
       "rasterReason": "transform"
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 110,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s10-7d31ad9b-t",
+      "kind": "text",
+      "name": "t-split",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 922.656
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Line one",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 925.344
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Line two",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1120,
+       "x": 80,
+       "y": 194
+      },
+      "id": "s10-9a851987-t",
+      "kind": "text",
+      "name": "t-split-h2",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 944.016
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 105,
+            "g": 85,
+            "r": 71
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "Not the title",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 81,
+       "w": 384.781,
+       "x": 80,
+       "y": 62
+      },
+      "id": "s11-d9847e4d",
+      "kind": "table",
+      "name": "table",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "table": {
+       "cols": [
+        384.781
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "borders": [
+            null,
+            null,
+            null,
+            null
+           ],
+           "text": {
+            "anchor": "ctr",
+            "insets": [
+             1,
+             1,
+             1,
+             1
+            ],
+            "paras": [
+             {
+              "align": "l",
+              "ascentPx": 43,
+              "descentPx": 10,
+              "lineHeightPx": 55,
+              "room": {
+               "shrinkPx": 0
+              },
+              "runs": [
+               {
+                "bold": true,
+                "color": {
+                 "a": 1,
+                 "b": 59,
+                 "g": 41,
+                 "r": 30
+                },
+                "family": "Arial",
+                "sizePx": 48,
+                "text": "Heading in a cell",
+                "weight": 700
+               }
+              ]
+             }
+            ],
+            "singleLine": false,
+            "wrap": true
+           }
+          }
+         ],
+         "h": 81
+        }
+       ]
+      }
+     },
+     {
+      "box": {
+       "h": 37,
+       "w": 1120,
+       "x": 80,
+       "y": 145
+      },
+      "id": "s11-b1d8ac36-t",
+      "kind": "text",
+      "name": "t-cell-h2",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 29,
+         "descentPx": 7,
+         "lineHeightPx": 37,
+         "room": {
+          "shrinkPx": 860.375
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 105,
+            "g": 85,
+            "r": 71
+           },
+           "family": "Arial",
+           "sizePx": 32,
+           "text": "Fallback heading",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 165,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s12-a79bd96d-t",
+      "kind": "text",
+      "name": "t-mixed",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 821.328
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Heading with",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 954.594
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "a block",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 981.297
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "inside",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": false,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 249
+      },
+      "id": "s12-62a0a9e1-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 1013.266
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 81,
+       "w": 512.797,
+       "x": 80,
+       "y": 62
+      },
+      "id": "s13-07e6deb7",
+      "kind": "table",
+      "name": "table",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "table": {
+       "cols": [
+        512.797
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "borders": [
+            null,
+            null,
+            null,
+            null
+           ],
+           "text": {
+            "anchor": "ctr",
+            "insets": [
+             1,
+             1,
+             1,
+             1
+            ],
+            "paras": [
+             {
+              "align": "l",
+              "ascentPx": 43,
+              "descentPx": 10,
+              "lineHeightPx": 55,
+              "room": {
+               "shrinkPx": 0
+              },
+              "runs": [
+               {
+                "bold": true,
+                "color": {
+                 "a": 1,
+                 "b": 59,
+                 "g": 41,
+                 "r": 30
+                },
+                "family": "Arial",
+                "sizePx": 48,
+                "text": "Only heading, in a cell",
+                "weight": 700
+               }
+              ]
+             }
+            ],
+            "singleLine": false,
+            "wrap": true
+           }
+          }
+         ],
+         "h": 81
+        }
+       ]
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 45,
+       "w": 1120,
+       "x": 80,
+       "y": 60
+      },
+      "id": "s14-77f487d4-t",
+      "kind": "text",
+      "name": "div",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 36,
+         "descentPx": 8,
+         "lineHeightPx": 45,
+         "room": {
+          "shrinkPx": 986.609
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 40,
+           "text": "Marked",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 45,
+       "w": 1060,
+       "x": 140,
+       "y": 105
+      },
+      "id": "s14-7af48c8d-t",
+      "kind": "text",
+      "name": "div",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 36,
+         "descentPx": 8,
+         "lineHeightPx": 45,
+         "room": {
+          "shrinkPx": 828.672
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 40,
+           "text": "and indented",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     },
+     {
+      "box": {
+       "h": 55,
+       "w": 1120,
+       "x": 80,
+       "y": 150
+      },
+      "id": "s14-0359771a-t",
+      "kind": "text",
+      "name": "t-marked-fallback",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "role": "title",
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 43,
+         "descentPx": 10,
+         "lineHeightPx": 55,
+         "room": {
+          "shrinkPx": 858.547
+         },
+         "runs": [
+          {
+           "bold": true,
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 48,
+           "text": "Fallback h1",
+           "weight": 700
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
+     }
+    ],
+    "source": "testdata\\fixtures\\titles.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 130,
+       "w": 700,
+       "x": 80,
+       "y": 60
+      },
+      "children": [
+       {
+        "box": {
+         "h": 130,
+         "w": 700,
+         "x": 80,
+         "y": 60
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 234,
+          "r": 219
+         },
+         "kind": "solid"
+        },
+        "id": "s15-edb8917e",
+        "kind": "shape",
+        "name": "t-split-box",
+        "opacity": 1,
+        "radius": [
+         12,
+         12,
+         12,
+         12
+        ]
+       },
+       {
+        "box": {
+         "h": 90.5,
+         "w": 640,
+         "x": 110,
+         "y": 79.5
+        },
+        "id": "s15-edb8917e-t",
+        "kind": "text",
+        "name": "t-split-box",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "role": "title",
+        "text": {
+         "anchor": "t",
+         "insets": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "paras": [
+          {
+           "align": "ctr",
+           "ascentPx": 18,
+           "descentPx": 4,
+           "lineHeightPx": 23,
+           "room": {
+            "shrinkPx": 512.203
+           },
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 235,
+              "g": 99,
+              "r": 37
+             },
+             "family": "Arial",
+             "sizePx": 20,
+             "text": "KICKER LINE",
+             "weight": 700
+            }
+           ]
+          },
+          {
+           "align": "ctr",
+           "ascentPx": 43,
+           "descentPx": 10,
+           "lineHeightPx": 55,
+           "room": {
+            "shrinkPx": 189.266
+           },
+           "runs": [
+            {
+             "bold": true,
+             "color": {
+              "a": 1,
+              "b": 59,
+              "g": 41,
+              "r": 30
+             },
+             "family": "Arial",
+             "sizePx": 48,
+             "text": "Joined heading text",
+             "weight": 700
+            }
+           ],
+           "spaceBefore": 12.5
+          }
+         ],
+         "singleLine": false,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s15-edb8917e-g",
+      "kind": "group",
+      "name": "t-split-box",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 28,
+       "w": 1120,
+       "x": 80,
+       "y": 214
+      },
+      "id": "s15-67bcc6ac-t",
+      "kind": "text",
+      "name": "p",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "text": {
+       "anchor": "t",
+       "insets": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "paras": [
+        {
+         "align": "l",
+         "ascentPx": 22,
+         "descentPx": 5,
+         "lineHeightPx": 28,
+         "room": {
+          "shrinkPx": 1013.266
+         },
+         "runs": [
+          {
+           "color": {
+            "a": 1,
+            "b": 59,
+            "g": 41,
+            "r": 30
+           },
+           "family": "Arial",
+           "sizePx": 24,
+           "text": "Body text.",
+           "weight": 400
+          }
+         ]
+        }
+       ],
+       "singleLine": true,
+       "wrap": true
+      }
      }
     ],
     "source": "testdata\\fixtures\\titles.html"

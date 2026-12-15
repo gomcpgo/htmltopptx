@@ -82,5 +82,44 @@
   <h1 id="t-skewed" data-pptx-title style="transform: skewX(-10deg); width: 600px">Skewed title</h1>
 </section>
 
+<!-- Slide 10: an h1 split over two block spans is joined into one text box
+     with two paragraphs, and it is the title (not the h2). -->
+<section class="slide">
+  <h1 id="t-split"><span style="display: block">Line one</span><span style="display: block">Line two</span></h1>
+  <h2 id="t-split-h2">Not the title</h2>
+</section>
+
+<!-- Slide 11: the h1 sits in a table cell, which cannot be a placeholder:
+     the title falls back to the h2, with no warning. -->
+<section class="slide">
+  <table><tr><td><h1 id="t-cell">Heading in a cell</h1></td></tr></table>
+  <h2 id="t-cell-h2">Fallback heading</h2>
+</section>
+
+<!-- Slide 12: text, a block and text again inside one h1. -->
+<section class="slide">
+  <h1 id="t-mixed">Heading with <div>a block</div> inside</h1>
+  <p>Body text.</p>
+</section>
+
+<!-- Slide 13: the only heading is in a table cell: no title, W_TITLE. -->
+<section class="slide">
+  <table><tr><td><h1 id="t-cell-only">Only heading, in a cell</h1></td></tr></table>
+</section>
+
+<!-- Slide 14: a marked element whose parts cannot be joined (the second is
+     indented): the title falls back to the h1, and W_TITLE says so. -->
+<section class="slide">
+  <div id="t-marked-split" data-pptx-title style="font-size: 40px"><div>Marked</div><div style="margin-left: 60px">and indented</div></div>
+  <h1 id="t-marked-fallback">Fallback h1</h1>
+</section>
+
+<!-- Slide 15: a filled, centred h1 with two lines spaced apart: the box
+     stays a shape, the joined text is the title, and nothing is grouped. -->
+<section class="slide">
+  <h1 id="t-split-box" style="width: 700px; text-align: center; background: #dbeafe; border-radius: 12px; padding: 20px 30px"><div style="font-size: 20px; margin-bottom: 12px; color: #2563eb">KICKER LINE</div><div>Joined heading text</div></h1>
+  <p>Body text.</p>
+</section>
+
 </body>
 </html>
