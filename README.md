@@ -37,7 +37,7 @@ Give each slide the class `slide` and the slide size (1280×720 CSS px by defaul
 </section>
 ```
 
-If nothing matches the slide selector, the whole page becomes one slide.
+If nothing matches the slide selector, the whole page becomes one slide. Slides the page hides (`display: none`, `visibility: hidden` or `opacity: 0`, the way one-page slide apps show one slide at a time) are shown and converted, laid out like a visible slide; `--skip-hidden-slides` (`Options.SkipHiddenSlides`) leaves them out.
 
 Each slide's first visible `<h1>` (or, with none, its first `<h2>`) becomes the slide's title placeholder, so PowerPoint's outline, slide list and accessibility checker see a title. It keeps the look and position it has in the page; a template's title style is not applied. To choose the title yourself, add `data-pptx-title` to the element. `data-pptx-title="none"` on a heading leaves that heading out, and on the slide element gives the slide no title. The title must be one text block that is not rasterized; if a marked element isn't, you get a `W_TITLE` warning.
 
