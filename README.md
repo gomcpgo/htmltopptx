@@ -76,7 +76,7 @@ A `Converter` owns one Chrome process and is safe for concurrent use, so keep it
 | Containers | Groups (except around the slide title, which PowerPoint only recognizes outside a group) |
 | The first `<h1>` or `<h2>`, or `data-pptx-title` | The slide's title placeholder |
 
-Rasterized per element, with a warning: `filter`, `backdrop-filter`, `mask`, `clip-path`, blend modes, skew and 3D transforms, radial and conic gradients, multiple backgrounds, inset shadows, `<canvas>`, `<video>`, `<iframe>`, form controls, and content cut by `overflow: hidden`.
+Rasterized per element, with a warning: `filter`, `backdrop-filter`, `mask`, `clip-path`, blend modes, skew and 3D transforms, radial and conic gradients, multiple backgrounds, inset shadows, `<canvas>`, `<video>`, `<iframe>`, form controls, equations (MathJax, KaTeX, MathML: one picture each), and content cut by `overflow: hidden`.
 
 ## Untrusted HTML
 
