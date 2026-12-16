@@ -173,6 +173,8 @@ func TestEffectsFixture(t *testing.T) {
 			{"btn-padded", grey(239), grey(118), 1, 2.5},
 			{"btn-disabled", grey(238), grey(208), 1, 2.5},
 			// Any author background, radius or appearance: none turns it off.
+			// The fill is then the ButtonFace system colour, which Chrome takes
+			// from the OS (240 on Windows, 239 on macOS): fills may differ by 1.
 			{"btn-author-bg", scene.RGBA{R: 59, G: 130, B: 246, A: 1}, grey(0), 2, 0},
 			{"btn-radius", grey(240), grey(0), 2, 10.5},
 			{"btn-none", grey(240), grey(0), 2, 0},
@@ -182,7 +184,7 @@ func TestEffectsFixture(t *testing.T) {
 				t.Errorf("%s = %+v", tc.id, n)
 				continue
 			}
-			if n.Fill.Color != tc.fill || n.Border.Color != tc.border || n.Border.Width != tc.width || n.Radius[0] != tc.radius {
+			if !near(n.Fill.Color, tc.fill, 1) || n.Border.Color != tc.border || n.Border.Width != tc.width || n.Radius[0] != tc.radius {
 				t.Errorf("%s: fill %v border %v/%g radius %g; want %v %v/%g %g", tc.id, n.Fill.Color, n.Border.Color, n.Border.Width, n.Radius[0], tc.fill, tc.border, tc.width, tc.radius)
 			}
 			native := tc.width == 1
