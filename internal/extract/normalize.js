@@ -6,6 +6,7 @@
 //
 //  - freezes motion and jumps animations to their end state
 //  - finds the slide roots and resolves the input mode
+//  - shows slides the page hides (one-page slide apps)
 //  - records speaker notes and hides them
 //  - discovers ::before / ::after pseudo-elements that produce output
 (() => {
@@ -138,12 +139,31 @@
         return JSON.stringify({ error: 'invalid slide selector: ' + o.selector });
       }
       all = all.filter((r) => !all.some((p) => p !== r && p.contains(r)));
-      for (const r of all) {
-        if (getComputedStyle(r).display === 'none') {
-          warnings.push({ code: 'W_SLIDE_HIDDEN', slide: 0, element: H.cssPath ? H.cssPath(r) : '', message: 'slide element has display:none and was skipped' });
-        } else {
-          roots.push(r);
-        }
+      // One-page slide apps show one slide and hide the rest. Hidden slides
+      // are shown for the whole conversion, laid out with the display value
+      // of a visible slide, unless o.skipHidden is set.
+      const hiddenBy = (r) => {
+        const cs = getComputedStyle(r);
+        if (cs.display === 'none') return 'display:none';
+        if (cs.visibility !== 'visible') return 'visibility:' + cs.visibility;
+        if (parseFloat(cs.opacity) === 0) return 'opacity:0';
+        return '';
+      };
+      const why = all.map(hiddenBy);
+      const shown = all.find((r, i) => !why[i]);
+      if (!o.skipHidden && why.some(Boolean)) {
+        const display = shown ? getComputedStyle(shown).display : 'block';
+        document.getElementById('h2p-style').textContent += `\n[data-h2p-reveal]{display:${display}!important;visibility:visible!important;opacity:1!important}`;
+        all.forEach((r, i) => why[i] && r.setAttribute('data-h2p-reveal', ''));
+        roots = all;
+      } else {
+        all.forEach((r, i) => {
+          if (why[i]) {
+            warnings.push({ code: 'W_SLIDE_HIDDEN', slide: 0, element: H.cssPath ? H.cssPath(r) : '', message: `slide element has ${why[i]} and was skipped` });
+          } else {
+            roots.push(r);
+          }
+        });
       }
     }
     if (mode === 'selector' && roots.length === 0) {
@@ -242,7 +262,8 @@
   // and under-after show it with everything behind it: only the elements
   // that come later in document order are hidden (for ::before also the
   // host's own content and its ::after). An earlier element stacked above
-  // it with z-index is not detected and ends up in the picture.
+  // it with z-index is not detected and ends up in the picture. Other slides
+  // are hidden too.
   H.show = function (id, mode) {
     const el = document.querySelector('[data-h2p-id="' + id + '"]');
     if (!el) return false;
@@ -253,6 +274,13 @@
       for (const n of document.body ? document.body.querySelectorAll('*') : []) {
         if (!(el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
         if (before || !el.contains(n)) n.setAttribute('data-h2p-front', '');
+      }
+      // Other slides are never behind the element, even when stacked under
+      // its slide (one-page apps place every slide at the same spot).
+      for (const r of H.state.roots) {
+        if (r.contains(el)) continue;
+        r.setAttribute('data-h2p-front', '');
+        for (const n of r.querySelectorAll('*')) n.setAttribute('data-h2p-front', '');
       }
       return true;
     }

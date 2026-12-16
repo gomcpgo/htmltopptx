@@ -372,6 +372,88 @@ func TestPageModeNoJavaScript(t *testing.T) {
 	}
 }
 
+// hiddenDeck is a one-page slide app: every slide sits at the same spot and
+// only the active one is displayed. Slides 3 and 4 are hidden the other ways
+// such apps use. Slide 2 is transparent, with a multiply blend over the spot
+// where slide 1 has a red box.
+const hiddenDeck = `<!doctype html><html><head><style>
+  html, body { margin: 0; background: #fff; }
+  .deck { position: relative; width: 1280px; height: 720px; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; font: 40px Arial; }
+  .slide.active, .slide.faded, .slide.invisible { display: flex; }
+  .slide.faded { opacity: 0; }
+  .slide.invisible { visibility: hidden; }
+  .box { position: absolute; left: 100px; top: 100px; width: 200px; height: 200px; }
+</style></head><body><div class="deck">
+  <section class="slide active" style="background:#fff"><p>One</p><div class="box" style="background:#f00"></div></section>
+  <section class="slide"><p>Two</p><div id="blend" class="box" style="background:#00f;mix-blend-mode:multiply"></div></section>
+  <section class="slide faded"><p>Three</p></section>
+  <section class="slide invisible"><p>Four</p></section>
+</div></body></html>`
+
+func TestHiddenSlides(t *testing.T) {
+	src := HTML([]byte(hiddenDeck), "")
+
+	t.Run("shown", func(t *testing.T) {
+		deck, res, err := shared(t).Extract(context.Background(), []Source{src})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if hasWarning(res, "W_SLIDE_HIDDEN") {
+			t.Error("unexpected W_SLIDE_HIDDEN")
+		}
+		want := []string{"One", "Two", "Three", "Four"}
+		if len(deck.Slides) != len(want) {
+			t.Fatalf("got %d slides, want %d", len(deck.Slides), len(want))
+		}
+		for i, w := range want {
+			if got := slideText(&deck.Slides[i]); !strings.Contains(got, w) {
+				t.Errorf("slide %d text = %q, want %q", i+1, got, w)
+			}
+		}
+		// Laid out like the visible slide (display: flex, centred), not as a block.
+		allNodes(deck.Slides[1].Nodes, func(n *scene.Node) {
+			if n.Text != nil && n.Box.Y < 300 {
+				t.Errorf("slide 2 text at y=%g, want it centred like the visible slide", n.Box.Y)
+			}
+		})
+		// The blend picture shows what is behind on its own slide (white),
+		// not slide 1's red box stacked under it.
+		blend := nodeNamed(&deck.Slides[1], "blend", scene.KindRaster)
+		if blend == nil {
+			t.Fatal("slide 2: no blend raster")
+		}
+		if r, g, b := centrePixel(t, deck, blend); r > 8 || g > 8 || b < 240 {
+			t.Errorf("blend centre = %d,%d,%d, want blue (slide 1 must not be behind it)", r, g, b)
+		}
+	})
+
+	t.Run("skipped", func(t *testing.T) {
+		deck, res, err := newConv(t, Options{SkipHiddenSlides: true}).Extract(context.Background(), []Source{src})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(deck.Slides) != 1 || !strings.Contains(slideText(&deck.Slides[0]), "One") {
+			t.Fatalf("got %d slides, want only slide One", len(deck.Slides))
+		}
+		var hidden []string
+		for _, w := range res.Warnings {
+			if w.Code == "W_SLIDE_HIDDEN" {
+				hidden = append(hidden, w.Message)
+			}
+		}
+		want := []string{"display:none", "opacity:0", "visibility:hidden"}
+		if len(hidden) != len(want) {
+			t.Fatalf("W_SLIDE_HIDDEN = %q, want one for each of %q", hidden, want)
+		}
+		for i, w := range want {
+			if !strings.Contains(hidden[i], w) {
+				t.Errorf("warning %d = %q, want %s", i+1, hidden[i], w)
+			}
+		}
+	})
+}
+
 func TestHTMLSourceBaseDir(t *testing.T) {
 	c := shared(t)
 	src := HTML([]byte(`<body style="margin:0"><img src="photo.png" width="160" height="90" alt="rel"></body>`), "testdata/fixtures")

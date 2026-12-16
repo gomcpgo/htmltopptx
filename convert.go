@@ -92,7 +92,7 @@ func (c *Converter) extractOptions() extract.Options {
 		mismatch = "crop"
 	}
 	return extract.Options{
-		Mode: mode, SlideSelector: o.SlideSelector, NotesSelector: o.NotesSelector,
+		Mode: mode, SlideSelector: o.SlideSelector, NotesSelector: o.NotesSelector, SkipHiddenSlides: o.SkipHiddenSlides,
 		Width: o.Width, Height: o.Height, SizeMismatch: mismatch,
 		WaitSelector: o.WaitSelector, WaitExpr: o.WaitExpr, SettleDelay: o.SettleDelay, Timeout: o.Timeout,
 		DisableJavaScript: o.DisableJavaScript, BlockNetwork: o.BlockNetwork,
