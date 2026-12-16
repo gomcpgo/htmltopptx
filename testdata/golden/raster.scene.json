@@ -8,7 +8,7 @@
    "message": "rasterized: filter"
   },
   {
-   "code": "W_RASTER_EFFECT",
+   "code": "W_RASTER_DECORATION",
    "slide": 1,
    "element": "div#fx-backdrop",
    "message": "rasterized with what is behind it: backdrop-filter"
@@ -460,24 +460,100 @@
          "x": 253,
          "y": 49
         },
-        "id": "s1-464773cc-r",
-        "image": {
-         "alt": "Rasterized: backdrop-filter",
-         "crop": [
-          0,
-          0,
-          0,
-          0
-         ],
-         "inset": [
-          0,
-          0,
-          0,
-          0
-         ],
-         "media": "m2"
-        },
-        "kind": "raster",
+        "children": [
+         {
+          "box": {
+           "h": 100,
+           "w": 160,
+           "x": 253,
+           "y": 49
+          },
+          "id": "s1-464773cc-d",
+          "image": {
+           "alt": "Rasterized: backdrop-filter",
+           "crop": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "inset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "media": "m2"
+          },
+          "kind": "raster",
+          "name": "fx-backdrop",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "rasterId": "e3:under-deco",
+          "rasterReason": "backdrop-filter"
+         },
+         {
+          "box": {
+           "h": 100,
+           "w": 160,
+           "x": 253,
+           "y": 49
+          },
+          "id": "s1-464773cc-t",
+          "kind": "text",
+          "name": "fx-backdrop",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 14,
+             "descentPx": 3,
+             "lineHeightPx": 18,
+             "room": {
+              "shrinkPx": 94.172
+             },
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 17,
+                "g": 17,
+                "r": 17
+               },
+               "family": "Arial",
+               "sizePx": 16,
+               "text": "backdrop",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         }
+        ],
+        "id": "s1-464773cc-g",
+        "kind": "group",
         "name": "fx-backdrop",
         "opacity": 1,
         "radius": [
@@ -485,9 +561,7 @@
          0,
          0,
          0
-        ],
-        "rasterId": "e3:under",
-        "rasterReason": "backdrop-filter"
+        ]
        }
       ],
       "id": "s1-d7a62c11-g",

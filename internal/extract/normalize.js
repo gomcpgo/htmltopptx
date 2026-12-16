@@ -28,7 +28,8 @@
     `${SHOT} [data-h2p-show="before"]::before,${SHOT} [data-h2p-show="after"]::after{visibility:visible!important}`,
     // Capture with what is behind (blend modes, backdrop filters): only what
     // paints later than the element is hidden.
-    `${UNDER} [data-h2p-front],${UNDER} [data-h2p-front]::before,${UNDER} [data-h2p-front]::after,${UNDER} [data-h2p-noafter]::after{visibility:hidden!important}`,
+    `${UNDER} [data-h2p-front],${UNDER} [data-h2p-front]::before,${UNDER} [data-h2p-front]::after,${UNDER} [data-h2p-noafter]::after,${UNDER} [data-h2p-bare]::before,${UNDER} [data-h2p-bare]::after{visibility:hidden!important}`,
+    `${UNDER} [data-h2p-bare]{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}`,
   ].join('\n');
 
   let idSeq = 0;
@@ -397,19 +398,21 @@
   // the element (or one of its pseudo-elements) alone. under, under-before
   // and under-after show it with everything behind it: only the elements
   // that come later in document order are hidden (for ::before also the
-  // host's own content and its ::after). An earlier element stacked above
+  // host's own content and its ::after). under-deco is the element's
+  // decoration with what is behind it: its content is hidden too. An earlier element stacked above
   // it with z-index is not detected and ends up in the picture. Other slides
   // are hidden too.
   H.show = function (id, mode) {
     const el = document.querySelector('[data-h2p-id="' + id + '"]');
     if (!el) return false;
     if (mode.startsWith('under')) {
-      const before = mode === 'under-before';
+      const before = mode === 'under-before', deco = mode === 'under-deco';
       document.documentElement.setAttribute('data-h2p-under', '');
       if (before) el.setAttribute('data-h2p-noafter', '');
+      if (deco) el.setAttribute('data-h2p-bare', '');
       for (const n of document.body ? document.body.querySelectorAll('*') : []) {
         if (!(el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
-        if (before || !el.contains(n)) n.setAttribute('data-h2p-front', '');
+        if (before || deco || !el.contains(n)) n.setAttribute('data-h2p-front', '');
       }
       // Other slides are never behind the element, even when stacked under
       // its slide (one-page apps place every slide at the same spot).
@@ -448,7 +451,7 @@
     document.documentElement.removeAttribute('data-h2p-shot');
     for (const el of document.querySelectorAll('[data-h2p-show]')) el.removeAttribute('data-h2p-show');
     document.documentElement.removeAttribute('data-h2p-under');
-    for (const a of ['data-h2p-front', 'data-h2p-noafter']) {
+    for (const a of ['data-h2p-front', 'data-h2p-noafter', 'data-h2p-bare']) {
       for (const el of document.querySelectorAll('[' + a + ']')) el.removeAttribute(a);
     }
     return true;

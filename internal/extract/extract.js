@@ -2236,9 +2236,16 @@
     const z = isRoot ? [1, 0] : zKey(cs);
     const L0 = G.s * ctx.ts;
 
+    // A backdrop-filter that is the only effect (a glass card) needs a
+    // picture of the backdrop alone: the decoration is captured with what is
+    // behind it, and the content stays native.
+    let glass = false;
     if (!isRoot) {
       const effect = effectReason(cs) || (!tr.ok ? 'transform' : '');
-      if (effect) {
+      const mask = cs.maskImage || cs.webkitMaskImage;
+      glass = effect === 'backdrop-filter' && tr.ok && !(cs.mixBlendMode && cs.mixBlendMode !== 'normal') &&
+        !(mask && mask !== 'none') && !(cs.clipPath && cs.clipPath !== 'none');
+      if (effect && !glass) {
         if (hidden) return [];
         const n = rasterNode(el, underMode(cs, 'tree'), effect, 'W_RASTER_EFFECT', ctx, null, shadowPad(cs, L0));
         return n ? [unit(n, z)] : [];
@@ -2312,6 +2319,7 @@
     if (!hidden) {
       const d = decoration(el, cs, box, L, { skipFill: isRoot || G.skipFill === el, native: tag === 'button' && nativeButton(el, cs) });
       if (isRoot) { d.visible = false; d.raster = ''; } // the root's fill is the slide background
+      else if (glass) d.raster = 'backdrop-filter';
       else if (d.shadow && !d.fill && !d.raster) {
         // PowerPoint casts no box shadow from a shape without a fill (it
         // shadows the text and the outline instead). Fill the box with the
@@ -2322,7 +2330,7 @@
         else d.raster = 'box-shadow on a box without a background';
       }
       if (d.raster) {
-        const n = rasterNode(el, 'deco', d.raster, 'W_RASTER_DECORATION', nctx, null, shadowPad(cs, L), '-d');
+        const n = rasterNode(el, glass ? 'under-deco' : 'deco', d.raster, 'W_RASTER_DECORATION', nctx, null, shadowPad(cs, L), '-d');
         if (n) { n.opacity = 1; own.push(n); }
       } else if (d.visible) {
         shape = baseNode(el, 'shape', box, nctx, '');
