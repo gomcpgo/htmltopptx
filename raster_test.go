@@ -25,7 +25,7 @@ var rasterCases = []struct {
 	under                  bool // captured with what is behind it
 }{
 	{"fx-filter", "fx-filter", "W_RASTER_EFFECT", "filter", false, false},
-	{"fx-backdrop", "fx-backdrop", "W_RASTER_EFFECT", "backdrop-filter", false, true},
+	{"fx-backdrop", "fx-backdrop", "W_RASTER_DECORATION", "backdrop-filter", true, true},
 	{"fx-blend", "fx-blend", "W_RASTER_EFFECT", "mix-blend-mode", false, true},
 	{"fx-mask", "fx-mask", "W_RASTER_EFFECT", "mask", false, false},
 	{"fx-clip", "fx-clip", "W_RASTER_EFFECT", "clip-path", false, false},

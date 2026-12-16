@@ -33,8 +33,7 @@
 === docProps/core.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-<dc:title>
-</dc:title>
+<dc:title>backdrop</dc:title>
 <dc:creator>
 </dc:creator>
 </cp:coreProperties>
@@ -439,7 +438,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="7" name="c"/>
+<p:cNvPr id="9" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -535,6 +534,20 @@
 </a:ln>
 </p:spPr>
 </p:sp>
+<p:grpSp>
+<p:nvGrpSpPr>
+<p:cNvPr id="8" name="fx-backdrop"/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="2409825" y="466725"/>
+<a:ext cx="1524000" cy="952500"/>
+<a:chOff x="2409825" y="466725"/>
+<a:chExt cx="1524000" cy="952500"/>
+</a:xfrm>
+</p:grpSpPr>
 <p:pic>
 <p:nvPicPr>
 <p:cNvPr id="6" name="fx-backdrop" descr="Rasterized: backdrop-filter"/>
@@ -559,10 +572,53 @@
 </a:prstGeom>
 </p:spPr>
 </p:pic>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="7" name="fx-backdrop"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="2409825" y="461963"/>
+<a:ext cx="1573530" cy="957262"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="4763" anchor="t" rtlCol="0" vertOverflow="overflow" horzOverflow="overflow">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="l">
+<a:lnSpc>
+<a:spcPts val="1350"/>
+</a:lnSpc>
+</a:pPr>
+<a:r>
+<a:rPr sz="1200" b="0" dirty="0">
+<a:solidFill>
+<a:srgbClr val="111111"/>
+</a:solidFill>
+<a:latin typeface="Arial"/>
+</a:rPr>
+<a:t>backdrop</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:grpSp>
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="10" name="c"/>
+<p:cNvPr id="12" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -576,7 +632,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="8" name="c"/>
+<p:cNvPr id="10" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -601,7 +657,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="9" name="fx-blend" descr="Rasterized: mix-blend-mode"/>
+<p:cNvPr id="11" name="fx-blend" descr="Rasterized: mix-blend-mode"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -626,7 +682,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="13" name="c"/>
+<p:cNvPr id="15" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -640,7 +696,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="11" name="c"/>
+<p:cNvPr id="13" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -663,7 +719,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="12" name="fx-mask" descr="Rasterized: mask"/>
+<p:cNvPr id="14" name="fx-mask" descr="Rasterized: mask"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -688,7 +744,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="16" name="c"/>
+<p:cNvPr id="18" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -702,7 +758,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="14" name="c"/>
+<p:cNvPr id="16" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -725,7 +781,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="15" name="fx-clip" descr="Rasterized: clip-path"/>
+<p:cNvPr id="17" name="fx-clip" descr="Rasterized: clip-path"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -750,7 +806,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="19" name="c"/>
+<p:cNvPr id="21" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -764,7 +820,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="17" name="c"/>
+<p:cNvPr id="19" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -787,7 +843,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="18" name="fx-skew" descr="Rasterized: transform"/>
+<p:cNvPr id="20" name="fx-skew" descr="Rasterized: transform"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -812,7 +868,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="22" name="c"/>
+<p:cNvPr id="24" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -826,7 +882,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="20" name="c"/>
+<p:cNvPr id="22" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -849,7 +905,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="21" name="fx-3d" descr="Rasterized: transform"/>
+<p:cNvPr id="23" name="fx-3d" descr="Rasterized: transform"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -874,7 +930,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="25" name="c"/>
+<p:cNvPr id="27" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -888,7 +944,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="23" name="c"/>
+<p:cNvPr id="25" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -911,7 +967,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="24" name="fx-scale" descr="Rasterized: transform"/>
+<p:cNvPr id="26" name="fx-scale" descr="Rasterized: transform"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -936,7 +992,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="28" name="c"/>
+<p:cNvPr id="30" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -950,7 +1006,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="26" name="c"/>
+<p:cNvPr id="28" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -973,7 +1029,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="27" name="el-canvas" descr="Rasterized: &lt;canvas&gt;"/>
+<p:cNvPr id="29" name="el-canvas" descr="Rasterized: &lt;canvas&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -998,7 +1054,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="31" name="c"/>
+<p:cNvPr id="33" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1012,7 +1068,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="29" name="c"/>
+<p:cNvPr id="31" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1035,7 +1091,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="30" name="el-iframe" descr="Rasterized: &lt;iframe&gt;"/>
+<p:cNvPr id="32" name="el-iframe" descr="Rasterized: &lt;iframe&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1060,7 +1116,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="34" name="c"/>
+<p:cNvPr id="36" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1074,7 +1130,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="32" name="c"/>
+<p:cNvPr id="34" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1097,7 +1153,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="33" name="el-input" descr="Rasterized: &lt;input&gt;"/>
+<p:cNvPr id="35" name="el-input" descr="Rasterized: &lt;input&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1122,7 +1178,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="37" name="c"/>
+<p:cNvPr id="39" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1136,7 +1192,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="35" name="c"/>
+<p:cNvPr id="37" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1159,7 +1215,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="36" name="el-textarea" descr="Rasterized: &lt;textarea&gt;"/>
+<p:cNvPr id="38" name="el-textarea" descr="Rasterized: &lt;textarea&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1184,7 +1240,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="40" name="c"/>
+<p:cNvPr id="42" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1198,7 +1254,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="38" name="c"/>
+<p:cNvPr id="40" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1221,7 +1277,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="39" name="el-select" descr="Rasterized: &lt;select&gt;"/>
+<p:cNvPr id="41" name="el-select" descr="Rasterized: &lt;select&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1246,7 +1302,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="43" name="c"/>
+<p:cNvPr id="45" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1260,7 +1316,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="41" name="c"/>
+<p:cNvPr id="43" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1283,7 +1339,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="42" name="el-progress" descr="Rasterized: &lt;progress&gt;"/>
+<p:cNvPr id="44" name="el-progress" descr="Rasterized: &lt;progress&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1308,7 +1364,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="46" name="c"/>
+<p:cNvPr id="48" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1322,7 +1378,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="44" name="c"/>
+<p:cNvPr id="46" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1345,7 +1401,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="45" name="el-meter" descr="Rasterized: &lt;meter&gt;"/>
+<p:cNvPr id="47" name="el-meter" descr="Rasterized: &lt;meter&gt;"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1370,7 +1426,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="49" name="c"/>
+<p:cNvPr id="51" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1384,7 +1440,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="47" name="c"/>
+<p:cNvPr id="49" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1407,7 +1463,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="48" name="twin" descr="Rasterized: transform"/>
+<p:cNvPr id="50" name="twin" descr="Rasterized: transform"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
@@ -1432,7 +1488,7 @@
 </p:grpSp>
 <p:grpSp>
 <p:nvGrpSpPr>
-<p:cNvPr id="52" name="c"/>
+<p:cNvPr id="54" name="c"/>
 <p:cNvGrpSpPr/>
 <p:nvPr/>
 </p:nvGrpSpPr>
@@ -1446,7 +1502,7 @@
 </p:grpSpPr>
 <p:sp>
 <p:nvSpPr>
-<p:cNvPr id="50" name="c"/>
+<p:cNvPr id="52" name="c"/>
 <p:cNvSpPr/>
 <p:nvPr/>
 </p:nvSpPr>
@@ -1469,7 +1525,7 @@
 </p:sp>
 <p:pic>
 <p:nvPicPr>
-<p:cNvPr id="51" name="twin" descr="Rasterized: transform"/>
+<p:cNvPr id="53" name="twin" descr="Rasterized: transform"/>
 <p:cNvPicPr>
 <a:picLocks noChangeAspect="1"/>
 </p:cNvPicPr>
