@@ -39,6 +39,8 @@ Give each slide the class `slide` and the slide size (1280×720 CSS px by defaul
 
 If nothing matches the slide selector, the whole page becomes one slide. Slides the page hides (`display: none`, `visibility: hidden` or `opacity: 0`, the way one-page slide apps show one slide at a time) are shown and converted, laid out like a visible slide; `--skip-hidden-slides` (`Options.SkipHiddenSlides`) leaves them out.
 
+reveal.js decks need no options. When the slide selector finds no slides and the page is a reveal.js deck, the converter reloads it in reveal's print layout (`?print-pdf`), the one reveal uses for PDF export, and converts each print page as a slide. Each fragment step is a page of its own unless the deck sets `pdfSeparateFragments: false`. You get a `W_REVEAL_PRINT` warning. reveal's pages (998x727 px by default) are scaled to fit the slide size, with `W_SLIDE_SIZE_MISMATCH`; pass `--size 998x727` to keep reveal's proportions.
+
 Each slide's first visible `<h1>` (or, with none, its first `<h2>`) becomes the slide's title placeholder, so PowerPoint's outline, slide list and accessibility checker see a title. It keeps the look and position it has in the page; a template's title style is not applied. To choose the title yourself, add `data-pptx-title` to the element. `data-pptx-title="none"` on a heading leaves that heading out, and on the slide element gives the slide no title. The title must be one text block that is not rasterized; if a marked element isn't, you get a `W_TITLE` warning.
 
 ## Library

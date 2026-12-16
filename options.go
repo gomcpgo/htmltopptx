@@ -16,6 +16,8 @@ type Mode int
 
 const (
 	// Auto uses selector mode if the slide selector matches, else page mode.
+	// A reveal.js deck the selector misses is loaded in its print layout
+	// (?print-pdf) and each .pdf-page becomes a slide (W_REVEAL_PRINT).
 	Auto Mode = iota
 	// Selector makes each element matching SlideSelector one slide.
 	Selector
