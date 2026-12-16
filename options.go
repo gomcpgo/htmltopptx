@@ -58,7 +58,12 @@ type Options struct {
 	Mode          Mode
 	SlideSelector string // default ".slide"
 	NotesSelector string // default "aside.notes"
-	Width, Height int    // CSS px; default 1280x720
+	// SkipHiddenSlides leaves out slide elements the page hides (display:
+	// none, visibility: hidden or opacity: 0), with a W_SLIDE_HIDDEN warning.
+	// By default they are shown while the deck is converted, laid out like a
+	// visible slide, as one-page slide apps hide all but the current slide.
+	SkipHiddenSlides bool
+	Width, Height    int // CSS px; default 1280x720
 	// WidthEMU and HeightEMU set the physical slide size. 0 = Width/Height x 9525.
 	// Ignored when Template is set (the template's slide size wins).
 	WidthEMU, HeightEMU int64

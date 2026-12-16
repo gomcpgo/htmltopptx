@@ -42,11 +42,12 @@ const freezeCSS = `*,*::before,*::after{animation-play-state:paused!important;an
 
 // Options configures Run.
 type Options struct {
-	Mode          string // "auto" | "selector" | "page"
-	SlideSelector string
-	NotesSelector string
-	Width, Height int
-	SizeMismatch  string // "scale" | "crop"
+	Mode             string // "auto" | "selector" | "page"
+	SlideSelector    string
+	NotesSelector    string
+	SkipHiddenSlides bool
+	Width, Height    int
+	SizeMismatch     string // "scale" | "crop"
 
 	WaitSelector string
 	WaitExpr     string
@@ -641,7 +642,7 @@ func (t *tab) extract(ctx context.Context) error {
 	if mode == "" {
 		mode = "auto"
 	}
-	nopts, _ := json.Marshal(m{"mode": mode, "selector": t.o.SlideSelector, "notes": t.o.NotesSelector})
+	nopts, _ := json.Marshal(m{"mode": mode, "selector": t.o.SlideSelector, "notes": t.o.NotesSelector, "skipHidden": t.o.SkipHiddenSlides})
 	var norm struct {
 		Error     string   `json:"error"`
 		Mode      string   `json:"mode"`

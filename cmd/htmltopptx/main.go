@@ -43,6 +43,7 @@ or http(s):// URLs; their slides are concatenated in order.
   --mode auto|selector|page (default auto)
   --selector CSS            slide selector (default ".slide")
   --notes CSS               notes selector (default "aside.notes")
+  --skip-hidden-slides      leave out slides the page hides (default: show them)
   --size 16:9|4:3|A4|WxH    slide size in CSS px (default 16:9 = 1280x720)
   --chrome PATH             Chrome binary (default: auto-detect)
   --browser-url URL         use a running Chrome (http://host:port or ws://...)
@@ -104,7 +105,7 @@ func run(args []string, stderr io.Writer) int {
 		waitSel, waitExpr, wrap, fontMapFile, template       string
 		templateLayout, title, author, dumpScene, report     string
 		noSandbox, noJS, offline, noGroup, strict, verbose   bool
-		embedFonts, noBaseline                               bool
+		embedFonts, noBaseline, skipHidden                   bool
 		timeout, settle                                      time.Duration
 		rasterScale                                          float64
 		jobs                                                 int
@@ -119,6 +120,7 @@ func run(args []string, stderr io.Writer) int {
 	fs.StringVar(&chrome, "chrome", "", "")
 	fs.StringVar(&browserURL, "browser-url", "", "")
 	fs.BoolVar(&noSandbox, "no-sandbox", false, "")
+	fs.BoolVar(&skipHidden, "skip-hidden-slides", false, "")
 	fs.DurationVar(&timeout, "timeout", 60*time.Second, "")
 	fs.StringVar(&waitSel, "wait-selector", "", "")
 	fs.StringVar(&waitExpr, "wait-expr", "", "")
@@ -175,7 +177,7 @@ func run(args []string, stderr io.Writer) int {
 
 	opts := htmltopptx.Options{
 		ChromePath: chrome, BrowserURL: browserURL, NoSandbox: noSandbox, Concurrency: jobs, Timeout: timeout,
-		SlideSelector: selector, NotesSelector: notes,
+		SlideSelector: selector, NotesSelector: notes, SkipHiddenSlides: skipHidden,
 		WaitSelector: waitSel, WaitExpr: waitExpr, SettleDelay: settle,
 		DisableJavaScript: noJS, BlockNetwork: offline,
 		NoGroup: noGroup, NoBaselineShift: noBaseline, RasterScale: rasterScale, FailOnRaster: strict,
