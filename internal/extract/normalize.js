@@ -40,23 +40,153 @@
     return id;
   };
 
-  // parseContent turns a computed `content` value into text. It returns null
-  // when the value has parts that cannot be expressed as text (counter(), url()).
-  function parseContent(c) {
+  const STR = /^"((?:[^"\\]|\\[\s\S])*)"\s*/;
+  const unescapeStr = (s) => s.replace(/\\([0-9a-fA-F]{1,6})\s?|\\([\s\S])/g, (_, hex, ch) =>
+    hex ? String.fromCodePoint(parseInt(hex, 16)) : ch
+  );
+
+  // parseContent turns a computed `content` value into text. Counters and
+  // quotes are passed to gen, which returns their text or null. The result
+  // is null when a part cannot be expressed as text (url(), or a counter or
+  // quote without gen).
+  function parseContent(c, gen) {
     let out = '';
-    let rest = c;
-    const re = /^\s*"((?:[^"\\]|\\[\s\S])*)"/;
-    for (;;) {
-      const m = re.exec(rest);
-      if (!m) break;
-      out += m[1].replace(/\\([0-9a-fA-F]{1,6})\s?|\\([\s\S])/g, (_, hex, ch) =>
-        hex ? String.fromCodePoint(parseInt(hex, 16)) : ch
-      );
+    let rest = c.trim();
+    while (rest && !rest.startsWith('/')) { // after "/" comes alt text
+      let m = STR.exec(rest);
+      if (m) {
+        out += unescapeStr(m[1]);
+        rest = rest.slice(m[0].length);
+        continue;
+      }
+      m = /^(counters?\((?:[^()"]|"(?:[^"\\]|\\[\s\S])*")*\)|(?:no-)?(?:open|close)-quote)\s*/.exec(rest);
+      const t = m && gen ? gen(m[1]) : null;
+      if (t === null) return null;
+      out += t;
       rest = rest.slice(m[0].length);
     }
-    rest = rest.trim();
-    if (rest.startsWith('/')) rest = ''; // alt text
-    return rest === '' ? out : null;
+    return out;
+  }
+
+  // H.counterText formats a counter value in a list-style-type. Types it
+  // does not know, and values those types cannot show, come out as decimal.
+  H.counterText = function (n, type) {
+    if (!(n > 0)) return String(n);
+    if (/alpha|latin/.test(type)) {
+      let s = '';
+      for (let k = n; k > 0; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(97 + ((k - 1) % 26)) + s;
+      return /upper/.test(type) ? s.toUpperCase() : s;
+    }
+    if (/roman/.test(type) && n < 4000) {
+      const R = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
+      let s = '';
+      for (const [v, r] of R) while (n >= v) { s += r; n -= v; }
+      return /upper/.test(type) ? s.toUpperCase() : s;
+    }
+    if (type === 'decimal-leading-zero' && n < 10) return '0' + n;
+    return String(n);
+  };
+
+  // generatedContent resolves the ::before/::after content that uses
+  // counter(), counters() or quotes. Both depend on everything earlier in
+  // the page, so one walk in document order covers the whole page and
+  // returns element -> {before, after} (text, or null if not resolved).
+  //  - Counters (CSS Lists 3): an element applies counter-reset, then
+  //    counter-increment, then counter-set; ::before and ::after are its
+  //    first and last child. A counter is seen by the element that creates
+  //    it, its descendants and its following siblings, and a sibling that
+  //    creates one with the same name replaces it. Incrementing a counter
+  //    that is not in scope creates it. list-item (the counter of list
+  //    markers) and reversed() counters are not followed.
+  //  - Quotes: open-quote inserts the open string of the nesting level and
+  //    goes one level in, close-quote goes out and inserts the close string.
+  //    quotes: auto is resolved for English only.
+  const STYLES = /^(decimal|decimal-leading-zero|(lower|upper)-(alpha|latin|roman)|none)$/;
+  function generatedContent() {
+    const out = new Map();
+    const counters = new Map(); // name -> stack of {v, scope}
+    let depth = 0;
+    const own = (scope, name) => {
+      const st = counters.get(name) || counters.set(name, []).get(name);
+      const top = st[st.length - 1];
+      if (top && top.scope === scope) return top; // replaces a sibling's counter
+      const c = { v: 0, scope };
+      st.push(c);
+      scope.add(name);
+      return c;
+    };
+    const apply = (cs, scope) => {
+      const each = (val, dflt, fn) => {
+        if (!val || val === 'none') return;
+        for (const m of val.matchAll(/(reversed\()?(-?[_a-zA-Z][\w-]*)\)?(?:\s+(-?\d+))?/g)) {
+          if (m[2] !== 'list-item') fn(m[2], m[3] === undefined ? dflt : +m[3], !!m[1]);
+        }
+      };
+      each(cs.counterReset, 0, (name, v, rev) => { own(scope, name).v = rev ? NaN : v; });
+      each(cs.counterIncrement, 1, (name, v) => {
+        const st = counters.get(name);
+        (st && st.length ? st[st.length - 1] : own(scope, name)).v += v;
+      });
+      each(cs.counterSet, 0, (name, v) => {
+        const st = counters.get(name);
+        (st && st.length ? st[st.length - 1] : own(scope, name)).v = v;
+      });
+    };
+    const quotes = (el, cs) => {
+      if (cs.quotes === 'none') return [];
+      if (cs.quotes !== 'auto') {
+        const q = [];
+        let rest = cs.quotes.trim();
+        for (let m; (m = STR.exec(rest)); rest = rest.slice(m[0].length)) q.push(unescapeStr(m[1]));
+        return q;
+      }
+      const lang = ((el.closest('[lang]') || {}).lang || '').toLowerCase();
+      return lang === '' || lang === 'en' || lang.startsWith('en-') ? ['\u201C', '\u201D', '\u2018', '\u2019'] : null;
+    };
+    const gen = (el, cs) => (tok) => {
+      if (tok.endsWith('-quote')) {
+        const open = tok.includes('open');
+        if (!open) {
+          if (depth === 0) return '';
+          depth--;
+        }
+        const q = quotes(el, cs);
+        const i = Math.min(depth, q ? q.length / 2 - 1 : 0);
+        if (open) depth++;
+        if (tok.startsWith('no-')) return '';
+        if (q === null) return null;
+        return i < 0 ? '' : q[2 * i + (open ? 0 : 1)] || '';
+      }
+      const m = /^(counters?)\(\s*([\w-]+)\s*(?:,\s*("(?:[^"\\]|\\[\s\S])*")\s*)?(?:,\s*([\w-]+)\s*)?\)$/.exec(tok);
+      if (!m || m[2] === 'list-item' || (m[1] === 'counter') === !!m[3]) return null;
+      const style = m[4] || 'decimal';
+      if (!STYLES.test(style)) return null;
+      const st = counters.get(m[2]) || [];
+      const vals = m[1] === 'counter' ? [st.length ? st[st.length - 1].v : 0] : st.length ? st.map((c) => c.v) : [0];
+      if (vals.some(isNaN)) return null;
+      if (style === 'none') return '';
+      return vals.map((v) => H.counterText(v, style)).join(m[3] ? unescapeStr(m[3].slice(1, -1)) : '');
+    };
+    const pseudo = (el, which, scope) => {
+      const pcs = getComputedStyle(el, '::' + which);
+      const c = pcs.content;
+      if (!c || c === 'none' || c === 'normal' || pcs.display === 'none') return;
+      apply(pcs, scope);
+      const g = out.get(el) || out.set(el, {}).get(el);
+      g[which] = parseContent(c, gen(el, pcs));
+    };
+    const visit = (el, scope) => {
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      apply(cs, scope);
+      const inner = new Set();
+      if (el.namespaceURI === HTML_NS) pseudo(el, 'before', inner);
+      for (let ch = el.firstElementChild; ch; ch = ch.nextElementSibling) visit(ch, inner);
+      if (el.namespaceURI === HTML_NS) pseudo(el, 'after', inner);
+      for (const name of inner) counters.get(name).pop();
+    };
+    visit(document.documentElement, new Set());
+    return out;
   }
 
   // notesText reads speaker notes the same way whether the author hid them
@@ -173,6 +303,7 @@
 
     // Pseudo-elements.
     const pseudo = new Map(); // element -> {before, after}
+    let generated = null;
     const geomHosts = [];
     for (const root of roots) {
       const els = [root, ...root.querySelectorAll('*')];
@@ -184,7 +315,12 @@
           const pcs = getComputedStyle(el, '::' + which);
           const c = pcs.content;
           if (!c || c === 'none' || c === 'normal' || pcs.display === 'none') continue;
-          const text = parseContent(c);
+          let text = parseContent(c);
+          if (text === null && /counters?\(|-quote/.test(c)) {
+            generated = generated || generatedContent();
+            const g = generated.get(el);
+            text = g && g[which] !== undefined ? g[which] : null;
+          }
           if (text === null) {
             warnings.push({ code: 'W_PSEUDO_CONTENT', slide: 0, element: H.cssPath ? H.cssPath(el) : el.localName, message: `::${which} content ${c} cannot be converted and was dropped` });
             continue;

@@ -258,3 +258,60 @@ func checkRasterPNG(t *testing.T, deck *scene.Deck, n *scene.Node) {
 	}
 	t.Errorf("%s: PNG is fully transparent", n.Name)
 }
+
+// mathDeck has equations in the shapes MathJax (CHTML, glyphs clipped one
+// by one), KaTeX (positioned spans) and MathML produce, inline in a line of
+// text and as display equations.
+const mathDeck = `<!doctype html><html><head><style>
+  body { margin: 0; font: 28px Arial; }
+  mjx-c { display: inline-block; clip-path: inset(0 0 0 0); }
+  mjx-container[display="true"] { display: block; text-align: center; margin: 20px 0; }
+  .katex-display { display: block; text-align: center; }
+  .katex .base { position: relative; display: inline-block; }
+</style></head><body>
+<section class="slide" style="width:1280px;height:720px;padding:40px;box-sizing:border-box">
+  <p id="inline">Euler: <mjx-container id="mj-inline" class="MathJax" jax="CHTML"><mjx-math><mjx-c>e</mjx-c><mjx-c>i</mjx-c><mjx-c>&#x3C0;</mjx-c></mjx-math></mjx-container> = -1 holds.</p>
+  <mjx-container id="mj-block" class="MathJax" jax="CHTML" display="true"><mjx-math><mjx-c>a</mjx-c><mjx-c>+</mjx-c><mjx-c>b</mjx-c></mjx-math></mjx-container>
+  <span class="katex-display"><span id="kx" class="katex"><span class="base"><span style="position:relative;top:-4px">x</span><sup>2</sup></span></span></span>
+  <math id="ml" display="block"><mfrac><mi>a</mi><mi>b</mi></mfrac></math>
+</section></body></html>`
+
+// TestMathOnePicturePerEquation checks that each equation becomes one
+// picture with one warning, and that text around an inline equation stays
+// editable, with the picture inside its line.
+func TestMathOnePicturePerEquation(t *testing.T) {
+	deck, res, err := shared(t).Extract(context.Background(), []Source{HTML([]byte(mathDeck), "")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &deck.Slides[0]
+	if k := kinds(s); k[scene.KindRaster] != 4 {
+		t.Errorf("rasters = %d, want 4 (one per equation)", k[scene.KindRaster])
+	}
+	for _, id := range []string{"mj-inline", "mj-block", "kx", "ml"} {
+		n := nodeNamed(s, id, scene.KindRaster)
+		if n == nil {
+			t.Errorf("%s: no picture", id)
+			continue
+		}
+		checkRasterPNG(t, deck, n)
+		if w := warningFor(res, "W_RASTER_ELEMENT", id); w == nil {
+			t.Errorf("%s: no W_RASTER_ELEMENT", id)
+		}
+	}
+	if hasWarning(res, "W_RASTER_EFFECT") {
+		t.Error("glyphs were rasterized one by one (W_RASTER_EFFECT)")
+	}
+
+	p := nodeNamed(s, "inline", scene.KindText)
+	eq := nodeNamed(s, "mj-inline", scene.KindRaster)
+	if p == nil || eq == nil {
+		t.Fatalf("inline paragraph %v, equation %v", p, eq)
+	}
+	if txt := slideText(&scene.Slide{Nodes: []scene.Node{*p}}); !strings.Contains(txt, "Euler:") || !strings.Contains(txt, "holds.") {
+		t.Errorf("inline paragraph text = %q", txt)
+	}
+	if eq.Box.Y < p.Box.Y-2 || eq.Box.Y+eq.Box.H > p.Box.Y+p.Box.H+2 || eq.Box.X < p.Box.X+50 {
+		t.Errorf("inline equation %+v is not inside its line %+v", eq.Box, p.Box)
+	}
+}
