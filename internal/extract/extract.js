@@ -12,6 +12,12 @@
   const H = (window.__h2p = window.__h2p || {});
 
   const REPLACED = new Set(['img', 'svg', 'canvas', 'video', 'iframe', 'object', 'embed', 'input', 'textarea', 'select', 'progress', 'meter', 'audio']);
+  // Equations (MathJax, KaTeX, MathML) are drawn from many small positioned
+  // glyphs in fonts PowerPoint does not have, or not at all (MathML): each
+  // one becomes a single picture, and in a line of text it is handled like
+  // a replaced element.
+  const MATH = 'mjx-container, .katex, math';
+  const replaced = (n) => REPLACED.has(n.localName) || n.matches(MATH);
   const RASTER_TAGS = new Set(['canvas', 'video', 'iframe', 'object', 'embed', 'input', 'textarea', 'select', 'progress', 'meter']);
   const GENERIC = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'math', 'emoji', 'fangsong', '-apple-system', 'blinkmacsystemfont']);
 
@@ -1178,11 +1184,11 @@
       if (cs.display === 'none') continue;
       if (n.localName === 'br') { pushBreak(st); continue; }
       if (cs.display === 'contents') { collectRuns(childItems(n), st); continue; }
-      if (cs.display !== 'inline' || REPLACED.has(n.localName)) {
+      if (cs.display !== 'inline' || replaced(n)) {
         st.atomics.push(n);
         // Keep the following text clear of an in-flow inline box (badge,
         // icon): reserve its width with no-break spaces.
-        if (st.container && cs.position !== 'absolute' && cs.position !== 'fixed' && cs.float === 'none' && (cs.display.startsWith('inline') || REPLACED.has(n.localName))) {
+        if (st.container && cs.position !== 'absolute' && cs.position !== 'fixed' && cs.float === 'none' && (cs.display.startsWith('inline') || replaced(n))) {
           const ccs = getComputedStyle(st.container);
           const c = mctx();
           c.font = `${ccs.fontStyle} ${ccs.fontWeight} ${ccs.fontSize} ${ccs.fontFamily}`;
@@ -1502,7 +1508,7 @@
         }
         if (li.hasAttribute('value')) n = parseInt(li.getAttribute('value'), 10);
       }
-      text = counterText(n, lcs.listStyleType) + '. ';
+      text = H.counterText(n, lcs.listStyleType) + '. ';
     } else {
       const m = /^"(.*)"$/s.exec(lcs.listStyleType);
       text = m ? m[1] : b.glyph + ' ';
@@ -1520,23 +1526,6 @@
       if (a) return (a / 2 + 6.6 + c.measureText(b.glyph).width / 2) * L;
     }
     return c.measureText(text).width * L;
-  }
-
-  function counterText(n, type) {
-    if (!(n > 0)) return String(n);
-    if (/alpha|latin/.test(type)) {
-      let s = '';
-      for (let k = n; k > 0; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(97 + ((k - 1) % 26)) + s;
-      return /upper/.test(type) ? s.toUpperCase() : s;
-    }
-    if (/roman/.test(type) && n < 4000) {
-      const R = [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']];
-      let s = '';
-      for (const [v, r] of R) while (n >= v) { s += r; n -= v; }
-      return /upper/.test(type) ? s.toUpperCase() : s;
-    }
-    if (type === 'decimal-leading-zero' && n < 10) return '0' + n;
-    return String(n);
   }
 
   function visiblyDecorated(cs) {
@@ -1592,8 +1581,8 @@
       if (ch.nodeType !== 1) continue;
       const ccs = getComputedStyle(ch);
       if (ccs.display === 'none') continue;
-      if (ccs.display === 'inline' && !REPLACED.has(ch.localName)) { seq.push(ch); continue; }
-      if (REPLACED.has(ch.localName) || ccs.display.startsWith('inline-')) {
+      if (ccs.display === 'inline' && !replaced(ch)) { seq.push(ch); continue; }
+      if (replaced(ch) || ccs.display.startsWith('inline-')) {
         if (st.strict) st.ok = false;
         else st.lost = true;
         continue;
@@ -1678,7 +1667,7 @@
       for (const ch of p.children) {
         const ccs = getComputedStyle(ch);
         if (ccs.display === 'none' || ccs.display === 'inline' || ccs.display === 'contents') continue;
-        if (ccs.display.startsWith('inline-') || REPLACED.has(ch.localName)) continue; // flowParas rejects these
+        if (ccs.display.startsWith('inline-') || replaced(ch)) continue; // flowParas rejects these
         const r = ch.getBoundingClientRect();
         if (Math.abs(r.left - left) > 1 || Math.abs(r.right - right) > 1) return false;
         for (const s of ['Left', 'Right']) {
@@ -2037,12 +2026,12 @@
       if (n.nodeType !== 1) continue;
       const ncs = getComputedStyle(n);
       if (ncs.display === 'none') continue;
-      if (!flexy && ncs.display === 'inline' && !REPLACED.has(n.localName)) {
+      if (!flexy && ncs.display === 'inline' && !replaced(n)) {
         add(n, hasInlineContent(n));
         continue;
       }
       const oof = ncs.position === 'absolute' || ncs.position === 'fixed';
-      const atomic = !flexy && (ncs.display.startsWith('inline') || (REPLACED.has(n.localName) && ncs.display === 'inline'));
+      const atomic = !flexy && (ncs.display.startsWith('inline') || (replaced(n) && /^(inline|math)$/.test(ncs.display)));
       if (atomic) {
         // stays in the inline sequence: collectRuns reserves its width and
         // hands it back to be walked as its own node
@@ -2203,6 +2192,11 @@
       if (RASTER_TAGS.has(tag)) {
         if (hidden || (tag === 'input' && el.type === 'hidden')) return [];
         const n = rasterNode(el, 'tree', '<' + tag + '>', 'W_RASTER_ELEMENT', ctx);
+        return n ? [unit(n, z)] : [];
+      }
+      if (el.matches(MATH)) {
+        if (hidden) return [];
+        const n = rasterNode(el, 'tree', 'equation', 'W_RASTER_ELEMENT', ctx);
         return n ? [unit(n, z)] : [];
       }
     }
