@@ -785,22 +785,25 @@
     fontProbes.set(key, id);
     return id;
   }
+  function loadedWeb() {
+    if (!webFamilies) {
+      webFamilies = new Set();
+      for (const face of document.fonts) if (face.status === 'loaded') webFamilies.add(unquote(face.family).toLowerCase());
+    }
+    return webFamilies;
+  }
   function resolveFamily(cs) {
     const weight = parseInt(cs.fontWeight, 10) || 400;
     const stretch = cs.fontStretch || '100%';
     const key = [cs.fontFamily, weight, cs.fontStyle, stretch].join('|');
     let f = famCache.get(key);
     if (f) return f;
-    if (!webFamilies) {
-      webFamilies = new Set();
-      for (const face of document.fonts) if (face.status === 'loaded') webFamilies.add(unquote(face.family).toLowerCase());
-    }
     const list = splitTop(cs.fontFamily, ',').map(unquote);
     let named = '';
     for (const name of list) {
       const lower = name.toLowerCase();
       if (GENERIC.has(lower)) break;
-      if (webFamilies.has(lower)) { f = { family: name, web: true }; break; }
+      if (loadedWeb().has(lower)) { f = { family: name, web: true }; break; }
       if (installed(name)) { named = name; break; }
     }
     if (!f) {
@@ -812,6 +815,52 @@
     }
     famCache.set(key, f);
     return f;
+  }
+
+  // Icon fonts (Font Awesome, Material Symbols, Bootstrap Icons) draw icons
+  // for Private Use Area characters, or for a word that a ligature turns
+  // into one glyph. PowerPoint does not have the font, so such text becomes
+  // a picture. iconText reports whether text is icons: its first font is a
+  // loaded web font, and it is either of those.
+  const PUA = /^[\uE000-\uF8FF\u{F0000}-\u{10FFFD}]+$/u;
+  function iconText(cs, text) {
+    const t = text.replace(/\s+/g, '');
+    if (!t || !loadedWeb().has(unquote(splitTop(cs.fontFamily, ',')[0] || '').toLowerCase())) return false;
+    if (PUA.test(t)) return true;
+    if (!/^\w{2,}$/.test(t)) return false;
+    // A ligature: the word draws far narrower than its letters one by one.
+    const c = mctx();
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let sum = 0;
+    for (const ch of t) sum += c.measureText(ch).width;
+    return c.measureText(t).width < sum / 2;
+  }
+  // iconElement reports whether all an element shows is icons: it has no
+  // child elements, and its text and ::before/::after content are icons.
+  function iconElement(el, cs) {
+    if (el.firstElementChild) return false;
+    const parts = [];
+    if (el.textContent.trim()) parts.push([cs, el.textContent]);
+    const pinfo = H.state.pseudo.get(el) || {};
+    for (const w of ['before', 'after']) {
+      if (pinfo[w] && pinfo[w].text && pinfo[w].text.trim()) parts.push([getComputedStyle(el, '::' + w), pinfo[w].text]);
+    }
+    return parts.length > 0 && parts.every(([s, t]) => iconText(s, t));
+  }
+  // iconRect is the viewport rect of an icon element and its pseudo-element
+  // boxes (an inline-block ::before can stick out of an inline host).
+  function iconRect(el) {
+    const r = el.getBoundingClientRect();
+    let x0 = r.left, y0 = r.top, x1 = r.right, y1 = r.bottom;
+    const q = O.pseudo[el.getAttribute('data-h2p-id')] || {};
+    for (const w of ['before', 'after']) {
+      if (!q[w]) continue;
+      for (let i = 0; i < 8; i += 2) {
+        x0 = Math.min(x0, q[w][i]); x1 = Math.max(x1, q[w][i]);
+        y0 = Math.min(y0, q[w][i + 1]); y1 = Math.max(y1, q[w][i + 1]);
+      }
+    }
+    return { left: x0, top: y0, right: x1, bottom: y1 };
   }
 
   // scriptFonts finds the fonts Chrome used for East Asian and complex-script
@@ -1171,6 +1220,7 @@
         const info = (H.state.pseudo.get(n.host) || {})[n.vp];
         if (info && info.text) {
           const t = pseudoStyle(n.host, n.vp, st);
+          if (iconText(getComputedStyle(n.host, '::' + n.vp), info.text)) warn('W_ICON_FONT', n.host, 'icon font glyph in ::' + n.vp + ' next to text is kept as text');
           addText(st, null, info.text, t, n.host);
         }
         continue;
@@ -1184,7 +1234,7 @@
       if (cs.display === 'none') continue;
       if (n.localName === 'br') { pushBreak(st); continue; }
       if (cs.display === 'contents') { collectRuns(childItems(n), st); continue; }
-      if (cs.display !== 'inline' || replaced(n)) {
+      if (cs.display !== 'inline' || replaced(n) || iconElement(n, cs)) {
         st.atomics.push(n);
         // Keep the following text clear of an in-flow inline box (badge,
         // icon): reserve its width with no-break spaces.
@@ -2069,6 +2119,10 @@
       const n = rasterNode(el, underMode(pcs, which), effect, 'W_RASTER_EFFECT', pctx, aabb, shadowPad(pcs, L), '-p' + which[0]);
       return n ? [unit(n, z)] : [];
     }
+    if (info.text && iconText(pcs, info.text)) {
+      const n = rasterNode(el, which, 'icon font', 'W_ICON_FONT', pctx, aabb, 0, '-p' + which[0]);
+      return n ? [unit(n, z)] : [];
+    }
     const box = quadBox(q);
     if (box.w < 0.25 && box.h < 0.25) return [];
     const d = decoration(el, pcs, box, L);
@@ -2197,6 +2251,11 @@
       if (el.matches(MATH)) {
         if (hidden) return [];
         const n = rasterNode(el, 'tree', 'equation', 'W_RASTER_ELEMENT', ctx);
+        return n ? [unit(n, z)] : [];
+      }
+      if (iconElement(el, cs)) {
+        if (hidden) return [];
+        const n = rasterNode(el, 'tree', 'icon font', 'W_ICON_FONT', ctx, iconRect(el));
         return n ? [unit(n, z)] : [];
       }
     }

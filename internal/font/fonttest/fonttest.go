@@ -103,11 +103,14 @@ func sortedTags(t map[string][]byte) []string {
 
 // TTF builds an sfnt file.
 func TTF(s Spec) []byte {
-	t := tables(s)
+	return sfnt(tables(s), s.CFF)
+}
+
+func sfnt(t map[string][]byte, cff bool) []byte {
 	tags := sortedTags(t)
 	n := len(tags)
 	out := make([]byte, 12+16*n)
-	if s.CFF {
+	if cff {
 		copy(out, "OTTO")
 	} else {
 		be.PutUint32(out, 0x00010000)
