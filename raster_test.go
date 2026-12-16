@@ -39,6 +39,9 @@ var rasterCases = []struct {
 	{"el-select", "el-select", "W_RASTER_ELEMENT", "<select>", false, false},
 	{"el-progress", "el-progress", "W_RASTER_ELEMENT", "<progress>", false, false},
 	{"el-meter", "el-meter", "W_RASTER_ELEMENT", "<meter>", false, false},
+	{"el-video", "el-video", "W_RASTER_ELEMENT", "<video>", false, false},
+	{"el-object", "el-object", "W_RASTER_ELEMENT", "<object>", false, false},
+	{"el-embed", "el-embed", "W_RASTER_ELEMENT", "<embed>", false, false},
 	{"bg-radial", "background", "W_RASTER_DECORATION", "radial-gradient", false, false},
 	{"dc-radial", "dc-radial", "W_RASTER_DECORATION", "radial-gradient", true, false},
 	{"dc-conic", "dc-conic", "W_RASTER_DECORATION", "conic-gradient", true, false},
@@ -124,6 +127,14 @@ func TestRasterFixture(t *testing.T) {
 		})
 	}
 
+	// The <video> picture is the clip's current frame (solid magenta), not
+	// an empty player box.
+	if ns := rasters["el-video"]; len(ns) == 1 {
+		if r, g, b := centrePixel(t, deck, ns[0]); r < 200 || g > 60 || b < 200 {
+			t.Errorf("el-video: centre pixel is (%d,%d,%d), want the clip's magenta", r, g, b)
+		}
+	}
+
 	// Two elements with the same short selector each get a warning, with
 	// names that tell them apart.
 	twins := map[string]bool{}
@@ -201,6 +212,22 @@ func TestRasterFixture(t *testing.T) {
 	if !strings.Contains(strings.Join(re.Triggers, "; "), "fx-3d: transform") {
 		t.Errorf("strict: triggers %q lack fx-3d", re.Triggers)
 	}
+}
+
+// centrePixel returns the 8-bit colour at the centre of a raster node's PNG.
+func centrePixel(t *testing.T, deck *scene.Deck, n *scene.Node) (r, g, b uint8) {
+	t.Helper()
+	m := deck.Media[n.Image.Media]
+	if m == nil {
+		t.Fatalf("%s: missing media", n.Name)
+	}
+	img, err := png.Decode(bytes.NewReader(m.Data))
+	if err != nil {
+		t.Fatalf("%s: %v", n.Name, err)
+	}
+	bd := img.Bounds()
+	cr, cg, cb, _ := img.At((bd.Min.X+bd.Max.X)/2, (bd.Min.Y+bd.Max.Y)/2).RGBA()
+	return uint8(cr >> 8), uint8(cg >> 8), uint8(cb >> 8)
 }
 
 // checkRasterPNG checks that a raster node's picture is a PNG at the raster

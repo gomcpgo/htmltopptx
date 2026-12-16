@@ -896,6 +896,10 @@ func decodeDataURI(s string) []byte {
 }
 
 // shot captures one registered raster and returns its media key.
+// wakeDelay is how long a nested document gets to paint after it was
+// scrolled into view for its picture (see wake in normalize.js).
+const wakeDelay = 250 * time.Millisecond
+
 func (t *tab) shot(ctx context.Context, key string) string {
 	if k, ok := t.shots[key]; ok {
 		return k
@@ -924,6 +928,16 @@ func (t *tab) shot(ctx context.Context, key string) string {
 	var shown bool
 	if err := t.eval(ctx, "__h2p.show("+strconv.Quote(r.ID)+","+strconv.Quote(r.Mode)+")", false, &shown); err != nil || !shown {
 		return ""
+	}
+	// Nested documents are painted only when in view (see wake in normalize.js).
+	var woke bool
+	if err := t.eval(ctx, "__h2p.wake("+strconv.Quote(r.ID)+")", false, &woke); err != nil {
+		t.log.Debug("wake failed", "key", key, "err", err)
+	} else if woke {
+		select {
+		case <-time.After(wakeDelay):
+		case <-ctx.Done():
+		}
 	}
 	var cap struct {
 		Data string `json:"data"`

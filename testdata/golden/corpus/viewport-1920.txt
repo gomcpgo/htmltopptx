@@ -1,0 +1,9 @@
+platform windows
+slides 3
+slide 1: text=4 titles=1 notes=false
+slide 2: group=3 shape=3 text=8 titles=1 notes=false
+slide 3: text=5 titles=1 notes=false
+rasterized 0
+warning W_SLIDE_SIZE_MISMATCH slide 1 html > body > div.slide:nth-child(2)
+warning W_SLIDE_SIZE_MISMATCH slide 2 html > body > div.slide:nth-child(3)
+warning W_SLIDE_SIZE_MISMATCH slide 3 html > body > div.slide:nth-child(4)

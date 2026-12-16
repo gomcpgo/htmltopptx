@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+  Smoke deck in the style of LLM-generated slides: everything inline-styled,
+  flex and grid layout, KPI cards, an inline SVG chart, a table and emoji.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quarterly Business Review</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f0f2f5; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; margin: 20px auto; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+
+<div class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; display: flex; flex-direction: column; justify-content: center; padding: 0 100px;">
+  <div style="font-size: 18px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.8; margin-bottom: 20px;">Quarterly Business Review</div>
+  <h1 style="font-size: 72px; font-weight: 800; line-height: 1.1; margin-bottom: 24px;">Q3 2026 Results</h1>
+  <div style="width: 120px; height: 6px; background: #fbbf24; border-radius: 3px; margin-bottom: 32px;"></div>
+  <p style="font-size: 26px; opacity: 0.9;">Customer Success &amp; Operations · Prepared October 2026</p>
+</div>
+
+<div class="slide" style="background: #ffffff; padding: 60px 80px;">
+  <h2 style="font-size: 44px; color: #111827; margin-bottom: 8px;">Key Metrics at a Glance</h2>
+  <p style="font-size: 20px; color: #6b7280; margin-bottom: 48px;">All figures compared with Q2 2026</p>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+    <div style="background: #eff6ff; border-radius: 16px; padding: 32px 24px; border-top: 6px solid #3b82f6;">
+      <div style="font-size: 40px; margin-bottom: 12px;">💰</div>
+      <div style="font-size: 44px; font-weight: 800; color: #1e40af;">$4.2M</div>
+      <div style="font-size: 18px; color: #4b5563; margin-top: 8px;">Revenue</div>
+      <div style="font-size: 16px; color: #059669; font-weight: 600; margin-top: 12px;">▲ 12.5%</div>
+    </div>
+    <div style="background: #f0fdf4; border-radius: 16px; padding: 32px 24px; border-top: 6px solid #10b981;">
+      <div style="font-size: 40px; margin-bottom: 12px;">👥</div>
+      <div style="font-size: 44px; font-weight: 800; color: #047857;">1,284</div>
+      <div style="font-size: 18px; color: #4b5563; margin-top: 8px;">Active Customers</div>
+      <div style="font-size: 16px; color: #059669; font-weight: 600; margin-top: 12px;">▲ 8.1%</div>
+    </div>
+    <div style="background: #fefce8; border-radius: 16px; padding: 32px 24px; border-top: 6px solid #eab308;">
+      <div style="font-size: 40px; margin-bottom: 12px;">⭐</div>
+      <div style="font-size: 44px; font-weight: 800; color: #a16207;">72</div>
+      <div style="font-size: 18px; color: #4b5563; margin-top: 8px;">NPS</div>
+      <div style="font-size: 16px; color: #059669; font-weight: 600; margin-top: 12px;">▲ 4 pts</div>
+    </div>
+    <div style="background: #fef2f2; border-radius: 16px; padding: 32px 24px; border-top: 6px solid #ef4444;">
+      <div style="font-size: 40px; margin-bottom: 12px;">📉</div>
+      <div style="font-size: 44px; font-weight: 800; color: #b91c1c;">2.3%</div>
+      <div style="font-size: 18px; color: #4b5563; margin-top: 8px;">Monthly Churn</div>
+      <div style="font-size: 16px; color: #dc2626; font-weight: 600; margin-top: 12px;">▲ 0.4%</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background: #ffffff; padding: 60px 80px; display: flex; gap: 60px;">
+  <div style="flex: 1.4;">
+    <h2 style="font-size: 40px; color: #111827; margin-bottom: 32px;">Revenue Trend</h2>
+    <svg viewBox="0 0 640 420" width="640" height="420" xmlns="http://www.w3.org/2000/svg" style="font-family: Arial, sans-serif;">
+      <line x1="60" y1="20" x2="60" y2="370" stroke="#d1d5db" stroke-width="2"/>
+      <line x1="60" y1="370" x2="620" y2="370" stroke="#d1d5db" stroke-width="2"/>
+      <g fill="#9ca3af" font-size="14" text-anchor="end">
+        <text x="50" y="375">0</text><text x="50" y="288">1M</text><text x="50" y="200">2M</text><text x="50" y="113">3M</text><text x="50" y="25">4M</text>
+      </g>
+      <rect x="90" y="160" width="70" height="210" rx="6" fill="#93c5fd"/>
+      <rect x="200" y="135" width="70" height="235" rx="6" fill="#93c5fd"/>
+      <rect x="310" y="110" width="70" height="260" rx="6" fill="#60a5fa"/>
+      <rect x="420" y="80" width="70" height="290" rx="6" fill="#3b82f6"/>
+      <rect x="530" y="40" width="70" height="330" rx="6" fill="#1d4ed8"/>
+      <g fill="#374151" font-size="16" text-anchor="middle">
+        <text x="125" y="395">Q3'25</text><text x="235" y="395">Q4'25</text><text x="345" y="395">Q1'26</text><text x="455" y="395">Q2'26</text><text x="565" y="395">Q3'26</text>
+      </g>
+      <polyline points="125,150 235,125 345,100 455,70 565,30" fill="none" stroke="#f59e0b" stroke-width="4"/>
+    </svg>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px;">
+    <div style="padding: 24px; background: #f9fafb; border-left: 6px solid #3b82f6; border-radius: 0 12px 12px 0;">
+      <h3 style="font-size: 22px; color: #1e40af; margin-bottom: 8px;">Five quarters of growth</h3>
+      <p style="font-size: 18px; color: #4b5563; line-height: 1.5;">Revenue has grown every quarter since Q3 2025, compounding at 9% per quarter.</p>
+    </div>
+    <div style="padding: 24px; background: #f9fafb; border-left: 6px solid #f59e0b; border-radius: 0 12px 12px 0;">
+      <h3 style="font-size: 22px; color: #b45309; margin-bottom: 8px;">Enterprise mix up</h3>
+      <p style="font-size: 18px; color: #4b5563; line-height: 1.5;">Enterprise accounts are now 61% of revenue, up from 48% a year ago.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background: #ffffff; padding: 60px 80px;">
+  <h2 style="font-size: 40px; color: #111827; margin-bottom: 36px;">Team Performance</h2>
+  <table style="width: 100%; border-collapse: collapse; font-size: 20px;">
+    <thead>
+      <tr style="background: #1e3a8a; color: white;">
+        <th style="padding: 16px 20px; text-align: left; border-radius: 8px 0 0 0;">Region</th>
+        <th style="padding: 16px 20px; text-align: right;">Revenue</th>
+        <th style="padding: 16px 20px; text-align: right;">Growth</th>
+        <th style="padding: 16px 20px; text-align: right;">Accounts</th>
+        <th style="padding: 16px 20px; text-align: center; border-radius: 0 8px 0 0;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #e5e7eb;"><td style="padding: 16px 20px;">North America</td><td style="padding: 16px 20px; text-align: right;">$2.1M</td><td style="padding: 16px 20px; text-align: right; color: #059669;">+15%</td><td style="padding: 16px 20px; text-align: right;">612</td><td style="padding: 16px 20px; text-align: center;">✅</td></tr>
+      <tr style="border-bottom: 1px solid #e5e7eb; background: #f9fafb;"><td style="padding: 16px 20px;">Europe</td><td style="padding: 16px 20px; text-align: right;">$1.3M</td><td style="padding: 16px 20px; text-align: right; color: #059669;">+11%</td><td style="padding: 16px 20px; text-align: right;">418</td><td style="padding: 16px 20px; text-align: center;">✅</td></tr>
+      <tr style="border-bottom: 1px solid #e5e7eb;"><td style="padding: 16px 20px;">Asia Pacific</td><td style="padding: 16px 20px; text-align: right;">$0.6M</td><td style="padding: 16px 20px; text-align: right; color: #059669;">+9%</td><td style="padding: 16px 20px; text-align: right;">197</td><td style="padding: 16px 20px; text-align: center;">⚠️</td></tr>
+      <tr style="background: #f9fafb;"><td style="padding: 16px 20px;">Latin America</td><td style="padding: 16px 20px; text-align: right;">$0.2M</td><td style="padding: 16px 20px; text-align: right; color: #dc2626;">−3%</td><td style="padding: 16px 20px; text-align: right;">57</td><td style="padding: 16px 20px; text-align: center;">❌</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="slide" style="background: #0f172a; color: white; padding: 70px 100px; display: flex; flex-direction: column; justify-content: center;">
+  <h2 style="font-size: 52px; margin-bottom: 48px;">Next Steps</h2>
+  <div style="display: flex; flex-direction: column; gap: 28px;">
+    <div style="display: flex; align-items: center; gap: 24px;"><div style="width: 56px; height: 56px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0;">1</div><div style="font-size: 26px;">Launch the APAC partner program by <strong style="color: #fbbf24;">November 15</strong></div></div>
+    <div style="display: flex; align-items: center; gap: 24px;"><div style="width: 56px; height: 56px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0;">2</div><div style="font-size: 26px;">Cut churn below 2% with the new onboarding flow</div></div>
+    <div style="display: flex; align-items: center; gap: 24px;"><div style="width: 56px; height: 56px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0;">3</div><div style="font-size: 26px;">Hire 4 account executives for LATAM</div></div>
+  </div>
+</div>
+
+</body>
+</html>

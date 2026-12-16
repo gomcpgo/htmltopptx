@@ -49,7 +49,9 @@
 
 <!-- Slide 2: decorations (W_RASTER_DECORATION, children stay native), clipping
      (W_RASTER_CLIP), images in formats PowerPoint can't read
-     (W_IMAGE_REENCODED), and a slide background that has to be rasterized. -->
+     (W_IMAGE_REENCODED), a slide background that has to be rasterized, and
+     <video>, <object> and <embed> (W_RASTER_ELEMENT). clip.webm is a few
+     solid magenta frames; the captured frame must show them. -->
 <section class="slide" id="bg-radial">
   <div class="g">
     <div class="c" id="dc-radial" style="background: radial-gradient(circle, #fde047, #2563eb)">radial text</div>
@@ -62,6 +64,9 @@
     <div class="c"><img id="im-webp" style="width: 160px; height: 100px"></div>
     <div class="c" id="im-webp-bg" style="background-size: cover; color: #fff">webp background</div>
     <div class="c" style="position: relative"><div id="ps-filter" class="pse">pseudo</div></div>
+    <div class="c"><video id="el-video" src="clip.webm" muted preload="auto" style="width: 160px; height: 90px"></video></div>
+    <div class="c"><object id="el-object" data="icon.svg" type="image/svg+xml" style="width: 100px; height: 100px"></object></div>
+    <div class="c"><embed id="el-embed" src="icon.svg" type="image/svg+xml" style="width: 100px; height: 100px"></div>
   </div>
 </section>
 

@@ -1,0 +1,16 @@
+platform windows
+slides 5
+slide 1: shape=1 text=3 titles=1 notes=false
+slide 2: group=4 shape=4 text=18 titles=1 notes=false
+slide 3: group=2 shape=2 svg=1 text=5 titles=1 notes=false
+slide 4: table=1 text=1 titles=1 notes=false
+slide 5: shape=3 text=4 titles=1 notes=false
+rasterized 0
+warning W_EMOJI slide 2 div > div:nth-child(1) > div:nth-child(1)
+warning W_EMOJI slide 2 div > div:nth-child(2) > div:nth-child(1)
+warning W_EMOJI slide 2 div > div:nth-child(3) > div:nth-child(1)
+warning W_EMOJI slide 2 div > div:nth-child(4) > div:nth-child(1)
+warning W_EMOJI slide 4 tbody > tr:nth-child(1) > td:nth-child(5)
+warning W_EMOJI slide 4 tbody > tr:nth-child(2) > td:nth-child(5)
+warning W_EMOJI slide 4 tbody > tr:nth-child(3) > td:nth-child(5)
+warning W_EMOJI slide 4 tbody > tr:nth-child(4) > td:nth-child(5)
