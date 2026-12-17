@@ -454,6 +454,84 @@ func TestHiddenSlides(t *testing.T) {
 	})
 }
 
+// revealDeck imitates reveal.js: on screen it shows the current slide only,
+// and with ?print-pdf it lays every slide and fragment step out as a
+// .pdf-page, some time after the load event.
+const revealDeck = `<!doctype html><html><head><style>
+  html, body { margin: 0; font: 40px Arial; }
+  .slides > section { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform: translateX(100%); }
+  .slides > section:first-child { transform: none; }
+  .pdf-page { position: relative; width: 1280px; height: 720px; }
+  .pdf-page > section { position: absolute; transform: none; }
+  .fragment { opacity: 0; }
+  .fragment.visible { opacity: 1; }
+</style></head><body>
+<div class="reveal slide"><div class="slides">
+  <section><p>One</p></section>
+  <section><p>Two</p><p class="fragment">Step</p></section>
+  <section><p>Three</p></section>
+</div></div>
+<script>
+  document.body.classList.add('reveal-viewport');
+  window.Reveal = {};
+  if (/print-pdf/.test(location.search)) {
+    document.body.classList.add('loading-scroll-mode');
+    addEventListener('load', () => setTimeout(() => {
+      const slides = document.querySelector('.slides');
+      for (const s of Array.from(slides.children)) {
+        const pages = [s];
+        const f = s.querySelector('.fragment');
+        if (f) {
+          const step = s.cloneNode(true);
+          step.querySelector('.fragment').classList.add('visible');
+          pages.push(step);
+        }
+        for (const p of pages) {
+          const page = document.createElement('div');
+          page.className = 'pdf-page';
+          page.appendChild(p);
+          slides.appendChild(page);
+        }
+      }
+      document.body.classList.remove('loading-scroll-mode');
+    }, 300));
+  }
+</script></body></html>`
+
+func TestRevealPrintLayout(t *testing.T) {
+	src := HTML([]byte(revealDeck), "")
+
+	t.Run("detected", func(t *testing.T) {
+		deck, res, err := shared(t).Extract(context.Background(), []Source{src})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !hasWarning(res, "W_REVEAL_PRINT") {
+			t.Error("no W_REVEAL_PRINT")
+		}
+		want := []string{"One", "Two", "Two Step", "Three"}
+		if len(deck.Slides) != len(want) {
+			t.Fatalf("got %d slides, want %d", len(deck.Slides), len(want))
+		}
+		for i, w := range want {
+			got := strings.Join(strings.Fields(slideText(&deck.Slides[i])), " ")
+			if got != w {
+				t.Errorf("slide %d text = %q, want %q", i+1, got, w)
+			}
+		}
+	})
+
+	t.Run("explicit selector", func(t *testing.T) {
+		_, res, err := newConv(t, Options{SlideSelector: ".reveal .slides > section"}).Extract(context.Background(), []Source{src})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if hasWarning(res, "W_REVEAL_PRINT") {
+			t.Error("a selector that matches the slides must keep the page as it is")
+		}
+	})
+}
+
 func TestHTMLSourceBaseDir(t *testing.T) {
 	c := shared(t)
 	src := HTML([]byte(`<body style="margin:0"><img src="photo.png" width="160" height="90" alt="rel"></body>`), "testdata/fixtures")

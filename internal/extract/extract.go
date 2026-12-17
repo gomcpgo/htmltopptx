@@ -419,12 +419,59 @@ func (t *tab) navigate(ctx context.Context, src Source) error {
 		}
 		target = FileURL(f.Name())
 	}
+	if err := t.load(ctx, target); err != nil {
+		return err
+	}
+	return t.revealPrint(ctx)
+}
+
+// revealJS finds a reveal.js deck that the slide selector misses. It returns
+// null for any other page, "" when the deck is already in its print layout,
+// or else the URL that loads it in its print layout. %s is the slide selector.
+// A match on the .reveal element itself doesn't count: reveal.js adds its
+// transition name to it, and the default transition is "slide".
+const revealJS = `(() => {
+  try { if (Array.from(document.querySelectorAll(%s)).some(e => !e.classList.contains('reveal'))) return null; } catch (e) { return null; }
+  if (!document.querySelector('.reveal .slides > section') || !(window.Reveal || document.querySelector('.reveal-viewport'))) return null;
+  if (/print-pdf/i.test(location.search)) return '';
+  if (location.protocol === 'about:') return null;
+  const u = new URL(location.href);
+  u.search += (u.search ? '&' : '?') + 'print-pdf';
+  return u.href;
+})()`
+
+// revealPrint converts a reveal.js deck from its print layout (?print-pdf),
+// where every slide and fragment step is a .pdf-page. On screen reveal.js
+// shows only the current slide and moves the others away with transforms.
+func (t *tab) revealPrint(ctx context.Context) error {
+	if t.o.Mode != "auto" || t.o.DisableJavaScript {
+		return nil
+	}
+	var href *string
+	if err := t.eval(ctx, fmt.Sprintf(revealJS, strconv.Quote(t.o.SlideSelector)), false, &href); err != nil || href == nil {
+		return err
+	}
+	if *href != "" {
+		if err := t.load(ctx, *href); err != nil {
+			return err
+		}
+	}
+	if err := t.poll(ctx, "reveal.js print layout", "!!document.querySelector('.reveal .pdf-page') && !document.querySelector('.loading-scroll-mode')"); err != nil {
+		return err
+	}
+	t.o.Mode, t.o.SlideSelector = "selector", ".pdf-page"
+	t.warn("W_REVEAL_PRINT", 0, "", "reveal.js deck: converted from its print layout (?print-pdf), one slide per print page")
+	return nil
+}
+
+// load navigates the tab to url and waits for the load event and the network.
+func (t *tab) load(ctx context.Context, url string) error {
 	var nav struct {
 		FrameID   string `json:"frameId"`
 		LoaderID  string `json:"loaderId"`
 		ErrorText string `json:"errorText"`
 	}
-	if err := t.call(ctx, "Page.navigate", m{"url": target}, &nav); err != nil {
+	if err := t.call(ctx, "Page.navigate", m{"url": url}, &nav); err != nil {
 		return err
 	}
 	if nav.ErrorText != "" {
@@ -521,6 +568,21 @@ func (t *tab) evalJSON(ctx context.Context, expr string, await bool, out any) er
 	return json.Unmarshal([]byte(s), out)
 }
 
+// poll waits until the JS expression expr is true.
+func (t *tab) poll(ctx context.Context, stage, expr string) error {
+	t.setStage(stage)
+	var lastErr error
+	err := t.waitFor(ctx, 0, func() bool {
+		var ok bool
+		lastErr = t.eval(ctx, expr, false, &ok)
+		return lastErr == nil && ok
+	})
+	if err != nil && lastErr != nil && !errors.Is(lastErr, context.DeadlineExceeded) {
+		return fmt.Errorf("%s: %w", stage, lastErr)
+	}
+	return err
+}
+
 func (t *tab) ready(ctx context.Context) error {
 	t.setStage("inject scripts")
 	if err := t.eval(ctx, normalizeJS+"\n"+extractJS+"\ntrue", false, nil); err != nil {
@@ -530,26 +592,13 @@ func (t *tab) ready(ctx context.Context) error {
 	if err := t.eval(ctx, "__h2p.ready()", true, nil); err != nil {
 		return err
 	}
-	poll := func(stage, expr string) error {
-		t.setStage(stage)
-		var lastErr error
-		err := t.waitFor(ctx, 0, func() bool {
-			var ok bool
-			lastErr = t.eval(ctx, expr, false, &ok)
-			return lastErr == nil && ok
-		})
-		if err != nil && lastErr != nil && !errors.Is(lastErr, context.DeadlineExceeded) {
-			return fmt.Errorf("%s: %w", stage, lastErr)
-		}
-		return err
-	}
 	if t.o.WaitSelector != "" {
-		if err := poll("wait selector "+t.o.WaitSelector, "!!document.querySelector("+strconv.Quote(t.o.WaitSelector)+")"); err != nil {
+		if err := t.poll(ctx, "wait selector "+t.o.WaitSelector, "!!document.querySelector("+strconv.Quote(t.o.WaitSelector)+")"); err != nil {
 			return err
 		}
 	}
 	if t.o.WaitExpr != "" {
-		if err := poll("wait expression", "!!("+t.o.WaitExpr+")"); err != nil {
+		if err := t.poll(ctx, "wait expression", "!!("+t.o.WaitExpr+")"); err != nil {
 			return err
 		}
 	}
