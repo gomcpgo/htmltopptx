@@ -590,6 +590,37 @@ func TestBlockNetwork(t *testing.T) {
 	}
 }
 
+// A web font from another origin, the way Google Fonts serves them, is
+// captured and embedded.
+func TestEmbedWebFont(t *testing.T) {
+	woff2, err := os.ReadFile("internal/font/testdata/glyphs.woff2") // Test Sans Bold Italic
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Content-Type", "font/woff2")
+		w.Write(woff2)
+	}))
+	defer srv.Close()
+	html := []byte(`<style>@font-face { font-family: "Test Sans"; font-weight: 700; font-style: italic; src: url(` + srv.URL + `/sans.woff2) format("woff2") }</style>
+<body style="margin:0"><p style="font: italic 700 40px 'Test Sans'">ABC</p></body>`)
+
+	c := newConv(t, Options{EmbedFonts: true})
+	var buf bytes.Buffer
+	res, err := c.Convert(context.Background(), []Source{HTML(html, "")}, &buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var embedded bool
+	for _, f := range res.Fonts {
+		embedded = embedded || f.Family == "Test Sans" && f.Embedded
+	}
+	if !embedded {
+		t.Errorf("Test Sans not embedded: fonts %+v, warnings %+v", res.Fonts, res.Warnings)
+	}
+}
+
 func TestTypedErrors(t *testing.T) {
 	c := shared(t)
 	ctx := context.Background()
