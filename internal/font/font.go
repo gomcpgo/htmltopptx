@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Package font reads just enough of TrueType/OpenType and WOFF files to
-// embed them in a .pptx as Embedded OpenType (.fntdata).
+// Package font reads just enough of TrueType/OpenType, WOFF and WOFF2 files
+// to embed them in a .pptx as Embedded OpenType (.fntdata).
 package font
 
 import (
@@ -17,7 +17,7 @@ import (
 
 // UnsupportedError reports a font container this package cannot read.
 type UnsupportedError struct {
-	Format string // "WOFF2", "TrueType collection", ...
+	Format string // "TrueType collection", "WOFF2 font collection", ...
 }
 
 func (e *UnsupportedError) Error() string {
@@ -55,8 +55,8 @@ const (
 
 var be = binary.BigEndian
 
-// Parse reads a TTF, OTF or WOFF 1.0 file. WOFF2 and font collections
-// return an *UnsupportedError.
+// Parse reads a TTF, OTF, WOFF 1.0 or WOFF2 file. Font collections return
+// an *UnsupportedError.
 func Parse(data []byte) (*Font, error) {
 	if len(data) < 12 {
 		return nil, errors.New("font: file too short")
@@ -69,7 +69,11 @@ func Parse(data []byte) (*Font, error) {
 		}
 		data = sfnt
 	case magicWOFF2:
-		return nil, &UnsupportedError{Format: "WOFF2"}
+		sfnt, err := woff2ToSfnt(data)
+		if err != nil {
+			return nil, err
+		}
+		data = sfnt
 	case magicTTC:
 		return nil, &UnsupportedError{Format: "TrueType collection"}
 	case magicTrueType, magicOTTO, magicTrue:
@@ -215,11 +219,6 @@ func woffToSfnt(data []byte) ([]byte, error) {
 	if len(data) < 44+20*n {
 		return nil, errors.New("font: truncated WOFF directory")
 	}
-	type table struct {
-		tag      [4]byte
-		checksum uint32
-		data     []byte
-	}
 	tabs := make([]table, 0, n)
 	for i := 0; i < n; i++ {
 		e := data[44+20*i:]
@@ -248,9 +247,19 @@ func woffToSfnt(data []byte) ([]byte, error) {
 		t.data = body
 		tabs = append(tabs, t)
 	}
-	sort.Slice(tabs, func(i, j int) bool { return bytes.Compare(tabs[i].tag[:], tabs[j].tag[:]) < 0 })
+	return buildSfnt(flavor, tabs), nil
+}
 
-	// sfnt header
+type table struct {
+	tag      [4]byte
+	checksum uint32
+	data     []byte
+}
+
+// buildSfnt writes an sfnt file with the tables in tag order.
+func buildSfnt(flavor uint32, tabs []table) []byte {
+	sort.Slice(tabs, func(i, j int) bool { return bytes.Compare(tabs[i].tag[:], tabs[j].tag[:]) < 0 })
+	n := len(tabs)
 	entrySel, searchRange := 0, 1
 	for searchRange*2 <= n {
 		searchRange *= 2
@@ -274,7 +283,7 @@ func woffToSfnt(data []byte) ([]byte, error) {
 			out = append(out, 0)
 		}
 	}
-	return out, nil
+	return out
 }
 
 // EOT wraps the font in an Embedded OpenType container (version 0x00020001,
