@@ -16,11 +16,13 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -159,6 +161,7 @@ type tab struct {
 	stage  string
 	events map[string]map[string]bool // loaderId -> lifecycle names seen
 	status map[string]int             // loaderId -> document HTTP status
+	fonts  map[string]string          // font URL -> network requestId
 	notify chan struct{}
 
 	frameID  string
@@ -201,7 +204,7 @@ func Run(ctx context.Context, conn *cdp.Conn, src Source, o Options) (out *Outpu
 
 	t := &tab{
 		conn: conn, o: o, log: log.With("source", src.Label),
-		events: map[string]map[string]bool{}, status: map[string]int{},
+		events: map[string]map[string]bool{}, status: map[string]int{}, fonts: map[string]string{},
 		notify:  make(chan struct{}, 1),
 		out:     &Output{Media: map[string]*scene.Media{}},
 		shots:   map[string]string{},
@@ -285,18 +288,25 @@ func (t *tab) onEvent(method string, params json.RawMessage) {
 		t.mu.Unlock()
 	case "Network.responseReceived":
 		var e struct {
-			LoaderID string `json:"loaderId"`
-			Type     string `json:"type"`
-			Response struct {
-				Status int `json:"status"`
+			RequestID string `json:"requestId"`
+			LoaderID  string `json:"loaderId"`
+			Type      string `json:"type"`
+			Response  struct {
+				URL    string `json:"url"`
+				Status int    `json:"status"`
 			} `json:"response"`
 		}
-		if json.Unmarshal(params, &e) != nil || e.Type != "Document" {
+		if json.Unmarshal(params, &e) != nil {
 			return
 		}
 		t.mu.Lock()
-		if _, seen := t.status[e.LoaderID]; !seen {
-			t.status[e.LoaderID] = e.Response.Status
+		switch e.Type {
+		case "Document":
+			if _, seen := t.status[e.LoaderID]; !seen {
+				t.status[e.LoaderID] = e.Response.Status
+			}
+		case "Font":
+			t.fonts[e.Response.URL] = e.RequestID
 		}
 		t.mu.Unlock()
 	default:
@@ -1178,39 +1188,29 @@ func (t *tab) fixNode(ctx context.Context, n *scene.Node, slide int, fonts map[s
 	return true
 }
 
+// captureFonts reads the font files the page loaded. Page.getResourceContent
+// does not find fonts from another origin, so they are read by request.
 func (t *tab) captureFonts(ctx context.Context) {
-	type frameTree struct {
-		Frame struct {
-			ID string `json:"id"`
-		} `json:"frame"`
-		Resources []struct {
-			URL  string `json:"url"`
-			Type string `json:"type"`
-		} `json:"resources"`
-	}
-	var rt struct {
-		FrameTree frameTree `json:"frameTree"`
-	}
-	if err := t.call(ctx, "Page.getResourceTree", nil, &rt); err != nil {
-		return
-	}
-	for _, r := range rt.FrameTree.Resources {
-		if r.Type != "Font" || strings.HasPrefix(r.URL, "data:") {
+	t.mu.Lock()
+	fonts := maps.Clone(t.fonts)
+	t.mu.Unlock()
+	for _, u := range slices.Sorted(maps.Keys(fonts)) {
+		if strings.HasPrefix(u, "data:") {
 			continue
 		}
-		var rc struct {
-			Content       string `json:"content"`
+		var body struct {
+			Body          string `json:"body"`
 			Base64Encoded bool   `json:"base64Encoded"`
 		}
-		if err := t.call(ctx, "Page.getResourceContent", m{"frameId": rt.FrameTree.Frame.ID, "url": r.URL}, &rc); err != nil {
+		if err := t.call(ctx, "Network.getResponseBody", m{"requestId": fonts[u]}, &body); err != nil {
 			continue
 		}
-		data := []byte(rc.Content)
-		if rc.Base64Encoded {
-			data, _ = base64.StdEncoding.DecodeString(rc.Content)
+		data := []byte(body.Body)
+		if body.Base64Encoded {
+			data, _ = base64.StdEncoding.DecodeString(body.Body)
 		}
 		if len(data) > 0 {
-			t.out.Fonts = append(t.out.Fonts, scene.FontFile{Source: r.URL, Data: data})
+			t.out.Fonts = append(t.out.Fonts, scene.FontFile{Source: u, Data: data})
 		}
 	}
 }

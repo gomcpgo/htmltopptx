@@ -292,10 +292,15 @@ func TestWriteEmbedFonts(t *testing.T) {
 		}
 		return path
 	}
+	woff2, err := os.ReadFile("internal/font/testdata/glyphs.woff2") // Test Sans Bold Italic
+	if err != nil {
+		t.Fatal(err)
+	}
 	deck := richDeck()
 	deck.Fonts = []scene.FontFile{
 		{Source: "https://cdn.example/sans-bold.woff", Data: fonttest.WOFF(fonttest.Spec{Family: "Test Sans", Subfamily: "Bold", Bold: true, Weight: 700})},
-		{Source: "https://cdn.example/sans.woff2", Data: append([]byte("wOF2"), make([]byte, 64)...)},
+		{Source: "https://cdn.example/sans-bold-italic.woff2", Data: woff2},
+		{Source: "https://cdn.example/broken.woff2", Data: append([]byte("wOF2"), make([]byte, 64)...)},
 		{Source: "https://cdn.example/unused.woff", Data: fonttest.WOFF(fonttest.Spec{Family: "Unused", Subfamily: "Regular"})},
 	}
 	opts := WriteOptions{EmbedFonts: true, FontFiles: []string{
@@ -319,10 +324,10 @@ func TestWriteEmbedFonts(t *testing.T) {
 	pres := string(p.Parts["ppt/presentation.xml"])
 	if !strings.Contains(pres, `<p:embeddedFontLst><p:embeddedFont><p:font typeface="Test Sans"/><p:regular r:id="`) ||
 		!strings.Contains(pres, ` embedTrueTypeFonts="1"`) ||
-		!strings.Contains(pres, `<p:bold r:id="`) || strings.Contains(pres, "<p:italic") {
+		!strings.Contains(pres, `<p:bold r:id="`) || !strings.Contains(pres, `<p:boldItalic r:id="`) || strings.Contains(pres, "<p:italic") {
 		t.Errorf("embedded font list: %s", pres)
 	}
-	if len(p.Parts["ppt/fonts/font1.fntdata"]) == 0 || len(p.Parts["ppt/fonts/font2.fntdata"]) == 0 {
+	if len(p.Parts["ppt/fonts/font1.fntdata"]) == 0 || len(p.Parts["ppt/fonts/font2.fntdata"]) == 0 || len(p.Parts["ppt/fonts/font3.fntdata"]) == 0 {
 		t.Error("font parts missing")
 	}
 	var msgs []string
@@ -333,7 +338,7 @@ func TestWriteEmbedFonts(t *testing.T) {
 		msgs = append(msgs, w.Message)
 	}
 	all := strings.Join(msgs, "\n")
-	for _, want := range []string{"missing.ttf", "does not permit embedding", `family "Other"`, "WOFF2"} {
+	for _, want := range []string{"missing.ttf", "does not permit embedding", `family "Other"`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("no warning mentioning %q in:\n%s", want, all)
 		}

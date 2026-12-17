@@ -58,7 +58,7 @@ func TestWOFFRoundTrip(t *testing.T) {
 }
 
 func TestUnsupported(t *testing.T) {
-	for magic, format := range map[string]string{"wOF2": "WOFF2", "ttcf": "TrueType collection", "abcd": "unknown"} {
+	for magic, format := range map[string]string{"ttcf": "TrueType collection", "abcd": "unknown"} {
 		_, err := Parse(append([]byte(magic), make([]byte, 64)...))
 		var u *UnsupportedError
 		if !errors.As(err, &u) || u.Format != format {

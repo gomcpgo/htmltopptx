@@ -4,7 +4,6 @@ package htmltopptx
 
 import (
 	"bytes"
-	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -296,15 +295,10 @@ func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, file
 	}
 
 	done := map[string]bool{}
-	var woff2 []string
 	for _, c := range cands {
 		f, err := font.Parse(c.data)
 		if err != nil {
-			var unsupported *font.UnsupportedError
-			switch {
-			case errors.As(err, &unsupported) && unsupported.Format == "WOFF2":
-				woff2 = append(woff2, c.source)
-			case c.explicit:
+			if c.explicit {
 				warn("cannot use font file %s: %v", c.source, err)
 			}
 			continue
@@ -339,11 +333,6 @@ func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, file
 		if pres.AddFont(name, slot, f.EOT()) {
 			done[name] = true
 		}
-	}
-	if len(woff2) > 0 {
-		sort.Strings(woff2)
-		warn("%d WOFF2 font file(s) loaded by the page cannot be embedded (WOFF2 needs a Brotli decoder); "+
-			"supply TTF or WOFF files through FontFiles (first: %s)", len(woff2), woff2[0])
 	}
 	for name := range done {
 		embedded = append(embedded, name)

@@ -104,10 +104,10 @@ type Options struct {
 	// TemplateLayout names the slide layout to use. "" = the blank layout.
 	TemplateLayout string
 	// EmbedFonts embeds the fonts used by the deck when a font file is
-	// available: a web font loaded by the page (TTF, OTF, WOFF) or a file
+	// available: a web font loaded by the page (TTF, OTF, WOFF, WOFF2) or a file
 	// listed in FontFiles.
 	EmbedFonts bool
-	// FontFiles lists TTF, OTF or WOFF files that may be embedded.
+	// FontFiles lists TTF, OTF, WOFF or WOFF2 files that may be embedded.
 	FontFiles []string
 
 	Logger *slog.Logger

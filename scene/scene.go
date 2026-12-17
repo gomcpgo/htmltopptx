@@ -45,7 +45,7 @@ type Media struct {
 	Data []byte `json:"data"`
 }
 
-// FontFile is a raw font file (TTF, OTF or WOFF) captured from a page.
+// FontFile is a raw font file (TTF, OTF, WOFF or WOFF2) captured from a page.
 type FontFile struct {
 	Source string `json:"source"` // URL or path it came from
 	Data   []byte `json:"data"`

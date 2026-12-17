@@ -62,7 +62,7 @@ or http(s):// URLs; their slides are concatenated in order.
   --strict                  fail instead of rasterizing
   --template FILE           .pptx/.potx supplying theme, master and layouts
   --template-layout NAME    layout to use from the template (default: blank)
-  --embed-fonts             embed fonts (web fonts in TTF/OTF/WOFF, --font-file)
+  --embed-fonts             embed fonts (web fonts in TTF/OTF/WOFF/WOFF2, --font-file)
   --font-file FILE          font file that may be embedded (repeatable)
   --title TEXT              document title
   --author TEXT             document author
