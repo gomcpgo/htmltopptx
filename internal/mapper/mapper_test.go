@@ -515,6 +515,42 @@ func TestTable(t *testing.T) {
 	)
 }
 
+// PowerPoint draws the edge two cells share from the upper cell's lnB or the
+// left cell's lnR only, so a line only the lower or right cell has must be
+// written on both.
+func TestTableSharedEdges(t *testing.T) {
+	thin := &scene.BorderSide{Width: 1, Color: black}
+	wide := &scene.BorderSide{Width: 3, Color: red}
+	cell := func(top, right, bottom, left *scene.BorderSide) scene.Cell {
+		return scene.Cell{Borders: [4]*scene.BorderSide{top, right, bottom, left}}
+	}
+	span := cell(thin, nil, nil, nil)
+	span.ColSpan = 2
+	tbl := &scene.Table{Cols: []float64{100, 100}, Rows: []scene.TableRow{
+		{H: 40, Cells: []scene.Cell{cell(nil, nil, nil, nil), cell(nil, nil, thin, wide)}},
+		{H: 40, Cells: []scene.Cell{cell(wide, nil, nil, nil), cell(wide, nil, nil, nil)}},
+		{H: 40, Cells: []scene.Cell{span, {HMerge: true}}},
+	}}
+	got := cellBorders(tbl)
+	check := func(name string, s, want *scene.BorderSide) {
+		if s != want {
+			t.Errorf("%s = %+v, want %+v", name, s, want)
+		}
+	}
+	check("A1 right", got[0][0][1], wide)  // only the right cell's left line
+	check("A1 bottom", got[0][0][2], wide) // only the lower cell's top line
+	check("B1 bottom", got[0][1][2], wide) // the wider line wins
+	check("B2 top", got[1][1][0], wide)
+	check("A2 bottom", got[1][0][2], nil) // the cell below spans two columns
+	check("A3 top", got[2][0][0], thin)
+	if tbl.Rows[0].Cells[0].Borders[1] != nil {
+		t.Error("cellBorders changed the scene")
+	}
+
+	x, _ := render(t, Options{K: 9525}, scene.Node{Kind: scene.KindTable, Box: scene.Rect{W: 200, H: 120}, Table: tbl})
+	want(t, x, `<a:lnR w="28575" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:srgbClr val="FF0000"/></a:solidFill><a:prstDash val="solid"/></a:lnR>`)
+}
+
 func TestOffsetForMismatchedAspect(t *testing.T) {
 	x, _ := render(t, Options{K: 7143.75, OffX: 0, OffY: 857250}, scene.Node{Kind: scene.KindShape, Box: scene.Rect{X: 0, Y: 0, W: 1280, H: 720}, Fill: solidFill(red)})
 	want(t, x, `<a:off x="0" y="857250"/><a:ext cx="9144000" cy="5143500"/>`)
