@@ -1216,10 +1216,11 @@ func (st *slideState) table(b *ooxml.Builder, n *scene.Node) int {
 		b.Empty("a:gridCol", "w", itoa(m.emu(math.Max(0, w))))
 	}
 	b.Raw("</a:tblGrid>")
-	for _, row := range t.Rows {
+	sides := cellBorders(t)
+	for r, row := range t.Rows {
 		b.Open("a:tr", "h", itoa(m.emu(math.Max(0, row.H))))
 		for i := range row.Cells {
-			st.cell(b, &row.Cells[i], op)
+			st.cell(b, &row.Cells[i], sides[r][i], op)
 		}
 		b.Close("a:tr")
 	}
@@ -1227,7 +1228,53 @@ func (st *slideState) table(b *ooxml.Builder, n *scene.Node) int {
 	return 1
 }
 
-func (st *slideState) cell(b *ooxml.Builder, c *scene.Cell, op float64) {
+// drawn reports whether a cell side shows a line.
+func drawn(s *scene.BorderSide) bool { return s != nil && s.Width > 0 && s.Color.A > 0 }
+
+// cellBorders returns each cell's sides (top, right, bottom, left) with every
+// edge two cells share drawn on both. PowerPoint draws such an edge from the
+// upper cell's lnB or the left cell's lnR only, so a line that only the lower
+// or right cell has would be lost. Of two lines the wider wins, and the upper
+// or left one on a tie. Spanned and merged cells are left as they are.
+func cellBorders(t *scene.Table) [][][4]*scene.BorderSide {
+	out := make([][][4]*scene.BorderSide, len(t.Rows))
+	for r, row := range t.Rows {
+		out[r] = make([][4]*scene.BorderSide, len(row.Cells))
+		for c := range row.Cells {
+			out[r][c] = row.Cells[c].Borders
+		}
+	}
+	plain := func(r, c int) bool {
+		if r >= len(t.Rows) || c >= len(t.Rows[r].Cells) {
+			return false
+		}
+		x := &t.Rows[r].Cells[c]
+		return x.ColSpan <= 1 && x.RowSpan <= 1 && !x.HMerge && !x.VMerge
+	}
+	share := func(a, b **scene.BorderSide) {
+		w := *a
+		if drawn(*b) && (!drawn(w) || (*b).Width > w.Width) {
+			w = *b
+		}
+		*a, *b = w, w
+	}
+	for r := range out {
+		for c := range out[r] {
+			if !plain(r, c) {
+				continue
+			}
+			if plain(r, c+1) {
+				share(&out[r][c][1], &out[r][c+1][3])
+			}
+			if plain(r+1, c) {
+				share(&out[r][c][2], &out[r+1][c][0])
+			}
+		}
+	}
+	return out
+}
+
+func (st *slideState) cell(b *ooxml.Builder, c *scene.Cell, sides [4]*scene.BorderSide, op float64) {
 	var attrs []string
 	if c.ColSpan > 1 {
 		attrs = append(attrs, "gridSpan", strconv.Itoa(c.ColSpan))
@@ -1269,8 +1316,8 @@ func (st *slideState) cell(b *ooxml.Builder, c *scene.Cell, op float64) {
 	for _, s := range []struct {
 		tag  string
 		side *scene.BorderSide
-	}{{"a:lnL", c.Borders[3]}, {"a:lnR", c.Borders[1]}, {"a:lnT", c.Borders[0]}, {"a:lnB", c.Borders[2]}} {
-		if s.side == nil || s.side.Width <= 0 || s.side.Color.A <= 0 {
+	}{{"a:lnL", sides[3]}, {"a:lnR", sides[1]}, {"a:lnT", sides[0]}, {"a:lnB", sides[2]}} {
+		if !drawn(s.side) {
 			b.Open(s.tag, "w", "0").Raw("<a:noFill/>").Close(s.tag)
 			continue
 		}
