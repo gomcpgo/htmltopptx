@@ -1469,7 +1469,20 @@
         if (r.top < top) { top = r.top; first = r; }
         if (r.bottom > bottom) { bottom = r.bottom; last = r; }
       }
-      res.lineCount = countLines(rects);
+      // An inline box (equation, icon, badge) counts as its own box: text
+      // inside it that hangs out of it is not a line of this paragraph.
+      let lineRects = rects;
+      if (st.atomics.length) {
+        const key = (r) => [r.left, r.top, r.width, r.height].join();
+        const inner = new Set();
+        for (const a of st.atomics) {
+          R.selectNodeContents(a);
+          for (const r of R.getClientRects()) inner.add(key(r));
+        }
+        lineRects = rects.filter((r) => !inner.has(key(r)));
+        for (const a of st.atomics) lineRects.push(...a.getClientRects());
+      }
+      res.lineCount = countLines(lineRects);
       if (tall && res.lineCount <= 1 && !st.runs.some((r) => r.break)) {
         // One line whose box Chrome grew to fit a larger run (a big quote
         // mark, an icon glyph): PowerPoint's exact spacing does not grow, so

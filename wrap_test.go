@@ -83,3 +83,27 @@ func TestWrapFixture(t *testing.T) {
 		t.Errorf("#w-tight: text box is %.0f EMU wide, want Chrome's %.0f", cx, w)
 	}
 }
+
+// An inline box whose content hangs down into the next line (as MathJax
+// equations do) must not merge the two lines into one.
+func TestWrapInlineBoxSpill(t *testing.T) {
+	src := HTML([]byte(`<body style="margin:0"><div class="slide" style="width:1280px;height:720px;padding:40px">
+<p id="spill" style="font:20px/30px Arial;width:300px;margin:0">One <span style="display:inline-block;vertical-align:top;width:20px;height:20px;background:#ccc"><i style="display:block;padding-top:30px;font-size:80px;line-height:20px">x</i></span> two three four five six seven eight</p>
+</div></body>`), "")
+	deck, _, err := shared(t).Extract(context.Background(), []Source{src})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var body *scene.TextBody
+	allNodes(deck.Slides[0].Nodes, func(n *scene.Node) {
+		if n.Name == "spill" && n.Text != nil {
+			body = n.Text
+		}
+	})
+	if body == nil {
+		t.Fatal("no text named spill")
+	}
+	if body.SingleLine || len(body.Paras[0].Lines) != 2 {
+		t.Errorf("singleLine = %v, lines %q, want two lines", body.SingleLine, body.Paras[0].Lines)
+	}
+}
