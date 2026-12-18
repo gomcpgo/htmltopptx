@@ -86,11 +86,21 @@ Chrome keeps its sandbox and runs with a fresh temporary profile. For HTML you d
 
 ## Status
 
-Early. Package validity has been checked, and output was compared with Chrome using the macOS previewer.
+v0.1.0 is the first release. The API may still change before v1.
 
-As [reported in #25](https://github.com/gomcpgo/htmltopptx/issues/25), all fixtures opened without repair in PowerPoint 365 for Windows. Text placement, bullets, raster images, and fonts were compared with Chrome. The Go module also built and passed its tests on Windows.
+The output has been checked in PowerPoint 365 for Windows, where text placement was also calibrated. Every test fixture opens without repair. Text, bullets, tables, shapes, rasterized elements and embedded fonts (WOFF2 web fonts included) were compared with Chrome, on the fixtures and on a set of real decks: generated HTML slides and reveal.js presentations. The tests pass on Windows and macOS, and the module builds on Linux.
 
-PowerPoint for Mac, Keynote, and Google Slides have not yet been checked.
+Not checked yet: PowerPoint for Mac, Keynote and Google Slides ([#21](https://github.com/gomcpgo/htmltopptx/issues/21)).
+
+Known limits:
+
+- PowerPoint for Windows draws emoji in black and white (`W_EMOJI`).
+- Variable web fonts, and web fonts split into `unicode-range` subsets, are not always embedded ([#62](https://github.com/gomcpgo/htmltopptx/issues/62), [#63](https://github.com/gomcpgo/htmltopptx/issues/63)).
+- Text drawn with the only, bold, face of a web font is written as regular ([#66](https://github.com/gomcpgo/htmltopptx/issues/66)).
+- Small caps are slightly narrower in PowerPoint ([#42](https://github.com/gomcpgo/htmltopptx/issues/42)).
+- `inset`, `outset`, `groove` and `ridge` borders are drawn as one solid line ([#40](https://github.com/gomcpgo/htmltopptx/issues/40)).
+- Some gradient text falls back to one color ([#38](https://github.com/gomcpgo/htmltopptx/issues/38)).
+- Edge cases of opacity, blend modes and shadows on pseudo-elements ([#36](https://github.com/gomcpgo/htmltopptx/issues/36), [#37](https://github.com/gomcpgo/htmltopptx/issues/37), [#39](https://github.com/gomcpgo/htmltopptx/issues/39)).
 
 ## Development
 
