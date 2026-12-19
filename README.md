@@ -96,7 +96,6 @@ Known limits:
 
 - PowerPoint for Windows draws emoji in black and white (`W_EMOJI`).
 - Variable web fonts, and web fonts split into `unicode-range` subsets, are not always embedded ([#62](https://github.com/gomcpgo/htmltopptx/issues/62), [#63](https://github.com/gomcpgo/htmltopptx/issues/63)).
-- Text drawn with the only, bold, face of a web font is written as regular ([#66](https://github.com/gomcpgo/htmltopptx/issues/66)).
 - Small caps are slightly narrower in PowerPoint ([#42](https://github.com/gomcpgo/htmltopptx/issues/42)).
 - `inset`, `outset`, `groove` and `ridge` borders are drawn as one solid line ([#40](https://github.com/gomcpgo/htmltopptx/issues/40)).
 - Some gradient text falls back to one color ([#38](https://github.com/gomcpgo/htmltopptx/issues/38)).

@@ -275,6 +275,12 @@ func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, file
 	for _, t := range used {
 		want[strings.ToLower(t.Name)] = t.Name
 	}
+	type filled struct {
+		data     []byte
+		explicit bool
+	}
+	slots := map[string]filled{} // typeface + "|" + slot
+	variable := map[string]int{} // typeface -> default weight of an embedded variable font
 
 	type candidate struct {
 		source   string
@@ -330,8 +336,29 @@ func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, file
 		case f.Italic:
 			slot = ooxml.SlotItalic
 		}
+		key := name + "|" + slot
 		if pres.AddFont(name, slot, f.EOT()) {
 			done[name] = true
+			slots[key] = filled{c.data, c.explicit}
+			if f.Variable {
+				variable[name] = f.Weight
+			}
+		} else if prev := slots[key]; !c.explicit && !prev.explicit && !bytes.Equal(prev.data, c.data) {
+			// Font services split a family into unicode-range subsets
+			// that share its names; only one file fits a slot.
+			warn("font %q: %s holds more of the %s face but was not embedded, so its characters fall back to another font", name, c.source, slot)
+		}
+	}
+	for _, t := range used {
+		w, ok := variable[t.Name]
+		if !ok {
+			continue
+		}
+		has := func(s string) bool { _, ok := slots[t.Name+"|"+s]; return ok }
+		bold := has(ooxml.SlotBold) || has(ooxml.SlotBoldItalic)
+		regular := has(ooxml.SlotRegular) || has(ooxml.SlotItalic)
+		if (t.Bold || t.BoldItalic) && !bold || (t.Regular || t.Italic) && !regular {
+			warn("font %q is a variable font: PowerPoint draws only its default instance (weight %d), at every weight", t.Name, w)
 		}
 	}
 	for name := range done {

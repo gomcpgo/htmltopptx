@@ -36,6 +36,7 @@ type Font struct {
 	Weight     int    // OS/2 usWeightClass
 	FsType     uint16 // OS/2 embedding permissions
 	CFF        bool   // PostScript outlines (OTTO)
+	Variable   bool   // has an fvar table: a variable font
 	Data       []byte // the font as an sfnt (TTF/OTF) file
 
 	panose        [10]byte
@@ -107,6 +108,7 @@ func parseSfnt(data []byte) (*Font, error) {
 	}
 	f := &Font{Data: data, Weight: 400}
 	_, f.CFF = tabs["CFF "]
+	_, f.Variable = tabs["fvar"]
 	if _, ok := tabs["CFF2"]; ok {
 		f.CFF = true
 	}
