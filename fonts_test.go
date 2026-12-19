@@ -5,6 +5,8 @@ package htmltopptx
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
+	"os"
 	"runtime"
 	"strings"
 	"testing"
@@ -74,6 +76,49 @@ func TestFontsFixture(t *testing.T) {
 	for _, w := range res.Warnings {
 		if w.Code == "W_FONT_WEIGHT" {
 			t.Errorf("unexpected warning: %s", w.Message)
+		}
+	}
+}
+
+// TestWebFontDrawnWeight checks that a web font run carries the weight of
+// the face Chrome drew, when the page loaded only some weights.
+func TestWebFontDrawnWeight(t *testing.T) {
+	woff2, err := os.ReadFile("internal/font/testdata/glyphs.woff2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src := "url(data:font/woff2;base64," + base64.StdEncoding.EncodeToString(woff2) + ") format(\"woff2\")"
+	html := `<style>
+@font-face { font-family: "Brand"; font-weight: 700; src: ` + src + ` }
+@font-face { font-family: "Plain"; font-weight: 400; src: ` + src + ` }
+@font-face { font-family: "Range"; font-weight: 100 900; src: ` + src + ` }
+</style><body style="margin:0">
+<h3 id="only-bold" style="font: normal 32px Brand">ABC</h3>
+<p id="light" style="font: 300 32px Brand">ABC</p>
+<p id="synthetic" style="font: 700 32px Plain">ABC</p>
+<p id="range" style="font: 300 32px Range">ABC</p>
+</body>`
+	deck, _, err := shared(t).Extract(context.Background(), []Source{HTML([]byte(html), "")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		name   string
+		weight int
+	}{
+		{"only-bold", 700}, // the only face, drawn for normal text
+		{"light", 700},     // no lighter face: the nearest above
+		{"synthetic", 700}, // Chrome makes the regular face bold
+		{"range", 300},     // a variable face covers the weight
+	} {
+		n := nodeNamed(&deck.Slides[0], c.name, scene.KindText)
+		if n == nil {
+			t.Errorf("%s: no text node", c.name)
+			continue
+		}
+		r := n.Text.Paras[0].Runs[0]
+		if !r.WebFont || r.Weight != c.weight || r.Bold != (c.weight >= 600) {
+			t.Errorf("%s: run family %q web %v weight %d bold %v, want weight %d", c.name, r.Family, r.WebFont, r.Weight, r.Bold, c.weight)
 		}
 	}
 }

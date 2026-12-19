@@ -354,6 +354,50 @@ func TestWriteEmbedFonts(t *testing.T) {
 	}
 }
 
+// TestWriteEmbedFontLimits checks the warnings for fonts that embed only
+// in part: a variable font used at another weight than its default
+// instance, and a second unicode-range subset of a face.
+func TestWriteEmbedFontLimits(t *testing.T) {
+	run := func(family string, w int) scene.Run {
+		return scene.Run{Text: family, Family: family, SizePx: 20, Weight: w, Bold: w >= 600, Color: scene.RGBA{A: 1}}
+	}
+	text := func(id string, runs ...scene.Run) scene.Node {
+		return scene.Node{ID: id, Name: id, Kind: scene.KindText, Box: scene.Rect{X: 80, Y: 80, W: 600, H: 40}, Opacity: 1,
+			Text: &scene.TextBody{Wrap: true, Paras: []scene.Para{{LineHeightPx: 28, AscentPx: 19, DescentPx: 5, Runs: runs}}}}
+	}
+	deck := &scene.Deck{Width: 1280, Height: 720, Slides: []scene.Slide{{Nodes: []scene.Node{
+		text("t1", run("Var Sans", 400), run("Var Sans", 700)),
+		text("t2", run("Var Text", 400)),
+		text("t3", run("Split Sans", 400)),
+	}}}}
+	latin := fonttest.WOFF(fonttest.Spec{Family: "Split Sans", Subfamily: "Regular"})
+	deck.Fonts = []scene.FontFile{
+		{Source: "https://cdn.example/var.woff", Data: fonttest.WOFF(fonttest.Spec{Family: "Var Sans", Subfamily: "Regular", Variable: true})},
+		{Source: "https://cdn.example/var-text.woff", Data: fonttest.WOFF(fonttest.Spec{Family: "Var Text", Subfamily: "Regular", Variable: true})},
+		{Source: "https://cdn.example/split-latin.woff", Data: latin},
+		{Source: "https://cdn.example/split-latin-again.woff", Data: latin},
+		{Source: "https://cdn.example/split-cyrillic.woff", Data: fonttest.WOFF(fonttest.Spec{Family: "Split Sans", Subfamily: "Regular", Weight: 401})},
+	}
+	warnings, embedded, err := writeDeck(deck, &bytes.Buffer{}, WriteOptions{EmbedFonts: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(embedded, ",") != "Split Sans,Var Sans,Var Text" {
+		t.Errorf("embedded = %v", embedded)
+	}
+	var msgs []string
+	for _, w := range warnings {
+		msgs = append(msgs, w.Code+": "+w.Message)
+	}
+	want := []string{
+		`W_FONT_EMBED: font "Split Sans": https://cdn.example/split-cyrillic.woff holds more of the regular face but was not embedded, so its characters fall back to another font`,
+		`W_FONT_EMBED: font "Var Sans" is a variable font: PowerPoint draws only its default instance (weight 400), at every weight`,
+	}
+	if got := strings.Join(msgs, "\n"); got != strings.Join(want, "\n") {
+		t.Errorf("warnings:\n%s\nwant:\n%s", got, strings.Join(want, "\n"))
+	}
+}
+
 // TestWriteSample writes the rich deck to $HTMLTOPPTX_SAMPLE for manual
 // inspection (e.g. with QuickLook or PowerPoint).
 func TestWriteSample(t *testing.T) {
