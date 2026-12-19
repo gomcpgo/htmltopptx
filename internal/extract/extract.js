@@ -571,94 +571,146 @@
   const WHITE = { r: 255, g: 255, b: 255, a: 1 };
   const CLEAR = { r: 0, g: 0, b: 0, a: 0 };
 
-  // layersOf lists el and its ancestors up to the slide root, innermost
-  // first: each one's background colour, whether it has a background image
-  // (something that is not a plain colour), and its own opacity. Elements
-  // stacked behind el that are not its ancestors are not seen.
-  function layersOf(el) {
+  // layersOf lists what Chrome paints under el's content at viewport point
+  // pt, from el's own background down to the slide root, as steps for
+  // seenColour: { bg, img } for a background (img: something that is not a
+  // plain colour) and { op } where an opacity group ends. The layers come
+  // from hit-testing, so positioned siblings behind el count. A sibling
+  // layer is faded by its own opacity; two layers inside one faded sibling
+  // cannot be composited one at a time and give an img step. Without a
+  // point, or when el is not hit there, only el and its ancestors are used.
+  function layersOf(el, pt) {
     const root = H.state.roots[G.i];
-    const out = [];
+    const anc = [];
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
-      const cs = getComputedStyle(e);
-      const top = e === root || e === document.documentElement;
-      const clip = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
-      out.push({
-        bg: clip ? CLEAR : parseColor(cs.backgroundColor),
-        img: !clip && cs.backgroundImage !== 'none',
-        op: top ? 1 : +cs.opacity,
-      });
-      if (top) break;
+      anc.push(e);
+      if (e === root || e === document.documentElement) break;
     }
-    return out;
+    let list = anc;
+    if (pt) {
+      const s = H.stackAt(pt.x, pt.y);
+      const i = s.indexOf(el);
+      if (i >= 0 && s.includes(root)) list = s.slice(i, s.indexOf(root) + 1).filter((e) => root.contains(e));
+    }
+    const steps = [], faded = [];
+    let k = 0;
+    const close = (e) => {
+      for (; k < anc.length && !(e && anc[k].contains(e)); k++) {
+        const top = anc[k] === root || anc[k] === document.documentElement;
+        steps.push({ op: top ? 1 : +getComputedStyle(anc[k]).opacity });
+      }
+    };
+    for (const e of list) {
+      close(e);
+      const cs = getComputedStyle(e);
+      const clip = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+      let bg = clip ? CLEAR : parseColor(cs.backgroundColor);
+      let img = !clip && (cs.backgroundImage !== 'none' || e.localName === 'img' || RASTER_TAGS.has(e.localName) ||
+        e.namespaceURI !== 'http://www.w3.org/1999/xhtml');
+      if (anc[k] !== e) {
+        if (faded.some((g) => g.contains(e))) img = true;
+        let f = 1, top = null;
+        for (let a = e; a && !a.contains(el); a = a.parentElement) {
+          const o = +getComputedStyle(a).opacity;
+          if (o < 1) { f *= o; top = a; }
+        }
+        if (top) { faded.push(top); bg = { ...bg, a: bg.a * f }; }
+      }
+      steps.push({ bg, img });
+    }
+    close(null);
+    return steps;
   }
 
+  // shadowFill handles a box shadow on a box without a fill: PowerPoint
+  // casts no box shadow from a shape without a fill (it shadows the text
+  // and the outline instead). The box is filled with the colour of the
+  // layers behind it when that is a plain colour; otherwise its decoration
+  // is captured as a picture.
+  function shadowFill(d, op, layers) {
+    const behind = op >= 0.999 ? seenColour(CLEAR, layers) : null;
+    if (behind) d.fill = { kind: 'solid', color: behind };
+    else d.raster = 'box-shadow on a box without a background';
+  }
+
+  // contentIn reports whether a child element or text of el overlaps the
+  // viewport rect r.
+  function contentIn(el, r) {
+    const hit = (q) => q.width > 0 && q.height > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top;
+    const range = document.createRange();
+    for (const n of el.childNodes) {
+      if (n.nodeType === 1 && hit(n.getBoundingClientRect())) return true;
+      if (n.nodeType !== 3 || !n.data.trim()) continue;
+      range.selectNodeContents(n);
+      for (const q of range.getClientRects()) if (hit(q)) return true;
+    }
+    return false;
+  }
+
+  const mid = (r) => ({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 });
+
   // seenColour returns what Chrome shows for colour c painted above the
-  // innermost layer's background: c over each background in turn, each
-  // element's opacity applied to everything inside it, and the page's white
-  // canvas at the end. null when a background image would show through.
+  // layers (layersOf): c over each background in turn, each opacity group's
+  // opacity applied to everything inside it, and the page's white canvas at
+  // the end. null when something that is not a plain colour would show
+  // through.
   function seenColour(c, layers) {
     let x = c;
     for (const l of layers) {
+      if (l.op !== undefined) {
+        if (l.op < 1) x = { r: x.r, g: x.g, b: x.b, a: x.a * l.op };
+        continue;
+      }
       if (x.a < 0.999) {
         if (l.img) return null;
         x = over(x, l.bg);
       }
-      if (l.op < 1) x = { r: x.r, g: x.g, b: x.b, a: x.a * l.op };
     }
     return x.a < 0.999 ? over(x, WHITE) : x;
   }
 
-  // flattenOpacity fixes text inside an element with opacity that is drawn
-  // over a background within the same element (#20). Chrome paints the text
-  // over that background and then fades the two together; PowerPoint fades
-  // the text and the background separately, so the background shows through
-  // the text. When everything behind is a plain colour, the text gets the
-  // colour Chrome shows, fully opaque, and the caller draws it as its own
-  // node at opacity 1. Returns true when it did that; warns when it cannot.
-  const flatNodes = new WeakSet();
-  function flattenOpacity(el, paras, op) {
-    if (!(op < 0.999)) return false;
-    const layers = layersOf(el);
-    let filled = false, mixed = false;
-    for (const l of layers) {
-      filled = filled || l.bg.a > 0.003 || l.img;
-      if (l.op < 1 && filled) { mixed = true; break; }
-    }
-    if (!mixed) return false;
-    const colours = [];
+  // recolour replaces every colour in the paragraphs' text (runs, highlights,
+  // gradient stops, bullets) with f(colour), on copies, and fades text
+  // shadows by op.
+  function recolour(paras, f, op) {
     for (const p of paras) {
-      if (p.bullet && p.bullet.color) colours.push(p.bullet.color);
+      if (p.bullet && p.bullet.color) p.bullet = { ...p.bullet, color: f(p.bullet.color) };
       for (const r of p.runs) {
         if (r.break) continue;
-        colours.push(r.color);
-        if (r.highlight) colours.push(r.highlight);
-        if (r.fill) for (const s of r.fill.stops) colours.push(s.color);
-      }
-    }
-    const seen = colours.map((c) => seenColour(c, layers));
-    if (seen.some((c) => !c)) {
-      warn('W_GROUP_OPACITY', el, 'opacity is applied to the text and to the background under it separately');
-      return false;
-    }
-    let i = 0;
-    const next = (c) => { const s = seen[i++]; c.r = s.r; c.g = s.g; c.b = s.b; c.a = 1; };
-    for (const p of paras) {
-      if (p.bullet && p.bullet.color) {
-        p.bullet.color = { ...p.bullet.color };
-        next(p.bullet.color);
-      }
-      for (const r of p.runs) {
-        if (r.break) continue;
-        r.color = { ...r.color };
-        next(r.color);
-        if (r.highlight) { r.highlight = { ...r.highlight }; next(r.highlight); }
-        if (r.fill) {
-          r.fill = { ...r.fill, stops: r.fill.stops.map((s) => ({ pos: s.pos, color: { ...s.color } })) };
-          for (const s of r.fill.stops) next(s.color);
-        }
+        r.color = f(r.color);
+        if (r.highlight) r.highlight = f(r.highlight);
+        if (r.fill) r.fill = { ...r.fill, stops: r.fill.stops.map((s) => ({ pos: s.pos, color: f(s.color) })) };
         if (r.shadow) r.shadow = { ...r.shadow, color: { ...r.shadow.color, a: r.shadow.color.a * op } };
       }
     }
+  }
+
+  // flattenOpacity fixes text inside an element with opacity that is drawn
+  // over a background within the same opacity group (#20). Chrome paints
+  // the text over that background and then fades the two together;
+  // PowerPoint fades the text and the background separately, so the
+  // background shows through the text. When everything behind is a plain
+  // colour, the text gets the colour Chrome shows, fully opaque, and the
+  // caller draws it at opacity 1. pt is a viewport point on the text; pre
+  // lists layers above el's own background (a pseudo-element's). Returns
+  // true when it did that; warns when it cannot.
+  const flatNodes = new WeakSet();
+  function flattenOpacity(el, paras, op, pt, pre) {
+    if (!(op < 0.999)) return false;
+    const layers = (pre || []).concat(layersOf(el, pt));
+    let filled = false, mixed = false;
+    for (const l of layers) {
+      if (l.op === undefined) filled = filled || l.bg.a > 0.003 || l.img;
+      else if (l.op < 1 && filled) { mixed = true; break; }
+    }
+    if (!mixed) return false;
+    const colours = [];
+    recolour(paras.map((p) => ({ ...p, runs: p.runs.map((r) => ({ ...r })) })), (c) => { colours.push(c); return c; }, op);
+    if (colours.some((c) => !seenColour(c, layers))) {
+      warn('W_GROUP_OPACITY', el, 'opacity is applied to the text and to the background under it separately');
+      return false;
+    }
+    recolour(paras, (c) => ({ ...seenColour(c, layers), a: 1 }), op);
     return true;
   }
 
@@ -1708,7 +1760,7 @@
     const node = baseNode(el, 'text', { x: box.x, y: Y(v.top), w: box.w, h: (v.bottom - v.top) * G.s }, ctx, '-t');
     node.text = { insets: [0, 0, 0, 0], anchor: 't', wrap: !/^(nowrap|pre)$/.test(cs.whiteSpace), singleLine: false, paras: st.out.map((o) => o.para) };
     if (st.out.length === 1 && st.lineCount <= 1) node.text.singleLine = true;
-    if (flattenOpacity(el, node.text.paras, ctx.opacity)) {
+    if (flattenOpacity(el, node.text.paras, ctx.opacity, { x: (er.left + er.right) / 2, y: (v.top + v.bottom) / 2 })) {
       node.opacity = 1;
       flatNodes.add(node);
     }
@@ -1753,7 +1805,7 @@
     if (!v) return null;
     const node = baseNode(el, 'text', { x: box.x + insets[0], y: Y(v.top), w: Math.max(1, box.w - insets[0] - insets[2]), h: (v.bottom - v.top) * G.s }, ctx, '-t');
     node.text = { insets: [0, 0, 0, 0], anchor: 't', wrap: wraps, singleLine: false, paras: st.out.map((o) => o.para) };
-    if (flattenOpacity(el, node.text.paras, ctx.opacity)) {
+    if (flattenOpacity(el, node.text.paras, ctx.opacity, { x: (er.left + er.right) / 2, y: (v.top + v.bottom) / 2 })) {
       node.opacity = 1;
       flatNodes.add(node);
     }
@@ -1823,8 +1875,8 @@
     fillGaps(ys, ys[0], ys[ys.length - 1] === null ? tr0.bottom : ys[ys.length - 1]);
 
     const collapse = cs.borderCollapse === 'collapse';
-    let lost = false;
-    const rows = [];
+    let lost = false, own = false;
+    const rows = [], faded = [];
     for (let r = 0; r < trs.length; r++) {
       const cells = [];
       for (let c = 0; c < ncols; c++) {
@@ -1860,6 +1912,15 @@
           singleLine: false,
           paras: st.out.map((o) => o.para),
         };
+        // The table is one node with one opacity. Text faded together with
+        // the cell background under it gets the colour Chrome shows
+        // (flattenOpacity); then, as with cells with their own opacity, the
+        // table is drawn at opacity 1 and every cell carries its own.
+        let cop = 1;
+        for (const src of [g.td, g.tr, g.tr.parentElement]) if (src && src !== el) cop *= +getComputedStyle(src).opacity;
+        const flat = flattenOpacity(g.td, cell.text.paras, ctx.opacity * cop, mid(g.td.getBoundingClientRect()));
+        own = own || flat || cop < 1;
+        faded.push({ cell, f: ctx.opacity * cop, flat });
         cells.push(cell);
       }
       rows.push({ h: (ys[r + 1] - ys[r]) * G.s, cells });
@@ -1868,7 +1929,15 @@
     const cols = [];
     for (let c = 0; c < ncols; c++) cols.push((xs[c + 1] - xs[c]) * G.s);
     const tb = { x: X(xs[0]), y: Y(ys[0]), w: (xs[ncols] - xs[0]) * G.s, h: (ys[trs.length] - ys[0]) * G.s };
-    const node = baseNode(el, 'table', tb, ctx, '');
+    if (own) {
+      for (const { cell, f, flat } of faded) {
+        const fade = (c) => ({ ...c, a: c.a * f });
+        if (cell.fill) cell.fill = { kind: 'solid', color: fade(cell.fill.color) };
+        cell.borders = cell.borders.map((b) => b && { ...b, color: fade(b.color) });
+        if (!flat) recolour(cell.text.paras, fade, f);
+      }
+    }
+    const node = baseNode(el, 'table', tb, own ? { opacity: 1 } : ctx, '');
     node.rotate = 0;
     node.table = { cols, rows };
     return node;
@@ -2139,6 +2208,12 @@
     const box = quadBox(q);
     if (box.w < 0.25 && box.h < 0.25) return [];
     const d = decoration(el, pcs, box, L);
+    if (d.shadow && !d.fill && !d.raster) {
+      // A fill would hide the host's content under the box: then only the
+      // decoration is captured, clear inside.
+      if (contentIn(el, aabb)) d.raster = 'box-shadow on a box without a background';
+      else shadowFill(d, op, layersOf(el, mid(aabb)));
+    }
     const out = [];
     let node = null;
     if (d.raster) {
@@ -2159,7 +2234,14 @@
         const para = paraProps(pcs, L);
         delete para._normal;
         para.runs = st.runs;
-        if (!node) node = baseNode(el, 'text', box, pctx, '-p' + which[0]);
+        // Text faded together with the pseudo-element's or the host's
+        // background gets its own opaque node (flattenOpacity).
+        const own = [{ bg: d.fill && d.fill.kind === 'solid' ? d.fill.color : CLEAR, img: !!d.fill && d.fill.kind !== 'solid' }, { op: +pcs.opacity }];
+        if (flattenOpacity(el, [para], op, mid(aabb), own)) {
+          if (node) out.push(unit(node, z));
+          node = baseNode(el, 'text', box, { opacity: 1 }, '-p' + which[0] + 't');
+          flatNodes.add(node);
+        } else if (!node) node = baseNode(el, 'text', box, pctx, '-p' + which[0]);
         const flexy = /flex|grid/.test(pcs.display);
         node.text = {
           insets: [(px(pcs.paddingLeft) + px(pcs.borderLeftWidth)) * L, (px(pcs.paddingTop) + px(pcs.borderTopWidth)) * L, (px(pcs.paddingRight) + px(pcs.borderRightWidth)) * L, (px(pcs.paddingBottom) + px(pcs.borderBottomWidth)) * L],
@@ -2333,15 +2415,7 @@
       const d = decoration(el, cs, box, L, { skipFill: isRoot || G.skipFill === el, native: tag === 'button' && nativeButton(el, cs) });
       if (isRoot) { d.visible = false; d.raster = ''; } // the root's fill is the slide background
       else if (glass) d.raster = 'backdrop-filter';
-      else if (d.shadow && !d.fill && !d.raster) {
-        // PowerPoint casts no box shadow from a shape without a fill (it
-        // shadows the text and the outline instead). Fill the box with the
-        // colour behind it when that is a plain colour; otherwise capture
-        // the decoration as a picture.
-        const behind = nctx.opacity >= 0.999 ? seenColour(CLEAR, layersOf(el).slice(1)) : null;
-        if (behind) d.fill = { kind: 'solid', color: behind };
-        else d.raster = 'box-shadow on a box without a background';
-      }
+      else if (d.shadow && !d.fill && !d.raster) shadowFill(d, nctx.opacity, layersOf(el, mid(el.getBoundingClientRect())).slice(1));
       if (d.raster) {
         const n = rasterNode(el, glass ? 'under-deco' : 'deco', d.raster, 'W_RASTER_DECORATION', nctx, null, shadowPad(cs, L), '-d');
         if (n) { n.opacity = 1; own.push(n); }
@@ -2423,7 +2497,7 @@
         const body = { insets: [0, 0, 0, 0], anchor: 't', wrap: wraps, singleLine: single, paras: [para] };
         // Text faded together with a background under it gets its own
         // opaque node (flattenOpacity).
-        const flat = flattenOpacity(el, body.paras, nctx.opacity);
+        const flat = flattenOpacity(el, body.paras, nctx.opacity, mid(res.rect || el.getBoundingClientRect()));
         const fade = (n) => { if (flat) { n.opacity = 1; flatNodes.add(n); } return n; };
         let node;
         if (merged) {

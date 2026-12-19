@@ -42,6 +42,18 @@
    "slide": 3,
    "element": "button#btn-none",
    "message": "border-style outset is drawn as a solid line"
+  },
+  {
+   "code": "W_RASTER_DECORATION",
+   "slide": 4,
+   "element": "div#sh-pseudo-over",
+   "message": "rasterized: box-shadow on a box without a background"
+  },
+  {
+   "code": "W_RASTER_EFFECT",
+   "slide": 4,
+   "element": "div#z-blend",
+   "message": "rasterized with what is behind it: mix-blend-mode"
   }
  ],
  "scene": {
@@ -51,6 +63,12 @@
     "type": "png"
    },
    "m2": {
+    "type": "png"
+   },
+   "m3": {
+    "type": "png"
+   },
+   "m4": {
     "type": "png"
    }
   },
@@ -1264,7 +1282,7 @@
            0,
            0
           ],
-          "rasterId": "e1:deco",
+          "rasterId": "e4:deco",
           "rasterReason": "box-shadow on a box without a background"
          },
          {
@@ -1865,7 +1883,7 @@
          0,
          0
         ],
-        "rasterId": "e2:under",
+        "rasterId": "e5:under",
         "rasterReason": "mix-blend-mode"
        },
        {
@@ -1897,6 +1915,785 @@
        }
       ],
       "id": "s3-e5a8c8e9-g",
+      "kind": "group",
+      "name": "div",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "source": "testdata\\fixtures\\effects.html"
+   },
+   {
+    "background": {
+     "color": {
+      "a": 1,
+      "b": 255,
+      "g": 255,
+      "r": 255
+     },
+     "kind": "solid"
+    },
+    "nodes": [
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 40,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 40,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 242,
+          "r": 224
+         },
+         "kind": "solid"
+        },
+        "id": "s4-66ca008e",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 52,
+         "y": 52
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 17,
+          "g": 17,
+          "r": 17
+         },
+         "kind": "solid"
+        },
+        "id": "s4-831373e6",
+        "kind": "shape",
+        "name": "div",
+        "opacity": 0.5,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 41,
+         "w": 200,
+         "x": 52,
+         "y": 52
+        },
+        "id": "s4-ece23054-t",
+        "kind": "text",
+        "name": "op-sibling",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "text": {
+         "anchor": "t",
+         "insets": [
+          10,
+          10,
+          10,
+          10
+         ],
+         "paras": [
+          {
+           "align": "l",
+           "ascentPx": 16,
+           "descentPx": 4,
+           "lineHeightPx": 21,
+           "room": {
+            "shrinkPx": 84.953
+           },
+           "runs": [
+            {
+             "color": {
+              "a": 1,
+              "b": 255,
+              "g": 249,
+              "r": 240
+             },
+             "family": "Arial",
+             "sizePx": 18,
+             "text": "sibling layer",
+             "weight": 400
+            }
+           ]
+          }
+         ],
+         "singleLine": true,
+         "wrap": true
+        }
+       }
+      ],
+      "id": "s4-66ca008e-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 340,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 340,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 242,
+          "r": 224
+         },
+         "kind": "solid"
+        },
+        "id": "s4-65c9fefb",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 41,
+         "w": 97.063,
+         "x": 352,
+         "y": 52
+        },
+        "id": "s4-79ef8c7d",
+        "kind": "table",
+        "name": "op-table",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "table": {
+         "cols": [
+          97.063
+         ],
+         "rows": [
+          {
+           "cells": [
+            {
+             "borders": [
+              null,
+              null,
+              null,
+              null
+             ],
+             "fill": {
+              "color": {
+               "a": 0.5,
+               "b": 17,
+               "g": 17,
+               "r": 17
+              },
+              "kind": "solid"
+             },
+             "text": {
+              "anchor": "ctr",
+              "insets": [
+               10,
+               10,
+               10,
+               10
+              ],
+              "paras": [
+               {
+                "align": "l",
+                "ascentPx": 16,
+                "descentPx": 4,
+                "lineHeightPx": 21,
+                "room": {
+                 "shrinkPx": 0
+                },
+                "runs": [
+                 {
+                  "color": {
+                   "a": 1,
+                   "b": 255,
+                   "g": 249,
+                   "r": 240
+                  },
+                  "family": "Arial",
+                  "sizePx": 18,
+                  "text": "faded cell",
+                  "weight": 400
+                 }
+                ]
+               }
+              ],
+              "singleLine": false,
+              "wrap": true
+             }
+            }
+           ],
+           "h": 41
+          }
+         ]
+        }
+       }
+      ],
+      "id": "s4-65c9fefb-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 640,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 640,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 254,
+          "g": 242,
+          "r": 224
+         },
+         "kind": "solid"
+        },
+        "id": "s4-64c9fd68",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 90,
+         "w": 200,
+         "x": 652,
+         "y": 52
+        },
+        "children": [
+         {
+          "box": {
+           "h": 90,
+           "w": 200,
+           "x": 652,
+           "y": 52
+          },
+          "fill": {
+           "color": {
+            "a": 1,
+            "b": 17,
+            "g": 17,
+            "r": 17
+           },
+           "kind": "solid"
+          },
+          "id": "s4-056966c5",
+          "kind": "shape",
+          "name": "op-pseudo",
+          "opacity": 0.5,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "box": {
+           "h": 21,
+           "w": 93.078,
+           "x": 662,
+           "y": 62
+          },
+          "id": "s4-056966c5-pbt",
+          "kind": "text",
+          "name": "op-pseudo-pbt",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 16,
+             "descentPx": 4,
+             "lineHeightPx": 21,
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 255,
+                "g": 249,
+                "r": 240
+               },
+               "family": "Arial",
+               "sizePx": 18,
+               "text": "pseudo text",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": false
+          }
+         }
+        ],
+        "id": "s4-056966c5-g",
+        "kind": "group",
+        "name": "op-pseudo",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s4-64c9fd68-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 150,
+       "w": 260,
+       "x": 940,
+       "y": 40
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 940,
+         "y": 40
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 199,
+          "g": 243,
+          "r": 254
+         },
+         "kind": "solid"
+        },
+        "id": "s4-6bca086d",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "border": {
+         "color": {
+          "a": 1,
+          "b": 153,
+          "g": 153,
+          "r": 153
+         },
+         "dash": "solid",
+         "width": 1
+        },
+        "box": {
+         "h": 58,
+         "w": 168,
+         "x": 968,
+         "y": 68
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 199,
+          "g": 243,
+          "r": 254
+         },
+         "kind": "solid"
+        },
+        "id": "s4-dab4af20-pa",
+        "kind": "shape",
+        "name": "sh-pseudo-pa",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "shadow": {
+         "blur": 24,
+         "color": {
+          "a": 0.35,
+          "b": 0,
+          "g": 0,
+          "r": 0
+         },
+         "offsetX": 0,
+         "offsetY": 8
+        }
+       }
+      ],
+      "id": "s4-6bca086d-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 154,
+       "w": 264,
+       "x": 936,
+       "y": 296
+      },
+      "children": [
+       {
+        "box": {
+         "h": 150,
+         "w": 260,
+         "x": 940,
+         "y": 300
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 199,
+          "g": 243,
+          "r": 254
+         },
+         "kind": "solid"
+        },
+        "id": "s4-6aca06da",
+        "kind": "shape",
+        "name": "card",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 122,
+         "w": 232,
+         "x": 936,
+         "y": 296
+        },
+        "children": [
+         {
+          "box": {
+           "h": 90,
+           "w": 200,
+           "x": 952,
+           "y": 312
+          },
+          "id": "s4-a86a1e23-t",
+          "kind": "text",
+          "name": "sh-pseudo-over",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "text": {
+           "anchor": "t",
+           "insets": [
+            10,
+            10,
+            10,
+            10
+           ],
+           "paras": [
+            {
+             "align": "l",
+             "ascentPx": 16,
+             "descentPx": 4,
+             "lineHeightPx": 21,
+             "room": {
+              "shrinkPx": 110.969
+             },
+             "runs": [
+              {
+               "color": {
+                "a": 1,
+                "b": 17,
+                "g": 17,
+                "r": 17
+               },
+               "family": "Arial",
+               "sizePx": 18,
+               "text": "over text",
+               "weight": 400
+              }
+             ]
+            }
+           ],
+           "singleLine": true,
+           "wrap": true
+          }
+         },
+         {
+          "box": {
+           "h": 122,
+           "w": 232,
+           "x": 936,
+           "y": 296
+          },
+          "id": "s4-a86a1e23-pa",
+          "image": {
+           "alt": "Rasterized: box-shadow on a box without a background",
+           "crop": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "inset": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "media": "m3"
+          },
+          "kind": "raster",
+          "name": "sh-pseudo-over-pa",
+          "opacity": 1,
+          "radius": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "rasterId": "e3:after",
+          "rasterReason": "box-shadow on a box without a background"
+         }
+        ],
+        "id": "s4-a86a1e23-g",
+        "kind": "group",
+        "name": "sh-pseudo-over",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s4-6aca06da-g",
+      "kind": "group",
+      "name": "card",
+      "opacity": 1,
+      "radius": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "box": {
+       "h": 200,
+       "w": 300,
+       "x": 40,
+       "y": 300
+      },
+      "children": [
+       {
+        "box": {
+         "h": 200,
+         "w": 300,
+         "x": 40,
+         "y": 300
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 11,
+          "g": 158,
+          "r": 245
+         },
+         "kind": "solid"
+        },
+        "id": "s4-69ca0547",
+        "kind": "shape",
+        "name": "div",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "box": {
+         "h": 120,
+         "w": 200,
+         "x": 60,
+         "y": 320
+        },
+        "id": "s4-5538920b-r",
+        "image": {
+         "alt": "Rasterized: mix-blend-mode",
+         "crop": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "inset": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "media": "m4"
+        },
+        "kind": "raster",
+        "name": "z-blend",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "rasterId": "e6:under",
+        "rasterReason": "mix-blend-mode"
+       },
+       {
+        "box": {
+         "h": 80,
+         "w": 80,
+         "x": 80,
+         "y": 340
+        },
+        "fill": {
+         "color": {
+          "a": 1,
+          "b": 38,
+          "g": 38,
+          "r": 220
+         },
+         "kind": "solid"
+        },
+        "id": "s4-5638939e",
+        "kind": "shape",
+        "name": "z-front",
+        "opacity": 1,
+        "radius": [
+         0,
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "id": "s4-69ca0547-g",
       "kind": "group",
       "name": "div",
       "opacity": 1,

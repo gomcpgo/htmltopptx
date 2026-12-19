@@ -2,8 +2,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!--
   Compositing and effects: gradient text, opacity over a background,
-  box-shadow on a box without one, default buttons, and blend modes captured
-  with what is behind them. effects_test.go looks the elements up by id.
+  box-shadow on a box without one, default buttons, blend modes captured
+  with what is behind them, and layers found by paint order (slide 4).
+  effects_test.go looks the elements up by id.
 -->
 <html>
 <head>
@@ -15,6 +16,8 @@
   .grad { background: linear-gradient(90deg, #818cf8, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .card { position: absolute; width: 260px; height: 150px; padding: 12px; font-size: 18px; }
   .box { width: 200px; height: 90px; padding: 10px; }
+  #op-pseudo::before { content: "pseudo text"; position: absolute; left: 10px; top: 10px; color: #fff; }
+  #sh-pseudo::after, #sh-pseudo-over::after { content: ""; position: absolute; inset: 16px; border: 1px solid #999; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 </style>
 </head>
 <body>
@@ -60,6 +63,34 @@
   <div style="position: absolute; left: 40px; top: 200px; width: 300px; height: 200px; background: #f59e0b">
     <div id="fx-blend" style="position: absolute; left: 50px; top: 50px; width: 200px; height: 100px; mix-blend-mode: multiply; background: #3b82f6"></div>
     <div id="blend-front" style="position: absolute; left: 200px; top: 60px; width: 80px; height: 40px; background: #dc2626"></div>
+  </div>
+</section>
+
+<!-- Slide 4: what is behind, by paint order: a positioned sibling under
+     faded text, a faded table, faded pseudo-element text, a pseudo-element
+     shadow, and an earlier element stacked above a blend mode. -->
+<section class="slide">
+  <div class="card" style="left: 40px; top: 40px; background: #e0f2fe">
+    <div class="box" style="position: relative; opacity: .5; padding: 0">
+      <div style="position: absolute; inset: 0; background: #111"></div>
+      <p id="op-sibling" style="position: relative; margin: 0; padding: 10px; color: #fff">sibling layer</p>
+    </div>
+  </div>
+  <div class="card" style="left: 340px; top: 40px; background: #e0f2fe">
+    <table id="op-table" style="opacity: .5; border-collapse: collapse"><tr><td style="background: #111; color: #fff; padding: 10px">faded cell</td></tr></table>
+  </div>
+  <div class="card" style="left: 640px; top: 40px; background: #e0f2fe">
+    <div id="op-pseudo" class="box" style="position: relative; opacity: .5; background: #111"></div>
+  </div>
+  <div class="card" style="left: 940px; top: 40px; background: #fef3c7">
+    <div id="sh-pseudo" class="box" style="position: relative"></div>
+  </div>
+  <div class="card" style="left: 940px; top: 300px; background: #fef3c7">
+    <div id="sh-pseudo-over" class="box" style="position: relative">over text</div>
+  </div>
+  <div style="position: absolute; left: 40px; top: 300px; width: 300px; height: 200px; background: #f59e0b">
+    <div id="z-front" style="position: absolute; z-index: 2; left: 40px; top: 40px; width: 80px; height: 80px; background: #dc2626"></div>
+    <div id="z-blend" style="position: absolute; z-index: 1; left: 20px; top: 20px; width: 200px; height: 120px; mix-blend-mode: multiply; background: #3b82f6"></div>
   </div>
 </section>
 

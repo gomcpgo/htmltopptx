@@ -100,7 +100,7 @@ Known limits:
 - Small caps are slightly narrower in PowerPoint ([#42](https://github.com/gomcpgo/htmltopptx/issues/42)).
 - `inset`, `outset`, `groove` and `ridge` borders are drawn as one solid line ([#40](https://github.com/gomcpgo/htmltopptx/issues/40)).
 - Some gradient text falls back to one color ([#38](https://github.com/gomcpgo/htmltopptx/issues/38)).
-- Edge cases of opacity, blend modes and shadows on pseudo-elements ([#36](https://github.com/gomcpgo/htmltopptx/issues/36), [#37](https://github.com/gomcpgo/htmltopptx/issues/37), [#39](https://github.com/gomcpgo/htmltopptx/issues/39)).
+- Faded text over a faded gradient or image is faded separately from it, so the background shows through the text (`W_GROUP_OPACITY`).
 
 ## Development
 
