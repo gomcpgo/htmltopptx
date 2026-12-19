@@ -70,10 +70,10 @@ func TestEffectsFixture(t *testing.T) {
 	if err := ooxml.Validate(buf.Bytes()); err != nil {
 		t.Fatalf("package invalid: %v", err)
 	}
-	if len(deck.Slides) != 3 {
-		t.Fatalf("got %d slides, want 3", len(deck.Slides))
+	if len(deck.Slides) != 4 {
+		t.Fatalf("got %d slides, want 4", len(deck.Slides))
 	}
-	s1, s2, s3 := &deck.Slides[0], &deck.Slides[1], &deck.Slides[2]
+	s1, s2, s3, s4 := &deck.Slides[0], &deck.Slides[1], &deck.Slides[2], &deck.Slides[3]
 
 	t.Run("gradient text", func(t *testing.T) {
 		// A word in the middle of a line: the gradient is sized to the word,
@@ -217,6 +217,82 @@ func TestEffectsFixture(t *testing.T) {
 		}
 		if c := at(270, 280); !near(c, olive, 4) {
 			t.Errorf("under the later red box: %v, want %v", c, olive)
+		}
+	})
+
+	// Slide 4 lies below the first viewport: what is behind is found by
+	// hit-testing there too.
+	pale := scene.RGBA{R: 240, G: 249, B: 255, A: 1} // white at 50% on #e0f2fe
+	t.Run("opacity over a sibling", func(t *testing.T) {
+		// The dark layer under the text is a positioned sibling, not an
+		// ancestor.
+		if tx := nodeNamed(s4, "op-sibling", scene.KindText); tx == nil || tx.Opacity != 1 || !near(tx.Text.Paras[0].Runs[0].Color, pale, 1) {
+			t.Errorf("op-sibling text = %+v", tx)
+		}
+	})
+
+	t.Run("opacity on a table", func(t *testing.T) {
+		// The table is drawn at opacity 1: the cell fill carries the
+		// opacity, the text the colour Chrome shows.
+		tb := nodeNamed(s4, "op-table", scene.KindTable)
+		if tb == nil || tb.Opacity != 1 {
+			t.Fatalf("op-table = %+v", tb)
+		}
+		c := tb.Table.Rows[0].Cells[0]
+		if c.Fill == nil || c.Fill.Color != (scene.RGBA{R: 17, G: 17, B: 17, A: 0.5}) {
+			t.Errorf("cell fill = %+v", c.Fill)
+		}
+		if r := c.Text.Paras[0].Runs[0]; !near(r.Color, pale, 1) {
+			t.Errorf("cell text colour = %v, want %v", r.Color, pale)
+		}
+	})
+
+	t.Run("opacity on pseudo-element text", func(t *testing.T) {
+		// The host's faded fill stays faded; the ::before text becomes its
+		// own opaque node.
+		if sh := nodeNamed(s4, "op-pseudo", scene.KindShape); sh == nil || sh.Opacity != 0.5 {
+			t.Errorf("op-pseudo shape = %+v", sh)
+		}
+		tx := nodeNamed(s4, "op-pseudo-pbt", scene.KindText)
+		if tx == nil || tx.Opacity != 1 || tx.Text.Paras[0].Runs[0].Text != "pseudo text" || !near(tx.Text.Paras[0].Runs[0].Color, pale, 1) {
+			t.Errorf("op-pseudo-pbt = %+v", tx)
+		}
+	})
+
+	t.Run("pseudo-element shadow without a background", func(t *testing.T) {
+		// Nothing of the host under the ::after box: it is filled with the
+		// card colour, so PowerPoint casts the shadow from the box.
+		sh := nodeNamed(s4, "sh-pseudo-pa", scene.KindShape)
+		if sh == nil || sh.Shadow == nil || sh.Fill == nil || sh.Fill.Color != (scene.RGBA{R: 254, G: 243, B: 199, A: 1}) {
+			t.Errorf("sh-pseudo-pa = %+v", sh)
+		}
+		// Over the host's text a fill would hide it: the decoration is a
+		// picture and the text stays native.
+		r := nodeNamed(s4, "sh-pseudo-over-pa", scene.KindRaster)
+		if r == nil || r.RasterReason != "box-shadow on a box without a background" {
+			t.Fatalf("sh-pseudo-over-pa = %+v", r)
+		}
+		if !strings.Contains(slideText(s4), "over text") {
+			t.Error("the host text is not native")
+		}
+		checkRasterPNG(t, deck, r)
+	})
+
+	t.Run("blend mode under an earlier element", func(t *testing.T) {
+		// The red box comes first in the page but is stacked above the
+		// blended box (z-index): it is not in the picture.
+		r := nodeNamed(s4, "z-blend", scene.KindRaster)
+		if r == nil || !strings.HasSuffix(r.RasterID, ":under") {
+			t.Fatalf("z-blend = %+v", r)
+		}
+		img, err := png.Decode(bytes.NewReader(deck.Media[r.Image.Media].Data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		k := float64(img.Bounds().Dx()) / r.Box.W
+		cr, cg, cb, _ := img.At(int((120-r.Box.X)*k), int((380-r.Box.Y)*k)).RGBA()
+		if c, olive := (scene.RGBA{R: uint8(cr >> 8), G: uint8(cg >> 8), B: uint8(cb >> 8), A: 1}), (scene.RGBA{R: 57, G: 81, B: 11, A: 1}); !near(c, olive, 4) {
+			t.Errorf("under the red box: %v, want %v", c, olive)
 		}
 	})
 }
