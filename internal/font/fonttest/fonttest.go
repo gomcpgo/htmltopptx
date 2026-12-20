@@ -20,6 +20,7 @@ type Spec struct {
 	Weight            uint16
 	FsType            uint16
 	CFF               bool
+	Variable          bool // adds an (empty) fvar table
 }
 
 func tables(s Spec) map[string][]byte {
@@ -85,6 +86,9 @@ func tables(s Spec) map[string][]byte {
 	name = append(name, strs.Bytes()...)
 
 	t := map[string][]byte{"head": head, "OS/2": os2, "name": name, "glyf": bytes.Repeat([]byte("glyph data "), 40)}
+	if s.Variable {
+		t["fvar"] = make([]byte, 16)
+	}
 	if s.CFF {
 		delete(t, "glyf")
 		t["CFF "] = bytes.Repeat([]byte{1, 2, 3, 4}, 30)

@@ -844,6 +844,27 @@
     }
     return webFamilies;
   }
+  // webWeight returns the weight of the face Chrome draws for a loaded web
+  // font family at a weight and style: CSS font matching over the family's
+  // loaded faces. A page may load only some weights (one bold face for
+  // headings set at normal weight); Chrome then draws the nearest face it
+  // has. 0 when the family has no loaded face.
+  function webWeight(name, weight, style) {
+    const lower = name.toLowerCase();
+    let faces = Array.from(document.fonts).filter((f) => f.status === 'loaded' && unquote(f.family).toLowerCase() === lower);
+    if (!faces.length) return 0;
+    const slanted = (s) => s !== 'normal';
+    if (faces.some((f) => slanted(f.style) === slanted(style))) faces = faces.filter((f) => slanted(f.style) === slanted(style));
+    const ranges = faces.map((f) => {
+      const v = f.weight.split(/\s+/).map((w) => (w === 'bold' ? 700 : w === 'normal' ? 400 : +w));
+      return [v[0], v[v.length - 1]];
+    });
+    if (ranges.some(([a, b]) => a <= weight && weight <= b)) return weight;
+    const above = ranges.map(([a]) => a).filter((w) => w > weight), below = ranges.map(([, b]) => b).filter((w) => w < weight);
+    const up = above.length ? Math.min(...above) : 0, down = below.length ? Math.max(...below) : 0;
+    if (weight >= 400 && weight <= 500 && up && up <= 500) return up;
+    return weight > 500 ? up || down : down || up;
+  }
   function resolveFamily(cs) {
     const weight = parseInt(cs.fontWeight, 10) || 400;
     const stretch = cs.fontStretch || '100%';
@@ -855,7 +876,14 @@
     for (const name of list) {
       const lower = name.toLowerCase();
       if (GENERIC.has(lower)) break;
-      if (loadedWeb().has(lower)) { f = { family: name, web: true }; break; }
+      if (loadedWeb().has(lower)) {
+        f = { family: name, web: true };
+        // A bolder face drawn instead is written as such; a lighter face
+        // made bold by Chrome (synthetic bold) stays bold.
+        const w = webWeight(name, weight, cs.fontStyle);
+        if (w && w !== weight && !(weight >= 600 && w < 600 && cs.fontSynthesisWeight !== 'none')) f.weight = w;
+        break;
+      }
       if (installed(name)) { named = name; break; }
     }
     if (!f) {
@@ -996,7 +1024,7 @@
 
   function baseStyle(cs, L) {
     const fam = resolveFamily(cs);
-    const weight = parseInt(cs.fontWeight, 10) || 400;
+    const weight = fam.weight || parseInt(cs.fontWeight, 10) || 400;
     const t = {
       family: fam.family,
       webFont: fam.web,
