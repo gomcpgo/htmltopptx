@@ -18,6 +18,8 @@
   const UNDER = 'html[data-h2p-under]';
   const CSS_TEXT = [
     '*,*::before,*::after{animation-play-state:paused!important;animation-delay:-1ms!important;transition:none!important;caret-color:transparent!important}',
+    // Hit-testing (H.stackAt) must see every painted element.
+    '*{pointer-events:auto!important}',
     '[data-h2p-skip]{display:none!important}',
     '[data-h2p-probe]{position:absolute!important;left:-99999px!important;top:0!important;visibility:hidden!important;white-space:nowrap!important}',
     // Screenshot isolation: hide everything, then show only the target.
@@ -394,25 +396,61 @@
     return true;
   };
 
+  // H.stackAt lists the elements painted at viewport point (x, y), topmost
+  // first (document.elementsFromPoint). A point out of view (a later slide)
+  // is scrolled into view for the call, and the page is scrolled back.
+  // Empty when the page cannot scroll there.
+  H.stackAt = function (x, y) {
+    const sx = scrollX, sy = scrollY;
+    let dx = 0, dy = 0;
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) {
+      window.scrollTo({ left: sx + x - innerWidth / 2, top: sy + y - innerHeight / 2, behavior: 'instant' });
+      dx = scrollX - sx;
+      dy = scrollY - sy;
+    }
+    const out = document.elementsFromPoint(x - dx, y - dy);
+    if (dx || dy) window.scrollTo({ left: sx, top: sy, behavior: 'instant' });
+    return out;
+  };
+
   // Screenshot isolation (see CSS_TEXT). tree, deco, before and after show
   // the element (or one of its pseudo-elements) alone. under, under-before
-  // and under-after show it with everything behind it: only the elements
-  // that come later in document order are hidden (for ::before also the
-  // host's own content and its ::after). under-deco is the element's
-  // decoration with what is behind it: its content is hidden too. An earlier element stacked above
-  // it with z-index is not detected and ends up in the picture. Other slides
-  // are hidden too.
+  // and under-after show it with everything behind it: the elements that
+  // paint above it are hidden. Those are the ones that come later in
+  // document order (for ::before also the host's own content and its
+  // ::after), and earlier ones stacked above it (z-index), found by
+  // hit-testing. under-deco is the element's decoration with what is behind
+  // it: its content is hidden too. Other slides are hidden too.
   H.show = function (id, mode) {
     const el = document.querySelector('[data-h2p-id="' + id + '"]');
     if (!el) return false;
     if (mode.startsWith('under')) {
       const before = mode === 'under-before', deco = mode === 'under-deco';
+      const above = [];
+      const root = H.state.roots.find((r) => r.contains(el));
+      if (root) {
+        const er = el.getBoundingClientRect();
+        for (const n of root.querySelectorAll('*')) {
+          if (!(el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING) || n.contains(el)) continue;
+          const r = n.getBoundingClientRect();
+          const x0 = Math.max(r.left, er.left), x1 = Math.min(r.right, er.right);
+          const y0 = Math.max(r.top, er.top), y1 = Math.min(r.bottom, er.bottom);
+          if (x1 - x0 < 0.5 || y1 - y0 < 0.5) continue;
+          const s = H.stackAt((x0 + x1) / 2, (y0 + y1) / 2);
+          const i = s.indexOf(n);
+          if (i >= 0 && s.indexOf(el) > i) above.push(n);
+        }
+      }
       document.documentElement.setAttribute('data-h2p-under', '');
       if (before) el.setAttribute('data-h2p-noafter', '');
       if (deco) el.setAttribute('data-h2p-bare', '');
       for (const n of document.body ? document.body.querySelectorAll('*') : []) {
         if (!(el.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
         if (before || deco || !el.contains(n)) n.setAttribute('data-h2p-front', '');
+      }
+      for (const n of above) {
+        n.setAttribute('data-h2p-front', '');
+        for (const k of n.querySelectorAll('*')) k.setAttribute('data-h2p-front', '');
       }
       // Other slides are never behind the element, even when stacked under
       // its slide (one-page apps place every slide at the same spot).
