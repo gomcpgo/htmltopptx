@@ -8,6 +8,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -265,6 +266,12 @@ func themeFont(deck *scene.Deck, fontMap map[string]string) string {
 	return name
 }
 
+// defaultInstance matches the end of a family name that comes from the
+// default instance of a variable font. Font services cut static files out of
+// variable fonts and keep that name: the regular and bold files of
+// Montserrat are named "Montserrat Thin", those of DM Sans "DM Sans 9pt".
+var defaultInstance = regexp.MustCompile(`(?i)( (thin|extralight|light|\d+pt))+$`)
+
 // embedFonts embeds a font file for every used typeface that has one.
 // Explicit files win over fonts captured from the page.
 func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, files []string) (warnings []Warning, embedded []string) {
@@ -312,6 +319,9 @@ func embedFonts(pres *ooxml.Deck, deck *scene.Deck, used []mapper.Typeface, file
 		name, ok := want[strings.ToLower(f.Family)]
 		if !ok && f.TypoFamily != "" {
 			name, ok = want[strings.ToLower(f.TypoFamily)]
+		}
+		if !ok && !f.Variable && (f.Weight == 400 || f.Weight == 700) {
+			name, ok = want[strings.ToLower(defaultInstance.ReplaceAllString(f.Family, ""))]
 		}
 		if !ok {
 			if c.explicit {
