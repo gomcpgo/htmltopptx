@@ -398,6 +398,38 @@ func TestWriteEmbedFontLimits(t *testing.T) {
 	}
 }
 
+// TestWriteEmbedInstanceNames checks that a static regular or bold file named
+// after the default instance of the variable font it was cut from is embedded,
+// and that real thin and light files and variable fonts are not.
+func TestWriteEmbedInstanceNames(t *testing.T) {
+	for _, c := range []struct {
+		spec fonttest.Spec
+		slot string // "" when the file must not be embedded
+	}{
+		{fonttest.Spec{Family: "Test Sans Thin", Subfamily: "Regular", Weight: 400}, "regular"},
+		{fonttest.Spec{Family: "Test Sans Thin", Subfamily: "Bold", Bold: true, Weight: 700}, "bold"},
+		{fonttest.Spec{Family: "Test Sans Light", Subfamily: "Bold Italic", Bold: true, Italic: true, Weight: 700}, "boldItalic"},
+		{fonttest.Spec{Family: "Test Sans 9pt", Subfamily: "Regular", Weight: 400}, "regular"},
+		{fonttest.Spec{Family: "Test Sans Thin", Subfamily: "Regular", Weight: 100}, ""},
+		{fonttest.Spec{Family: "Test Sans Thin", Subfamily: "Regular", Weight: 250}, ""},
+		{fonttest.Spec{Family: "Test Sans Light", Subfamily: "Regular", Weight: 300}, ""},
+		{fonttest.Spec{Family: "Test Sans Thin", Subfamily: "Regular", Weight: 400, Variable: true}, ""},
+		{fonttest.Spec{Family: "Test Sans Narrow", Subfamily: "Regular", Weight: 400}, ""},
+	} {
+		deck := richDeck()
+		deck.Fonts = []scene.FontFile{{Source: "https://cdn.example/font.woff", Data: fonttest.WOFF(c.spec)}}
+		var buf bytes.Buffer
+		if _, _, err := writeDeck(deck, &buf, WriteOptions{EmbedFonts: true}); err != nil {
+			t.Fatal(err)
+		}
+		pres := string(parts(t, buf.Bytes()).Parts["ppt/presentation.xml"])
+		want := `<p:font typeface="Test Sans"/><p:` + c.slot + ` r:id="`
+		if c.slot == "" && strings.Contains(pres, "<p:embeddedFont>") || c.slot != "" && !strings.Contains(pres, want) {
+			t.Errorf("%+v: want slot %q, got %s", c.spec, c.slot, pres)
+		}
+	}
+}
+
 // TestWriteSample writes the rich deck to $HTMLTOPPTX_SAMPLE for manual
 // inspection (e.g. with QuickLook or PowerPoint).
 func TestWriteSample(t *testing.T) {
