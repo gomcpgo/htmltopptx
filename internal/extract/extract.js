@@ -1163,6 +1163,9 @@
     return text;
   }
 
+  // Keep the marked element out of the serialized scene.
+  const fieldHosts = new WeakMap();
+
   // pushRun appends text in style t. line, when given, is the visual line
   // the text is on: runs on different lines are kept apart (gradient text
   // is laid out per line).
@@ -1173,6 +1176,7 @@
       return;
     }
     const run = { text, _t: t };
+    if (t._fieldHost) fieldHosts.set(run, t._fieldHost);
     if (line !== undefined) run._line = line;
     for (const k in t) if (k[0] !== '_') run[k] = t[k];
     st.runs.push(run);
@@ -1224,6 +1228,7 @@
   const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️|[#*0-9]️?⃣/u;
 
   function addText(st, tn, raw, t, el) {
+    if (!t._spacer && el.hasAttribute('data-pptx-field')) t._fieldHost = el;
     const ws = t._ws || 'normal';
     raw = transformText(raw, t._transform, el);
     if (EMOJI.test(raw)) warn('W_EMOJI', el, 'emoji are drawn in black and white by PowerPoint for Windows');
@@ -2616,6 +2621,37 @@
 
   // ---------------------------------------------------------------- slides
 
+  // Only count runs that made it into the slide. A trial layout (e.g. a
+  // list) may be discarded, and a rasterized subtree has no native runs.
+  function markFields(root, nodes) {
+    const marked = Array.from(root.querySelectorAll('[data-pptx-field]'));
+    if (root.hasAttribute('data-pptx-field')) marked.unshift(root);
+    if (!marked.length) return;
+    const runs = new Map();
+    function collect(body) {
+      if (!body) return;
+      for (const p of body.paras) for (const r of p.runs) {
+        const el = fieldHosts.get(r);
+        if (el) runs.set(el, runs.has(el) ? null : r);
+      }
+    }
+    function visit(n) {
+      collect(n.text);
+      if (n.table) for (const row of n.table.rows) for (const cell of row.cells) collect(cell.text);
+      if (n.children) n.children.forEach(visit);
+    }
+    nodes.forEach(visit);
+    for (const el of marked) {
+      if (el.closest('[data-h2p-skip]')) continue;
+      const r = runs.get(el);
+      if (el.getAttribute('data-pptx-field') !== 'slidenum') {
+        warn('W_FIELD', el, 'data-pptx-field only supports "slidenum"');
+      } else if (el.childElementCount || !r || !r.text.trim()) {
+        warn('W_FIELD', el, 'data-pptx-field needs one native text run and no child elements');
+      } else r.field = 'slidenum';
+    }
+  }
+
   // titleCandidates lists, in order of preference, the elements whose text
   // may become the slide's title placeholder: those marked data-pptx-title,
   // then the visible h1s, then the visible h2s. The first one that becomes
@@ -2703,6 +2739,7 @@
     G.hits = new Map();
     for (const u of walk(root, ctx, true)) slide.nodes.push(u.node);
     pickTitle(cands);
+    markFields(root, slide.nodes);
     return slide;
   }
 

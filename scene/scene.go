@@ -252,9 +252,13 @@ type Bullet struct {
 	StartAt int     `json:"startAt,omitempty"` // BulletAuto
 }
 
-// Run is a span of uniformly formatted text, or a line break.
+// FieldSlideNumber makes PowerPoint display the number of the current slide.
+const FieldSlideNumber = "slidenum"
+
+// Run is a span of uniformly formatted text, a field, or a line break.
 type Run struct {
 	Text    string `json:"text,omitempty"`
+	Field   string `json:"field,omitempty"` // FieldSlideNumber or "". Text holds the cached value.
 	Family  string `json:"family,omitempty"`
 	WebFont bool   `json:"webFont,omitempty"`
 	// Face is the font Chrome drew the run with when Weight is not 400 or 700
