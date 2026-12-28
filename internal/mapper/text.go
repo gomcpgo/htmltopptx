@@ -3,6 +3,7 @@
 package mapper
 
 import (
+	"fmt"
 	"math"
 	"strconv"
 	"strings"
@@ -256,6 +257,9 @@ func PreserveLines(runs []scene.Run, lines []string) ([]scene.Run, bool) {
 				continue
 			}
 			if pending {
+				if r.Field == scene.FieldSlideNumber && cur.Len() > 0 {
+					return nil, false // keep the field intact and let the viewer wrap
+				}
 				flush()
 				br := scene.Run{Break: true, SizePx: r.SizePx, Family: r.Family}
 				out = append(out, br)
@@ -373,17 +377,30 @@ func (st *slideState) para(b *ooxml.Builder, p *scene.Para, op float64) {
 			lastSize = r.SizePx
 		}
 		// A newline inside run text (pre-formatted text) is a line break.
-		for j, part := range strings.Split(strings.ReplaceAll(r.Text, "\r\n", "\n"), "\n") {
+		parts := strings.Split(strings.ReplaceAll(r.Text, "\r\n", "\n"), "\n")
+		field := r.Field == scene.FieldSlideNumber && len(parts) == 1
+		if r.Field != "" && !field {
+			st.warn("W_FIELD", "", `only "slidenum" with a single line of text is supported, writing plain text`)
+		}
+		for j, part := range parts {
 			if j > 0 {
 				lineBreak(lastSize)
 			}
 			if part == "" {
 				continue
 			}
-			b.Open("a:r")
+			st.runIndex++
+			tag := "a:r"
+			if field {
+				tag = "a:fld"
+				// Field IDs must be unique in the deck and stable across writes.
+				id := fmt.Sprintf("{%08X-0000-8000-8000-%012X}", st.idx, st.runIndex)
+				b.Open(tag, "id", id, "type", r.Field)
+			} else {
+				b.Open(tag)
+			}
 			st.runProps(b, r, part, op)
-			b.Open("a:t").Text(part).Close("a:t")
-			b.Close("a:r")
+			b.Elem("a:t", part).Close(tag)
 		}
 	}
 	b.Close("a:p")

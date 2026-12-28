@@ -43,6 +43,14 @@ reveal.js decks need no options. When the slide selector finds no slides and the
 
 Each slide's first visible `<h1>` (or, with none, its first `<h2>`) becomes the slide's title placeholder, so PowerPoint's outline, slide list and accessibility checker see a title. It keeps the look and position it has in the page; a template's title style is not applied. To choose the title yourself, add `data-pptx-title` to the element. `data-pptx-title="none"` on a heading leaves that heading out, and on the slide element gives the slide no title. The title must be one text block that is not rasterized; if a marked element isn't, you get a `W_TITLE` warning.
 
+To let PowerPoint update the slide number when slides move, mark just the number with `data-pptx-field="slidenum"`.
+
+```html
+<p class="footer">Slide <span data-pptx-field="slidenum">3</span></p>
+```
+
+The field keeps its position and formatting. Viewers can display the original text until they recalculate the field. The marked element must have no child elements and produce one native text run. Otherwise, the converter ignores the attribute and reports `W_FIELD`. Unmarked numbers stay as text.
+
 ## Library
 
 ```go

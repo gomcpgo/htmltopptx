@@ -129,6 +129,8 @@ type slideState struct {
 	ctx    Context
 	idx    int
 	nextID int
+	// runIndex counts text runs across all shapes and table cells on the slide.
+	runIndex int
 	// titled is set once the slide's title placeholder has been written.
 	titled bool
 	// explicit is set while the title's text is written: every text
